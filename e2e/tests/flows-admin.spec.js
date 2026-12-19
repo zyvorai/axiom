@@ -116,6 +116,15 @@ async function clickTest(page, scope, buttonName, service) {
 // ---------------------------------------------------------------------------
 // Users
 // ---------------------------------------------------------------------------
+// Click Save and wait for the PUT to finish before looking at the toast: an earlier "saved" toast can still be on
+// screen, so matching the toast text alone returns before the new save is stored and later reads see stale data.
+async function saveAndWait(page, card, toastRe) {
+  const put = waitMutation(page, "PUT", /\/integrations$/);
+  await card.getByRole("button", { name: "Save" }).click();
+  expect((await put).status()).toBe(200);
+  await toastText(page, toastRe);
+}
+
 test.describe("users", () => {
   test.beforeEach(async ({ page }) => {
     await recover(page);
@@ -597,8 +606,7 @@ test.describe("settings integrations", () => {
 
       // Save again with the password blank: existing secret is kept (not wiped)
       await c.getByLabel("Database", { exact: true }).fill("platform2");
-      await c.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Postgres settings saved/);
+      await saveAndWait(page, c, /Postgres settings saved/);
       const kept = (await apiGet(page, "/integrations")).data;
       expect(kept).toMatchObject({ postgresDatabase: "platform2", postgresPasswordSet: true });
 
@@ -611,8 +619,7 @@ test.describe("settings integrations", () => {
 
       // With a user set the server attempts a real login against a listener that is not Postgres -> clean failure, no secret leaked
       await c2.getByLabel("User", { exact: true }).fill("axiom");
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Postgres settings saved/);
+      await saveAndWait(page, c2, /Postgres settings saved/);
       let r = await clickTest(page, c2, "Test connection", "postgres");
       expect(r.ok).toBe(false);
       expect(r.error).toBeTruthy();
@@ -622,8 +629,7 @@ test.describe("settings integrations", () => {
 
       // No user -> TCP-only check succeeds against the listener
       await c2.getByLabel("User", { exact: true }).fill("");
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Postgres settings saved/);
+      await saveAndWait(page, c2, /Postgres settings saved/);
       r = await clickTest(page, c2, "Test connection", "postgres");
       expect(r.ok).toBe(true);
       expect(r.detail.auth).toMatch(/skipped/);
@@ -631,8 +637,7 @@ test.describe("settings integrations", () => {
 
       // Unreachable port
       await c2.getByLabel("Port", { exact: true }).fill("9");
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Postgres settings saved/);
+      await saveAndWait(page, c2, /Postgres settings saved/);
       r = await clickTest(page, c2, "Test connection", "postgres");
       expect(r.ok).toBe(false);
       expect(r.error).toMatch(/connect|refused/i);
@@ -735,8 +740,7 @@ test.describe("settings integrations", () => {
       await expect(c2.getByRole("switch", { name: "Forward Warning events automatically" })).toBeChecked();
 
       // saving again with blank secret fields keeps them
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Notification settings saved/);
+      await saveAndWait(page, c2, /Notification settings saved/);
       expect((await apiGet(page, "/integrations")).data).toMatchObject({ slackWebhookUrlSet: true, alertWebhookUrlSet: true });
 
       // success: the receiver actually got the payloads
@@ -765,8 +769,7 @@ test.describe("settings integrations", () => {
       // unreachable receiver
       await c2.getByLabel(/^Slack webhook URL/).fill(`${UNREACHABLE}/hook`);
       await c2.getByLabel(/^Alert webhook URL/).fill(`${UNREACHABLE}/hook`);
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Notification settings saved/);
+      await saveAndWait(page, c2, /Notification settings saved/);
       r = await clickTest(page, c2, "Test Slack", "slack");
       expect(r.ok).toBe(false);
       expect(r.error).toMatch(/connect|refused/i);
@@ -775,8 +778,7 @@ test.describe("settings integrations", () => {
 
       // turning the switch off persists
       await c2.getByRole("switch", { name: "Forward Warning events automatically" }).click();
-      await c2.getByRole("button", { name: "Save" }).click();
-      await toastText(page, /Notification settings saved/);
+      await saveAndWait(page, c2, /Notification settings saved/);
       expect((await apiGet(page, "/integrations")).data.notifyOnWarnings).toBe(false);
     } finally {
       await slack.close();
