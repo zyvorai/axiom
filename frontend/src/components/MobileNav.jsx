@@ -48,7 +48,7 @@ export default function MobileNav({ onClose }) {
                         <div key={s.id}>
                             <button
                                 type="button"
-                                data-testid={NAV.section(s.id)}
+                                data-testid={NAV.mobileSection(s.id)}
                                 className="mnav-section"
                                 aria-expanded={openId === s.id}
                                 onClick={() => setOpenId(openId === s.id ? null : s.id)}

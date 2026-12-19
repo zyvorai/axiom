@@ -54,7 +54,7 @@ test.describe("top-bar navigation", () => {
       await expect(page.getByTestId("nav-section-cluster")).toBeHidden();
       await page.getByTestId("nav-menu-button").click();
       await expect(page.getByTestId("nav-mobile")).toBeVisible();
-      await page.getByTestId("nav-section-workloads").click();
+      await page.getByTestId("nav-mobile-section-workloads").click();
       await page.getByTestId("nav-link-workloads").click();
       await expect(page).toHaveURL(/\/workloads$/);
       await expect(page.getByTestId("nav-mobile")).toBeHidden();

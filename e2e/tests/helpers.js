@@ -37,10 +37,9 @@ const NAV_SECTION = {
 async function navLink(page, key) {
   const section = NAV_SECTION[key];
   const menu = page.getByTestId("nav-menu-button");
-  if (await menu.isVisible()) {
-    if (!(await page.getByTestId("nav-mobile").isVisible())) await menu.click();
-  }
-  const tab = page.getByTestId(`nav-section-${section}`);
+  const phone = await menu.isVisible();
+  if (phone && !(await page.getByTestId("nav-mobile").isVisible())) await menu.click();
+  const tab = page.getByTestId(`${phone ? "nav-mobile-section" : "nav-section"}-${section}`);
   if ((await tab.getAttribute("aria-expanded")) !== "true") await tab.click();
   return page.getByTestId(`nav-link-${key}`);
 }

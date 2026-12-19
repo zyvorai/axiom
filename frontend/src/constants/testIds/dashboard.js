@@ -1,6 +1,7 @@
 export const NAV = {
     bar: "global-nav",
     section: (id) => `nav-section-${id}`,
+    mobileSection: (id) => `nav-mobile-section-${id}`,
     panel: "nav-panel",
     mobile: "nav-mobile",
     menuButton: "nav-menu-button",
