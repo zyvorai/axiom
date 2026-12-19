@@ -33,7 +33,7 @@ export default function EventLane({ events, hours = 24, slots = 24, lanes = ["Wa
     };
     return (
         <div className="cg-wrap" ref={ref}>
-            <div className="cg-lane" ref={host} role="group" aria-label={t("pages:charts.lane.aria", { count: total, hours })}>
+            <div className="cg-lane" data-volatile ref={host} role="group" aria-label={t("pages:charts.lane.aria", { count: total, hours })}>
                 {lanes.map((l, li) => (
                     <div key={l} className="cg-lane-row" data-kind={kinds[li]}>
                         <span className="cg-lane-name">{t(`pages:charts.lane.name.${kinds[li]}`)}</span>
