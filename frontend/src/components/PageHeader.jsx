@@ -12,10 +12,10 @@ export default function PageHeader({ eyebrow, title, description, action, tools,
             <div className="head-row">
                 <div className="min-w-0">
                     {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-                    <h1>
-                        {title}
+                    <div className="title-row">
+                        <h1>{title}</h1>
                         <PinButton label={title} />
-                    </h1>
+                    </div>
                     {description && <p>{description}</p>}
                 </div>
                 {action && <div className="r">{action}</div>}

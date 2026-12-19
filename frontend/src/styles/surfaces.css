@@ -664,3 +664,15 @@
     padding: 14px 16px;
   }
 }
+
+/* title with the pin star beside it (the star stays out of the heading's accessible name) */
+.ax .title-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.ax .title-row .pin-btn {
+  margin-left: 4px;
+  flex-shrink: 0;
+}
