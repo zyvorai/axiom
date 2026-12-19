@@ -4,6 +4,13 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-19
+
+### Fixed
+
+- **Pod terminal in demo mode.** A release binary started with `AXIOM_MODE=demo` reported an interactive terminal and the Terminal tab failed to connect with a misleading certificate hint. Demo mode now offers the one-shot exec panel; a live Kubernetes connection still gets the interactive shell.
+- **Container image publishing.** The image workflow now pins `sigstore/cosign-installer` to a tag that exists, so `ghcr.io/zyvorai/axiom` is published and signed with each release (0.16.0's image was published by hand once this was fixed).
+
 ## [0.16.0] - 2026-12-19
 
 ### Added
