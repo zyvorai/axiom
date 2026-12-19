@@ -483,7 +483,7 @@ export default function Fleet() {
 
             {fleet && s && (
                 <>
-                    <div className="stats">
+                    <div className="stats c6">
                         {stat("clusters", t("pages:fleet.summary.clusters"), s.clusters)}
                         {stat("healthy", t("pages:fleet.summary.healthy"), s.healthy)}
                         {stat("attention", t("pages:fleet.summary.attention"), attention)}

@@ -41,6 +41,7 @@ export default function TopBar({ onToggleSidebar }) {
                     className="cluster"
                     data-testid={NAV.clusterSwitcher}
                     data-state={active.state || "unknown"}
+                    aria-label={active.label || active.name}
                     title={
                         active.state && active.state !== "healthy"
                             ? t(active.error ? "nav:topbar.clusterStateError" : "nav:topbar.clusterState", {
@@ -52,7 +53,7 @@ export default function TopBar({ onToggleSidebar }) {
                     }
                 >
                     <i aria-hidden="true" />
-                    {active.label || active.name}
+                    <span className="cluster-label">{active.label || active.name}</span>
                 </Link>
             )}
 
