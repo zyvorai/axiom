@@ -479,7 +479,43 @@ func (d *DemoProvider) RemoveTaint(ctx context.Context, name, key, effect string
 }
 func (d *DemoProvider) ListEvents(ctx context.Context, ns string) ([]Event, error) {
 	now := time.Now()
-	return []Event{{Namespace: "payments", Type: "Normal", Reason: "ScalingReplicaSet", Object: "Deployment/payments-api", Message: "Scaled up replica set payments-api to 12", Count: 1, Time: now.Add(-8 * time.Minute)}, {Namespace: "observability", Type: "Warning", Reason: "BackOff", Object: "Pod/otel-collector-69d8", Message: "Back-off restarting failed container collector", Count: 4, Time: now.Add(-3 * time.Minute)}}, nil
+	out := []Event{{Namespace: "payments", Type: "Normal", Reason: "ScalingReplicaSet", Object: "Deployment/payments-api", Message: "Scaled up replica set payments-api to 12", Count: 1, Time: now.Add(-8 * time.Minute)}, {Namespace: "observability", Type: "Warning", Reason: "BackOff", Object: "Pod/otel-collector-69d8", Message: "Back-off restarting failed container collector", Count: 4, Time: now.Add(-3 * time.Minute)}}
+	return append(out, demoEventHistory(now)...), nil
+}
+
+// demoEventHistory is a fixed list of older events (offsets from now, not random) so the
+// event timeline and the alert trend have a 24 h spread to draw. The same instant always
+// yields the same list.
+func demoEventHistory(now time.Time) []Event {
+	type h struct {
+		ago          time.Duration
+		ns, typ, why string
+		object, msg  string
+		count        int32
+	}
+	rows := []h{
+		{25 * time.Minute, "payments", "Normal", "Pulled", "Pod/payments-api-7c9f", "Successfully pulled image payments-api:1.42", 1},
+		{41 * time.Minute, "payments", "Normal", "Started", "Pod/payments-api-7c9f", "Started container api", 1},
+		{58 * time.Minute, "observability", "Warning", "BackOff", "Pod/otel-collector-69d8", "Back-off restarting failed container collector", 6},
+		{1*time.Hour + 20*time.Minute, "default", "Normal", "Scheduled", "Pod/web-5d8b", "Successfully assigned default/web-5d8b to axiom-02", 1},
+		{2*time.Hour + 5*time.Minute, "observability", "Warning", "BackOff", "Pod/otel-collector-69d8", "Back-off restarting failed container collector", 9},
+		{3*time.Hour + 10*time.Minute, "payments", "Normal", "ScalingReplicaSet", "Deployment/payments-api", "Scaled up replica set payments-api to 10", 1},
+		{3*time.Hour + 40*time.Minute, "data", "Warning", "FailedMount", "Pod/pg-0", "MountVolume.SetUp failed for volume data: timeout", 2},
+		{4*time.Hour + 30*time.Minute, "default", "Normal", "Pulled", "Pod/web-5d8b", "Container image already present on machine", 1},
+		{6*time.Hour + 15*time.Minute, "ml", "Warning", "FailedScheduling", "Pod/trainer-0", "0/4 nodes are available: insufficient nvidia.com/gpu", 3},
+		{7*time.Hour + 50*time.Minute, "payments", "Normal", "SuccessfulCreate", "ReplicaSet/payments-api-7c9f", "Created pod: payments-api-7c9f-x2k", 1},
+		{9*time.Hour + 5*time.Minute, "default", "Normal", "Killing", "Pod/web-4a1c", "Stopping container web", 1},
+		{11*time.Hour + 25*time.Minute, "observability", "Warning", "Unhealthy", "Pod/otel-collector-69d8", "Readiness probe failed: connection refused", 5},
+		{13*time.Hour + 45*time.Minute, "data", "Normal", "Created", "Pod/pg-0", "Created container postgres", 1},
+		{15*time.Hour + 10*time.Minute, "payments", "Normal", "ScalingReplicaSet", "Deployment/payments-api", "Scaled up replica set payments-api to 8", 1},
+		{18*time.Hour + 30*time.Minute, "ml", "Normal", "Scheduled", "Pod/trainer-0", "Successfully assigned ml/trainer-0 to gpu-01", 1},
+		{21*time.Hour + 55*time.Minute, "default", "Warning", "BackOff", "Pod/batch-91", "Back-off restarting failed container job", 2},
+	}
+	out := make([]Event, 0, len(rows))
+	for _, r := range rows {
+		out = append(out, Event{Namespace: r.ns, Type: r.typ, Reason: r.why, Object: r.object, Message: r.msg, Count: r.count, Time: now.Add(-r.ago)})
+	}
+	return out
 }
 func (d *DemoProvider) PodLogs(ctx context.Context, ns, pod, container string, follow bool, tail int64, previous bool) (io.ReadCloser, error) {
 	lines := []string{"2026-08-27T02:03:14Z INFO request accepted trace=aa71", "2026-08-27T02:03:14Z INFO cache hit key=customer:1842", "2026-08-27T02:03:15Z WARN upstream latency service=postgres duration=74ms", "2026-08-27T02:03:16Z INFO request complete status=200 duration=18ms"}
