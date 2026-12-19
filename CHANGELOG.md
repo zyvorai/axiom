@@ -4,6 +4,8 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-19
+
 ### Added
 
 - **Keyboard navigation of the section panels**: Left/Right/Home/End move between the tabs (one tab stop, roving focus), Down/Up open the panel and move between its pages by row, Home/End jump to the first/last page, Escape returns to the tab.
