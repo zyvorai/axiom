@@ -2,7 +2,7 @@
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
-(cd "$ROOT/frontend" && npm install --legacy-peer-deps && npx craco build)
+(cd "$ROOT/frontend" && npm install --legacy-peer-deps && npm run build)
 
 rm -rf "$ROOT/internal/ui/dist"
 mkdir -p "$ROOT/internal/ui/dist"

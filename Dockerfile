@@ -3,7 +3,7 @@ WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm install --legacy-peer-deps
 COPY frontend/ ./
-RUN npx craco build
+RUN npm run build
 
 FROM golang:1.27 AS build
 ARG AXIOM_VERSION=dev

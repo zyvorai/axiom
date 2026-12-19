@@ -27,19 +27,19 @@ export const STORAGE_KEY = "axiom.lang";
 // Explicit map (not a template import) so webpack emits exactly one chunk per
 // language and never pulls English in twice.
 const LOADERS = {
-    de: () => Promise.all([import(/* webpackChunkName: "locale-de" */ "@/locales/de"), import(/* webpackChunkName: "locale-de" */ "date-fns/locale/de")]),
-    es: () => Promise.all([import(/* webpackChunkName: "locale-es" */ "@/locales/es"), import(/* webpackChunkName: "locale-es" */ "date-fns/locale/es")]),
-    fr: () => Promise.all([import(/* webpackChunkName: "locale-fr" */ "@/locales/fr"), import(/* webpackChunkName: "locale-fr" */ "date-fns/locale/fr")]),
+    de: () => Promise.all([import("@/locales/de"), import("date-fns/locale/de")]),
+    es: () => Promise.all([import("@/locales/es"), import("date-fns/locale/es")]),
+    fr: () => Promise.all([import("@/locales/fr"), import("date-fns/locale/fr")]),
     // "pt" formats as pt-BR in Intl, so dates use the matching date-fns locale.
-    pt: () => Promise.all([import(/* webpackChunkName: "locale-pt" */ "@/locales/pt"), import(/* webpackChunkName: "locale-pt" */ "date-fns/locale/pt-BR")]),
-    it: () => Promise.all([import(/* webpackChunkName: "locale-it" */ "@/locales/it"), import(/* webpackChunkName: "locale-it" */ "date-fns/locale/it")]),
-    ja: () => Promise.all([import(/* webpackChunkName: "locale-ja" */ "@/locales/ja"), import(/* webpackChunkName: "locale-ja" */ "date-fns/locale/ja")]),
-    zh: () => Promise.all([import(/* webpackChunkName: "locale-zh" */ "@/locales/zh"), import(/* webpackChunkName: "locale-zh" */ "date-fns/locale/zh-CN")]),
+    pt: () => Promise.all([import("@/locales/pt"), import("date-fns/locale/pt-BR")]),
+    it: () => Promise.all([import("@/locales/it"), import("date-fns/locale/it")]),
+    ja: () => Promise.all([import("@/locales/ja"), import("date-fns/locale/ja")]),
+    zh: () => Promise.all([import("@/locales/zh"), import("date-fns/locale/zh-CN")]),
 };
 
 const dateFnsLocales = {}; // code -> date-fns locale (en uses date-fns' built-in default)
 
-const isDev = process.env.NODE_ENV === "development";
+const isDev = import.meta.env.DEV;
 
 /** Base language for a BCP 47 tag if it is supported ("de-AT" -> "de"), else null. */
 export function baseLanguage(tag) {

@@ -4,6 +4,11 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Changed
+- **Frontend build moved from CRACO / Create React App to Vite 8.** `npm start` is now `vite` (still :3000, `/api` proxied to :5090), `npm run build` is `vite build` and still writes `frontend/build/`, so `scripts/sync-ui.sh` and the Dockerfile only change the build command. Files that contain JSX are now `.jsx` (`main.jsx`, `App.jsx`, `lib/{auth,cluster,theme,returnFocus}.jsx`); `process.env.NODE_ENV` became `import.meta.env.DEV`. The CRACO health-check plugin and `react-scripts`, `cra-template`, `@craco/craco`, the `overrides` block and the `proxy`/`browserslist` keys are gone; `@babel/parser` (used by `lint-a11y.js`) is now a direct devDependency. `npm audit` reports 0 vulnerabilities.
+- **Frontend packages updated to latest**, including majors for framer-motion 15, react-day-picker 10, react-resizable-panels 4 and eslint-plugin-react-hooks 7 (the last two wrappers, `ui/calendar.jsx` and `ui/resizable.jsx`, are not imported by any page). `eslint`/`@eslint/js` stay on 9.x and `tailwindcss` on 3.4.x.
+- The unit-test script (`craco test`) is removed: there were no test files.
+
 ### Added
 - **Backup coverage** (`GET /api/v1/backups/coverage`, MCP `backup_coverage`, Ops -> Readiness): per namespace that holds data, whether a completed Velero backup that includes it is recent enough (`protected`, `stale`, `failing`, `unprotected`), with the data size at risk. Read-only; a completed backup is not proof it restores.
 - **Disruption readiness audit** (`GET /api/v1/disruption/audit`, MCP `disruption_audit`, Ops -> Readiness): PodDisruptionBudgets that can never allow an eviction (`minAvailable` at or above the Pods, `100%`, `maxUnavailable` 0), budgets with too few healthy Pods, budgets that select nothing, and namespaces running replicated workloads with no budget. Budgets are not matched to workloads (the PDB summary has no selector).
@@ -25,9 +30,9 @@ All notable changes to Zyvor Axiom are documented here.
 
 ### Held back (with reasons)
 - (Superseded in round 3: the production modfile is synced again.) `go.production.mod` / `go.production.sum` (used by the Dockerfile and the `kubernetes` CI jobs) were not touched and still pin the previous versions; they were identical to `go.mod`/`go.sum` before this change and no repo document says they must be kept in sync, so refresh them with the same `go get -u` when ready. `go.mod.bak.prod` is an old backup (client-go 0.32.4) and is left alone.
-- `eslint` and `@eslint/js` stay on 9.x: eslint 10 is rejected by the peer ranges of eslint-plugin-import, jsx-a11y and react, and by react-scripts 5.
+- `eslint` and `@eslint/js` stay on 9.x: eslint 10 is rejected by the peer ranges of eslint-plugin-import, jsx-a11y and react (react-scripts is gone; the plugins still cap it).
 - `eslint-plugin-react-hooks` stays on 5.2.0: 7.x adds compiler rules that fail the CRA build on existing code (`react-hooks/set-state-in-effect`).
-- `tailwindcss` stays on 3.4.x (4 needs the new PostCSS plugin and config migration; CRA/craco does not support it). `react-scripts` 5.0.1 is the last release.
+- `tailwindcss` stays on 3.4.x (4 needs the new PostCSS plugin and config migration; Vite now allows it; planned with the design-system PR).
 - `react-day-picker` stays on 8 and `react-resizable-panels` on 3: the unused shadcn wrappers `ui/calendar.jsx` and `ui/resizable.jsx` are written for the old APIs.
 - `react-router` 8.x (react-router-dom has no v8 line): needs a migration of imports; stays on 7.18.6.
 - `deploy/postgres-lab` keeps `postgres:16-alpine`: a major bump would not start on existing data volumes. `actions/upload-artifact@v4` and `actions/configure-pages@v5` were not verified and are unchanged. A Go 1.26.x CI matrix was not added because `go.mod` requires 1.27.0. The Pages `markdown==3.7` pin was not raised: the site build could not be run here (no pip/venv on the host), so Python 3.14 for that job is also untested.

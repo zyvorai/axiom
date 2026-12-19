@@ -1,7 +1,7 @@
 # Zyvor Axiom Architecture
 
 ```text
-Browser (React 19 + Tailwind + shadcn/ui SPA, built via CRACO, embedded in Go binary)
+Browser (React 19 + Tailwind + shadcn/ui SPA, built with Vite, embedded in Go binary)
   |  HTTPS + JSON
   |  chunked log follow · pod exec (one-shot + interactive PTY WebSocket) · pod window proxy
   v
