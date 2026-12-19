@@ -2086,5 +2086,88 @@
       "scoped": "Namespace-scoped",
       "chart": "Accounts by role"
     }
+  },
+  "charts": {
+    "gauge": {
+      "aria": "{{label}}: {{pct}}% full, {{state}}",
+      "ok": "OK",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "lane": {
+      "warning": "Warning events: {{count}}, {{from}} to {{to}}",
+      "normal": "Normal events: {{count}}, {{from}} to {{to}}",
+      "aria": "Event timeline, last {{hours}} hours, {{count}} events in total",
+      "name": {
+        "warning": "Warnings",
+        "normal": "Normal"
+      },
+      "hoursAgo": "{{hours}} h ago",
+      "now": "now"
+    },
+    "worksWith": {
+      "title": "Works with",
+      "description": "Systems Axiom reads from or connects to. Each one links to its documentation.",
+      "note": {
+        "billing": "billing"
+      },
+      "opensDocs": "(opens documentation)",
+      "disclaimer": "Product names and logos belong to their owners; shown to indicate compatibility, no endorsement implied."
+    },
+    "phases": {
+      "title": "Pod phases",
+      "running": "Running",
+      "pending": "Pending",
+      "done": "Completed",
+      "failing": "Failing",
+      "aria": "Pods by phase: {{summary}}"
+    },
+    "headroom": {
+      "title": "Capacity headroom",
+      "cpu": "CPU",
+      "memory": "Memory",
+      "storage": "Storage",
+      "pods": "Pods",
+      "detail": "{{used}} of {{cap}}"
+    },
+    "restarts": {
+      "title": "Restart leaders",
+      "none": "No pod has restarted.",
+      "tip": "{{name}}: {{count}} restarts",
+      "text": "{{count}}"
+    },
+    "heat": {
+      "title": "Namespaces by pod phase",
+      "rowHeader": "Namespace",
+      "caption": "Pods per namespace by phase",
+      "cell": "{{ns}}, {{phase}}: {{count}}",
+      "other": "Other ({{count}} namespaces)",
+      "low": "fewer",
+      "high": "more"
+    },
+    "events": {
+      "title": "Events, last 24 hours",
+      "empty": "No events in the last 24 hours.",
+      "description": "Each marker is one hour; size shows how many events."
+    },
+    "spark": {
+      "aria": "{{name}} CPU over the last {{n}} samples: low {{min}}, high {{max}}, now {{last}} (millicores)",
+      "none": "no history"
+    },
+    "storage": {
+      "title": "Provisioned by storage class",
+      "text": "{{count}} claims",
+      "aria": "Provisioned capacity per storage class: {{summary}}",
+      "empty": "No volume claims to chart."
+    },
+    "alerts": {
+      "title": "Warnings, last 24 hours",
+      "allClear": "Nothing is firing and there are no recent warnings."
+    },
+    "gitops": {
+      "title": "GitOps sync status"
+    },
+    "noHistory": "No history yet.",
+    "sceneNone": "Illustration: no data yet"
   }
 }

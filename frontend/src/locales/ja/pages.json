@@ -2069,5 +2069,88 @@
       "scoped": "ネームスペース限定",
       "chart": "ロール別のアカウント"
     }
+  },
+  "charts": {
+    "gauge": {
+      "aria": "{{label}}: 使用率 {{pct}}%、{{state}}",
+      "ok": "正常",
+      "high": "高め",
+      "critical": "危険"
+    },
+    "lane": {
+      "warning": "警告イベント: {{count}} 件、{{from}}〜{{to}}",
+      "normal": "通常イベント: {{count}} 件、{{from}}〜{{to}}",
+      "aria": "イベントのタイムライン、過去 {{hours}} 時間、合計 {{count}} 件",
+      "name": {
+        "warning": "警告",
+        "normal": "通常"
+      },
+      "hoursAgo": "{{hours}} 時間前",
+      "now": "現在"
+    },
+    "worksWith": {
+      "title": "対応するもの",
+      "description": "Axiom が読み取る、または接続するシステムです。各項目はそのドキュメントにリンクします。",
+      "note": {
+        "billing": "課金"
+      },
+      "opensDocs": "（ドキュメントを開きます）",
+      "disclaimer": "製品名とロゴは各所有者に帰属します。互換性を示すために表示しており、推奨を意味するものではありません。"
+    },
+    "phases": {
+      "title": "Pod のフェーズ",
+      "running": "実行中",
+      "pending": "保留中",
+      "done": "完了",
+      "failing": "異常",
+      "aria": "フェーズ別の Pod: {{summary}}"
+    },
+    "headroom": {
+      "title": "容量の余裕",
+      "cpu": "CPU",
+      "memory": "メモリ",
+      "storage": "ストレージ",
+      "pods": "Pod",
+      "detail": "{{cap}} 中 {{used}}"
+    },
+    "restarts": {
+      "title": "再起動の多い Pod",
+      "none": "再起動した Pod はありません。",
+      "tip": "{{name}}: 再起動 {{count}} 回",
+      "text": "{{count}}"
+    },
+    "heat": {
+      "title": "Pod フェーズ別の Namespace",
+      "rowHeader": "Namespace",
+      "caption": "Namespace ごとのフェーズ別 Pod 数",
+      "cell": "{{ns}}、{{phase}}: {{count}}",
+      "other": "その他（{{count}} Namespace）",
+      "low": "少",
+      "high": "多"
+    },
+    "events": {
+      "title": "イベント、過去 24 時間",
+      "empty": "過去 24 時間のイベントはありません。",
+      "description": "マーカーは 1 時間ごとで、大きさはイベント数を表します。"
+    },
+    "spark": {
+      "aria": "{{name}} の CPU（直近 {{n}} サンプル）: 最小 {{min}}、最大 {{max}}、現在 {{last}}（ミリコア）",
+      "none": "履歴なし"
+    },
+    "storage": {
+      "title": "ストレージクラス別のプロビジョニング",
+      "text": "{{count}} クレーム",
+      "aria": "ストレージクラス別のプロビジョニング容量: {{summary}}",
+      "empty": "表示するボリュームクレームがありません。"
+    },
+    "alerts": {
+      "title": "警告、過去 24 時間",
+      "allClear": "発報中のものはなく、最近の警告もありません。"
+    },
+    "gitops": {
+      "title": "GitOps の同期状態"
+    },
+    "noHistory": "まだ履歴がありません。",
+    "sceneNone": "イラスト: まだデータがありません"
   }
 }

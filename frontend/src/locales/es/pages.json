@@ -2086,5 +2086,88 @@
       "scoped": "Limitadas a namespaces",
       "chart": "Cuentas por rol"
     }
+  },
+  "charts": {
+    "gauge": {
+      "aria": "{{label}}: {{pct}} % usado, {{state}}",
+      "ok": "OK",
+      "high": "Alto",
+      "critical": "Crítico"
+    },
+    "lane": {
+      "warning": "Eventos de advertencia: {{count}}, de {{from}} a {{to}}",
+      "normal": "Eventos normales: {{count}}, de {{from}} a {{to}}",
+      "aria": "Cronología de eventos, últimas {{hours}} horas, {{count}} eventos en total",
+      "name": {
+        "warning": "Advertencias",
+        "normal": "Normal"
+      },
+      "hoursAgo": "hace {{hours}} h",
+      "now": "ahora"
+    },
+    "worksWith": {
+      "title": "Compatible con",
+      "description": "Sistemas de los que Axiom lee o a los que se conecta. Cada uno enlaza con su documentación.",
+      "note": {
+        "billing": "facturación"
+      },
+      "opensDocs": "(abre la documentación)",
+      "disclaimer": "Los nombres de producto y los logotipos pertenecen a sus propietarios; se muestran para indicar compatibilidad, sin implicar aval."
+    },
+    "phases": {
+      "title": "Fases de los pods",
+      "running": "En ejecución",
+      "pending": "Pendiente",
+      "done": "Completado",
+      "failing": "Con fallos",
+      "aria": "Pods por fase: {{summary}}"
+    },
+    "headroom": {
+      "title": "Margen de capacidad",
+      "cpu": "CPU",
+      "memory": "Memoria",
+      "storage": "Almacenamiento",
+      "pods": "Pods",
+      "detail": "{{used}} de {{cap}}"
+    },
+    "restarts": {
+      "title": "Más reinicios",
+      "none": "Ningún pod se ha reiniciado.",
+      "tip": "{{name}}: {{count}} reinicios",
+      "text": "{{count}}"
+    },
+    "heat": {
+      "title": "Espacios de nombres por fase de pod",
+      "rowHeader": "Espacio de nombres",
+      "caption": "Pods por espacio de nombres y fase",
+      "cell": "{{ns}}, {{phase}}: {{count}}",
+      "other": "Otros ({{count}} espacios de nombres)",
+      "low": "menos",
+      "high": "más"
+    },
+    "events": {
+      "title": "Eventos, últimas 24 horas",
+      "empty": "No hay eventos en las últimas 24 horas.",
+      "description": "Cada marca es una hora; el tamaño indica cuántos eventos hubo."
+    },
+    "spark": {
+      "aria": "{{name}} CPU en las últimas {{n}} muestras: mín. {{min}}, máx. {{max}}, ahora {{last}} (milinúcleos)",
+      "none": "sin historial"
+    },
+    "storage": {
+      "title": "Aprovisionado por clase de almacenamiento",
+      "text": "{{count}} reclamaciones",
+      "aria": "Capacidad aprovisionada por clase de almacenamiento: {{summary}}",
+      "empty": "No hay reclamaciones de volumen que mostrar."
+    },
+    "alerts": {
+      "title": "Advertencias, últimas 24 horas",
+      "allClear": "No se está disparando nada y no hay advertencias recientes."
+    },
+    "gitops": {
+      "title": "Estado de sincronización GitOps"
+    },
+    "noHistory": "Aún no hay historial.",
+    "sceneNone": "Ilustración: aún no hay datos"
   }
 }

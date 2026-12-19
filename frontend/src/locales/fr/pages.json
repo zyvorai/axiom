@@ -2086,5 +2086,88 @@
       "scoped": "Limités à des namespaces",
       "chart": "Comptes par rôle"
     }
+  },
+  "charts": {
+    "gauge": {
+      "aria": "{{label}} : {{pct}} % utilisé, {{state}}",
+      "ok": "OK",
+      "high": "Élevé",
+      "critical": "Critique"
+    },
+    "lane": {
+      "warning": "Événements d’avertissement : {{count}}, de {{from}} à {{to}}",
+      "normal": "Événements normaux : {{count}}, de {{from}} à {{to}}",
+      "aria": "Chronologie des événements, {{hours}} dernières heures, {{count}} événements au total",
+      "name": {
+        "warning": "Avertissements",
+        "normal": "Normal"
+      },
+      "hoursAgo": "il y a {{hours}} h",
+      "now": "maintenant"
+    },
+    "worksWith": {
+      "title": "Compatible avec",
+      "description": "Systèmes dont Axiom lit les données ou auxquels il se connecte. Chacun renvoie vers sa documentation.",
+      "note": {
+        "billing": "facturation"
+      },
+      "opensDocs": "(ouvre la documentation)",
+      "disclaimer": "Les noms de produits et les logos appartiennent à leurs propriétaires ; ils indiquent la compatibilité, sans aucune approbation."
+    },
+    "phases": {
+      "title": "Phases des pods",
+      "running": "En cours",
+      "pending": "En attente",
+      "done": "Terminé",
+      "failing": "En échec",
+      "aria": "Pods par phase : {{summary}}"
+    },
+    "headroom": {
+      "title": "Marge de capacité",
+      "cpu": "CPU",
+      "memory": "Mémoire",
+      "storage": "Stockage",
+      "pods": "Pods",
+      "detail": "{{used}} sur {{cap}}"
+    },
+    "restarts": {
+      "title": "Plus de redémarrages",
+      "none": "Aucun pod n’a redémarré.",
+      "tip": "{{name}} : {{count}} redémarrages",
+      "text": "{{count}}"
+    },
+    "heat": {
+      "title": "Namespaces par phase de pod",
+      "rowHeader": "Namespace",
+      "caption": "Pods par namespace et par phase",
+      "cell": "{{ns}}, {{phase}} : {{count}}",
+      "other": "Autres ({{count}} namespaces)",
+      "low": "moins",
+      "high": "plus"
+    },
+    "events": {
+      "title": "Événements, 24 dernières heures",
+      "empty": "Aucun événement ces 24 dernières heures.",
+      "description": "Chaque repère couvre une heure ; sa taille indique le nombre d’événements."
+    },
+    "spark": {
+      "aria": "{{name}} CPU sur les {{n}} derniers relevés : min. {{min}}, max. {{max}}, actuel {{last}} (millicores)",
+      "none": "pas d’historique"
+    },
+    "storage": {
+      "title": "Provisionné par classe de stockage",
+      "text": "{{count}} claims",
+      "aria": "Capacité provisionnée par classe de stockage : {{summary}}",
+      "empty": "Aucun claim de volume à représenter."
+    },
+    "alerts": {
+      "title": "Avertissements, 24 dernières heures",
+      "allClear": "Rien ne se déclenche et il n’y a pas d’avertissement récent."
+    },
+    "gitops": {
+      "title": "État de synchronisation GitOps"
+    },
+    "noHistory": "Pas encore d’historique.",
+    "sceneNone": "Illustration : pas encore de données"
   }
 }

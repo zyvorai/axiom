@@ -39,7 +39,8 @@ import GitOpsEditDialog from "@/components/GitOpsEditDialog";
 import GitOpsCredentials, { CredentialsButton } from "@/components/GitOpsRepoCreds";
 import { useAuth } from "@/lib/auth";
 import { useNamespace } from "@/lib/namespace";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatusBar } from "@/components/Viz";
+import HBars from "@/components/charts/HBars";
 
 const TABS = [
     { key: "helm", labelKey: "pages:ops.tabs.helm", icon: Anchor },
@@ -336,6 +337,21 @@ function GitOpsTab() {
                 <Plus size={14} /> {t("pages:ops.gitops.newApplication")}
             </button>
         </div>
+        {Array.isArray(apps) && apps.length > 0 && (
+            <div className="card" data-testid="gitops-sync-strip">
+                <p className="cg-sub">{t("pages:charts.gitops.title")}</p>
+                <StatusBar
+                    thin
+                    segments={(() => {
+                        const tone = { Synced: "green", Ready: "green", Healthy: "green", OutOfSync: "amber", Progressing: "amber", Suspended: "muted", Unknown: "muted", NotReady: "red", Degraded: "red", Failed: "red" };
+                        const by = new Map();
+                        apps.forEach((a) => by.set(a.sync || a.status || "Unknown", (by.get(a.sync || a.status || "Unknown") || 0) + 1));
+                        return [...by.entries()].map(([k, v]) => ({ key: k, label: t(`common:status.${k}`, { defaultValue: k }), value: v, tone: tone[k] || "blue" }));
+                    })()}
+                    ariaLabel={t("pages:charts.gitops.title")}
+                />
+            </div>
+        )}
         <div className="card p-0">
             <TablePanel
                 items={apps}
@@ -1161,6 +1177,17 @@ function CostTab() {
             <CostIdle />
             <div className="card p-0">
                 <div className="panel-h">{t("pages:ops.cost.byNamespace")}</div>
+                {Array.isArray(cost.namespaces) && cost.namespaces.some((n) => n.monthlyUsd > 0) && (
+                    <div className="px-4 pt-3" data-testid="cost-ns-bars">
+                        <HBars
+                            ariaLabel={t("pages:ops.cost.byNamespace")}
+                            rows={[...cost.namespaces]
+                                .sort((a, b) => b.monthlyUsd - a.monthlyUsd)
+                                .slice(0, 6)
+                                .map((n) => ({ key: n.namespace, label: n.namespace, value: n.monthlyUsd, text: `$${Math.round(n.monthlyUsd).toLocaleString()}` }))}
+                        />
+                    </div>
+                )}
                 <TablePanel
                     items={cost.namespaces}
                     empty={t("pages:ops.cost.noNamespaceData")}

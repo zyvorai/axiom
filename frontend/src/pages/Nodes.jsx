@@ -4,6 +4,8 @@ import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
 import NodeHeatmap from "@/components/NodeHeatmap";
+import Spark from "@/components/charts/Spark";
+import { useNodeSeries } from "@/lib/nodeHeat";
 import "@/styles/dashboard.css";
 import { RingGauge, toneForPct } from "@/components/Viz";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -33,6 +35,7 @@ export default function Nodes() {
     const { t } = useTranslation();
     const [nodes, setNodes] = useState(null);
     const [busy, setBusy] = useState("");
+    const series = useNodeSeries(nodes);
 
     const load = () => api.get("/nodes").then((r) => setNodes(r.data));
 
@@ -103,6 +106,22 @@ export default function Nodes() {
                         </div>
                         <div className="-mt-2 mb-3.5 text-[12.5px] text-ink-3">
                             {n.role} · {n.internalIp}
+                        </div>
+
+                        <div className="cg-node-spark" data-testid={`node-spark-${n.name}`}>
+                            <span>{t("common:fields.cpu")}</span>
+                            <Spark
+                                values={series[n.name]}
+                                width={120}
+                                height={26}
+                                label={(() => {
+                                    const v = series[n.name] || [];
+                                    return v.length > 1
+                                        ? t("pages:charts.spark.aria", { name: n.name, n: v.length, min: Math.round(Math.min(...v)), max: Math.round(Math.max(...v)), last: Math.round(v[v.length - 1]) })
+                                        : t("pages:charts.spark.none");
+                                })()}
+                            />
+                            <b>{series[n.name]?.length > 1 ? `${Math.round(series[n.name][series[n.name].length - 1])} m` : t("pages:charts.spark.none")}</b>
                         </div>
 
                         {Number(n.allocatablePods) > 0 && (

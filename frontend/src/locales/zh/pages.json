@@ -2069,5 +2069,88 @@
       "scoped": "限定命名空间",
       "chart": "按角色统计的账户"
     }
+  },
+  "charts": {
+    "gauge": {
+      "aria": "{{label}}：已用 {{pct}}%，{{state}}",
+      "ok": "正常",
+      "high": "偏高",
+      "critical": "严重"
+    },
+    "lane": {
+      "warning": "警告事件：{{count}} 个，{{from}} 至 {{to}}",
+      "normal": "普通事件：{{count}} 个，{{from}} 至 {{to}}",
+      "aria": "事件时间线，最近 {{hours}} 小时，共 {{count}} 个事件",
+      "name": {
+        "warning": "警告",
+        "normal": "普通"
+      },
+      "hoursAgo": "{{hours}} 小时前",
+      "now": "现在"
+    },
+    "worksWith": {
+      "title": "兼容",
+      "description": "Axiom 读取或连接的系统。每一项都链接到其文档。",
+      "note": {
+        "billing": "计费"
+      },
+      "opensDocs": "（打开文档）",
+      "disclaimer": "产品名称和徽标归其各自所有者所有；此处展示仅用于说明兼容性，不代表任何认可。"
+    },
+    "phases": {
+      "title": "Pod 阶段",
+      "running": "运行中",
+      "pending": "等待中",
+      "done": "已完成",
+      "failing": "失败",
+      "aria": "按阶段统计的 Pod：{{summary}}"
+    },
+    "headroom": {
+      "title": "容量余量",
+      "cpu": "CPU",
+      "memory": "内存",
+      "storage": "存储",
+      "pods": "Pod",
+      "detail": "{{cap}} 中的 {{used}}"
+    },
+    "restarts": {
+      "title": "重启最多",
+      "none": "没有 Pod 重启过。",
+      "tip": "{{name}}：重启 {{count}} 次",
+      "text": "{{count}}"
+    },
+    "heat": {
+      "title": "按 Pod 阶段划分的命名空间",
+      "rowHeader": "命名空间",
+      "caption": "各命名空间按阶段的 Pod 数",
+      "cell": "{{ns}}，{{phase}}：{{count}}",
+      "other": "其他（{{count}} 个命名空间）",
+      "low": "少",
+      "high": "多"
+    },
+    "events": {
+      "title": "事件，最近 24 小时",
+      "empty": "最近 24 小时没有事件。",
+      "description": "每个标记代表一小时，大小表示事件数量。"
+    },
+    "spark": {
+      "aria": "{{name}} 最近 {{n}} 个采样的 CPU：最低 {{min}}，最高 {{max}}，当前 {{last}}（毫核）",
+      "none": "无历史数据"
+    },
+    "storage": {
+      "title": "按存储类划分的已配置容量",
+      "text": "{{count}} 个声明",
+      "aria": "按存储类划分的已配置容量：{{summary}}",
+      "empty": "没有可绘制的卷声明。"
+    },
+    "alerts": {
+      "title": "警告，最近 24 小时",
+      "allClear": "没有触发中的告警，也没有近期警告。"
+    },
+    "gitops": {
+      "title": "GitOps 同步状态"
+    },
+    "noHistory": "暂无历史数据。",
+    "sceneNone": "插图：暂无数据"
   }
 }
