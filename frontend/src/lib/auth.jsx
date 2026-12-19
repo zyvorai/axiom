@@ -11,6 +11,11 @@ const AuthContext = createContext({
     samlLoginUrl: null,
 });
 
+function limitedResult(e) {
+    const secs = parseInt(e?.response?.headers?.["retry-after"], 10);
+    return `limited:${Number.isFinite(secs) && secs > 0 ? secs : 30}`;
+}
+
 function initials(name) {
     return (name || "?")
         .split(/[\s.@_-]+/)
@@ -59,7 +64,8 @@ export function AuthProvider({ children }) {
     }, [loadSession]);
 
     // Returns "ok", "mfa" (the password was right but this account needs a
-    // second factor: ask for a code and call again with it) or "denied".
+    // second factor: ask for a code and call again with it), "denied", or
+    // "limited:<seconds>" when the server's failed-login backoff answered 429.
     const signInLocal = useCallback(
         async (username, password, code) => {
             if (code) {
@@ -69,6 +75,7 @@ export function AuthProvider({ children }) {
                 try {
                     await api.post("/auth/login", { username, password, code });
                 } catch (e) {
+                    if (e?.response?.status === 429) return limitedResult(e);
                     return e?.response?.data?.mfa ? "mfa-denied" : "denied";
                 }
                 return (await loadSession()) ? "ok" : "denied";
@@ -79,6 +86,7 @@ export function AuthProvider({ children }) {
                 await api.get("/session");
             } catch (e) {
                 clearBasicAuth();
+                if (e?.response?.status === 429) return limitedResult(e);
                 const needsCode = e?.response?.status === 401 && e?.response?.headers?.["x-axiom-mfa"] === "required";
                 return needsCode ? "mfa" : "denied";
             }
