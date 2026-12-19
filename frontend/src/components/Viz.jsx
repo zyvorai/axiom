@@ -245,3 +245,91 @@ export function SummaryCard({ ring, title, lead, children, className, ...rest })
         </div>
     );
 }
+
+/**
+ * Slim stat strip for list pages: 2-4 numbers (`stats: [{ key, label, value }]`) and one compact
+ * chart as `children`. It stacks on narrow screens. The group is named by `ariaLabel`; the chart
+ * inside carries its own accessible name and visible legend/values.
+ */
+export function StatStrip({ stats, ariaLabel, children, className }) {
+    return (
+        <div className={cn("card ui-strip", className)} role="group" aria-label={ariaLabel}>
+            <dl className="ui-strip-stats">
+                {stats.map((s) => (
+                    <div key={s.key}>
+                        <dt>{s.label}</dt>
+                        <dd>{s.value}</dd>
+                    </div>
+                ))}
+            </dl>
+            {children ? <div className="ui-strip-viz">{children}</div> : null}
+        </div>
+    );
+}
+
+/**
+ * Tiny stacked column chart over time. `buckets`: [{ key, segments: [{ key, value, tone }] }].
+ * `startLabel` / `endLabel` are printed under the first and last column; each column has a
+ * `title` with its counts. Pair it with a StatusBar legend so colour is never the only cue.
+ */
+export function BucketBars({ buckets, startLabel, endLabel, ariaLabel, height = 44 }) {
+    const peak = Math.max(1, ...buckets.map((b) => b.segments.reduce((n, s) => n + s.value, 0)));
+    return (
+        <div className="ui-buckets">
+            <div className="ui-buckets-cols" style={{ height }} role="img" aria-label={ariaLabel}>
+                {buckets.map((b) => {
+                    const sum = b.segments.reduce((n, s) => n + s.value, 0);
+                    return (
+                        <span key={b.key} className="ui-buckets-col" title={b.title}>
+                            <span className="ui-buckets-stack" style={{ height: `${(sum / peak) * 100}%` }}>
+                                {b.segments
+                                    .filter((s) => s.value > 0)
+                                    .map((s) => (
+                                        <i key={s.key} style={{ flexGrow: s.value, "--c": toneColor(s.tone) }} />
+                                    ))}
+                            </span>
+                        </span>
+                    );
+                })}
+            </div>
+            <div className="ui-buckets-axis" aria-hidden="true">
+                <span>{startLabel}</span>
+                <span>{endLabel}</span>
+            </div>
+        </div>
+    );
+}
+
+/**
+ * A short list of labelled bars (e.g. usage per namespace). `rows`: [{ key, label, sub?, value, max, tone, text }].
+ * Each row shows its label and value as text, so the bar is only a visual aid.
+ */
+export function BarList({ rows, ariaLabel }) {
+    return (
+        <ul className="ui-barlist" aria-label={ariaLabel}>
+            {rows.map((r) => (
+                <li key={r.key}>
+                    <span className="ui-barlist-l" title={r.sub ? `${r.label} (${r.sub})` : r.label}>
+                        {r.label}
+                        {r.sub ? <small>{r.sub}</small> : null}
+                    </span>
+                    <MiniBar value={r.value} max={r.max} tone={r.tone} text={r.text} />
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+const CATEGORY_TONES = ["blue", "teal", "purple", "amber", "orange", "muted"];
+
+/** Group items by a plain label into StatusBar segments, cycling through distinct tones (most common first). */
+export function tallyBy(items, pick) {
+    const counts = new Map();
+    for (const it of items || []) {
+        const k = String(pick(it));
+        counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([label, value], i) => ({ key: label, label, value, tone: CATEGORY_TONES[i % CATEGORY_TONES.length] }));
+}

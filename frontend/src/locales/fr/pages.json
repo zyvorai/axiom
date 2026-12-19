@@ -2028,5 +2028,62 @@
     "degraded": "Dégradé",
     "unreachable": "Injoignable",
     "unknown": "Inconnu"
+  },
+  "strip": {
+    "events": {
+      "aria": "Résumé des événements",
+      "total": "Événements",
+      "warnings": "Avertissements",
+      "normal": "Normal",
+      "objects": "Objets",
+      "chart": "Événements dans le temps, du plus ancien au plus récent : {{warning}} avertissements, {{normal}} normaux",
+      "now": "maintenant"
+    },
+    "jobs": {
+      "aria": "Résumé des jobs",
+      "cronJobs": "CronJobs",
+      "suspended": "Suspendus",
+      "jobs": "Jobs",
+      "failed": "En échec",
+      "chart": "Jobs par statut"
+    },
+    "quotas": {
+      "aria": "Résumé des quotas",
+      "quotas": "Quotas",
+      "namespaces": "Namespaces",
+      "near": "À 80 % ou plus",
+      "chart": "Plus forte utilisation par rapport à la limite stricte",
+      "usage": "{{used}} sur {{hard}} ({{pct}} %)"
+    },
+    "services": {
+      "aria": "Résumé des services",
+      "total": "Services",
+      "noEndpoints": "Sans endpoints",
+      "exposed": "Exposés à l'extérieur",
+      "chart": "Services par type"
+    },
+    "ingresses": {
+      "aria": "Résumé des ingresses",
+      "total": "Ingresses",
+      "hosts": "Hôtes",
+      "tls": "Avec TLS",
+      "chart": "Ingresses par classe",
+      "noClass": "Sans classe"
+    },
+    "hpa": {
+      "aria": "Résumé des autoscalers",
+      "total": "Autoscalers",
+      "atMax": "Au maximum de réplicas",
+      "scaling": "En cours de mise à l'échelle",
+      "chart": "Utilisation actuelle par rapport à la cible",
+      "usage": "{{current}} % sur {{target}} % cible"
+    },
+    "users": {
+      "aria": "Résumé des comptes",
+      "total": "Comptes",
+      "mfa": "2FA activée",
+      "scoped": "Limités à des namespaces",
+      "chart": "Comptes par rôle"
+    }
   }
 }

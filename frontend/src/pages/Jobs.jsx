@@ -15,7 +15,7 @@ import NamespaceFilter from "@/components/NamespaceFilter";
 import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, StatusBar, tallyStatus } from "@/components/Viz";
 
 function Section({ title, icon: Icon, rows, columns, empty }) {
     const { t } = useTranslation();
@@ -175,6 +175,20 @@ export default function Jobs() {
                     </>
                 }
             />
+
+            {shownCronJobs.length + shownJobs.length > 0 && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.jobs.aria")}
+                    stats={[
+                        { key: "c", label: t("pages:strip.jobs.cronJobs"), value: shownCronJobs.length },
+                        { key: "s", label: t("pages:strip.jobs.suspended"), value: shownCronJobs.filter((c) => c.suspend).length },
+                        { key: "j", label: t("pages:strip.jobs.jobs"), value: shownJobs.length },
+                        { key: "f", label: t("pages:strip.jobs.failed"), value: shownJobs.filter((j) => j.status === "Failed").length },
+                    ]}
+                >
+                    {shownJobs.length > 0 && <StatusBar thin ariaLabel={t("pages:strip.jobs.chart")} segments={tallyStatus(shownJobs, (j) => j.status, t)} />}
+                </StatStrip>
+            )}
 
             <Section
                 title={t("pages:jobs.cronJobs.title")}

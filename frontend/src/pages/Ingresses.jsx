@@ -11,7 +11,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, StatusBar, tallyBy } from "@/components/Viz";
 
 function providerTone(provider) {
     switch (provider) {
@@ -99,6 +99,19 @@ export default function Ingresses() {
                     </>
                 }
             />
+
+            {rows.length > 0 && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.ingresses.aria")}
+                    stats={[
+                        { key: "t", label: t("pages:strip.ingresses.total"), value: rows.length },
+                        { key: "h", label: t("pages:strip.ingresses.hosts"), value: new Set(rows.flatMap((i) => i.hosts || [])).size },
+                        { key: "l", label: t("pages:strip.ingresses.tls"), value: rows.filter((i) => i.tls).length },
+                    ]}
+                >
+                    <StatusBar thin ariaLabel={t("pages:strip.ingresses.chart")} segments={tallyBy(rows, (i) => i.class || t("pages:strip.ingresses.noClass"))} />
+                </StatStrip>
+            )}
 
             <GlassCard className="space-y-2 p-4">
                 <div className="flex flex-wrap items-center gap-2 text-sm font-medium">

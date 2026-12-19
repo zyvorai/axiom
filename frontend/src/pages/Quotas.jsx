@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Gauge, Ruler, ShieldHalf, ArrowUpDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, BarList } from "@/components/Viz";
 
 function Section({ title, icon: Icon, rows, columns, empty }) {
     return (
@@ -58,6 +58,28 @@ function ResourceMap({ map }) {
     );
 }
 
+const QTY = { n: 1e-9, u: 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9, T: 1e12, P: 1e15, Ki: 1024, Mi: 1024 ** 2, Gi: 1024 ** 3, Ti: 1024 ** 4, Pi: 1024 ** 5 };
+/** Kubernetes quantity ("500m", "12Gi", "20") to a number; null when it is not one. */
+function qty(v) {
+    const m = /^([0-9.]+)([A-Za-z]{0,2})$/.exec(String(v ?? "").trim());
+    if (!m || (m[2] && !(m[2] in QTY))) return null;
+    return parseFloat(m[1]) * (m[2] ? QTY[m[2]] : 1);
+}
+
+/** Every used/hard pair across the quotas as a ratio, highest first. */
+function quotaUsage(quotas) {
+    const out = [];
+    for (const q of quotas) {
+        for (const [res, hardRaw] of Object.entries(q.hard || {})) {
+            const hard = qty(hardRaw);
+            const used = qty((q.used || {})[res]);
+            if (!hard || used == null) continue;
+            out.push({ q, res, usedRaw: (q.used || {})[res], hardRaw, ratio: used / hard });
+        }
+    }
+    return out.sort((a, b) => b.ratio - a.ratio);
+}
+
 export default function Quotas() {
     const { t } = useTranslation();
     const [quotas, setQuotas] = useState(null);
@@ -99,6 +121,37 @@ export default function Quotas() {
                 title={t("pages:quotas.title")}
                 description={t("pages:quotas.description")}
             />
+
+            {(() => {
+                const usage = quotaUsage(quotas);
+                if (usage.length === 0) return null;
+                return (
+                    <StatStrip
+                        ariaLabel={t("pages:strip.quotas.aria")}
+                        stats={[
+                            { key: "q", label: t("pages:strip.quotas.quotas"), value: quotas.length },
+                            { key: "n", label: t("pages:strip.quotas.namespaces"), value: new Set(quotas.map((q) => q.namespace)).size },
+                            { key: "h", label: t("pages:strip.quotas.near"), value: usage.filter((u) => u.ratio >= 0.8).length },
+                        ]}
+                    >
+                        <BarList
+                            ariaLabel={t("pages:strip.quotas.chart")}
+                            rows={usage.slice(0, 5).map((u) => {
+                                const pct = Math.round(u.ratio * 100);
+                                return {
+                                    key: `${u.q.namespace}/${u.q.name}/${u.res}`,
+                                    label: u.q.namespace,
+                                    sub: u.res,
+                                    value: Math.min(pct, 100),
+                                    max: 100,
+                                    tone: pct >= 90 ? "red" : pct >= 80 ? "amber" : "green",
+                                    text: t("pages:strip.quotas.usage", { used: u.usedRaw, hard: u.hardRaw, pct }),
+                                };
+                            })}
+                        />
+                    </StatStrip>
+                );
+            })()}
 
             <Section
                 title={t("pages:quotas.resourceQuotas.title")}

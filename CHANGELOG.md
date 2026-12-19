@@ -4,6 +4,9 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Summary strips on list pages.** Events (events over time, warning/normal split), Jobs, Quotas (highest usage against hard limits), Services and Ingresses (type/class breakdown), Autoscaling (current vs target utilisation) and Users (role split) show a slim strip of 2-4 numbers and one compact chart above the table, derived from data the page already loads and hidden when there is nothing to show. `Viz.jsx` gains `StatStrip`, `BucketBars`, `BarList` and `tallyBy`; strings are `pages:strip.*` in all 8 locales.
+
 ### Changed
 - **Axiom has its own mark.** The top bar and the sign-in screen show an Axiom tile (blue gradient, white A) instead of the Zyvor Z, and the app now ships `favicon.svg` (it had no icon before). "by Zyvor" stays in the wordmark.
 
