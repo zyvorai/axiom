@@ -63,9 +63,9 @@ async function withApp(browser, env, fn) {
 
 async function signInAs(page, user, pass) {
   await page.goto("/");
-  await page.getByPlaceholder("Username").fill(user);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(user);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByPlaceholder("Password").fill(pass);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(pass);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
   await expect(page.getByTestId("sidebar-nav")).toBeVisible();
 }
@@ -274,9 +274,9 @@ test.describe("require-MFA policy and QR enrolment", () => {
       await expect(page).toHaveURL(/\/login/);
 
       // Signing in with a code lifts the hold.
-      await page.getByPlaceholder("Username").fill("must-mfa");
+      await page.getByRole("textbox", { name: "Username", exact: true }).fill("must-mfa");
       await page.getByRole("button", { name: "Continue", exact: true }).click();
-      await page.getByPlaceholder("Password").fill("pw-pw-pw-pw");
+      await page.getByRole("textbox", { name: "Password", exact: true }).fill("pw-pw-pw-pw");
       await page.getByRole("button", { name: "Sign in to Axiom" }).click();
       await page.getByTestId("login-mfa-code").fill(totp(secret, 1));
       await page.getByTestId("login-mfa-submit").click();

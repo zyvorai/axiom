@@ -38,9 +38,9 @@ function totp(secret, stepOffset = 0) {
 
 async function passwordStep(page, user, pass) {
   await page.goto("/login");
-  await page.getByPlaceholder("Username").fill(user);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(user);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByPlaceholder("Password").fill(pass);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(pass);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
 }
 

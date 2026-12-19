@@ -38,7 +38,7 @@ test("login page: English by default, switching language translates it and persi
     await select.selectOption(lang);
     await expect(page.getByRole("heading", { name: L[lang].hero })).toBeVisible();
     await expect(page.getByRole("button", { name: L[lang].continue, exact: true })).toBeVisible();
-    await expect(page.getByPlaceholder(L[lang].username)).toBeVisible();
+    await expect(page.getByRole("textbox", { name: L[lang].username, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   }
 

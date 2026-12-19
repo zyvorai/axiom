@@ -15,9 +15,9 @@ async function signIn(page) {
   await page.goto("/");
   // Already authenticated sessions land on overview
   if (await page.getByTestId("sidebar-nav").isVisible().catch(() => false)) return;
-  await page.getByPlaceholder("Username").fill(USERNAME);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(USERNAME);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByPlaceholder("Password").fill(PASSWORD);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: /Sign in/ }).click();
   await expect(page.getByTestId("sidebar-nav")).toBeVisible({ timeout: 30000 });
 }

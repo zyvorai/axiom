@@ -129,14 +129,14 @@ async function recover(url) {
 /** Goes to the login page and to the password step, where the SSO links live. */
 async function toPasswordStep(page, username = "someone") {
   await page.goto("/");
-  await page.getByPlaceholder("Username").fill(username);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(username);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByPlaceholder("Password")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Password", exact: true })).toBeVisible();
 }
 
 async function uiLogin(page, username, password) {
   await toPasswordStep(page, username);
-  await page.getByPlaceholder("Password").fill(password);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
 }
 
@@ -637,10 +637,10 @@ test.describe("OIDC SSO (mock IdP)", () => {
         const logout = page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/logout"));
         await page.getByTestId("user-menu-signout").click();
         expect((await logout).status()).toBe(200);
-        await expect(page.getByPlaceholder("Username")).toBeVisible();
+        await expect(page.getByRole("textbox", { name: "Username", exact: true })).toBeVisible();
         expect(await sessionStatus(page)).toBe(401);
         await page.reload();
-        await expect(page.getByPlaceholder("Username")).toBeVisible();
+        await expect(page.getByRole("textbox", { name: "Username", exact: true })).toBeVisible();
       });
     } finally {
       await idp.close();
@@ -1161,7 +1161,7 @@ test.describe("LDAP login (mock directory)", () => {
         await recover(srv.url);
 
         // correct password: signed in, identity is the LDAP username
-        await page.getByPlaceholder("Password").fill("alice-secret"); // still on the password step after the failure
+        await page.getByRole("textbox", { name: "Password", exact: true }).fill("alice-secret"); // still on the password step after the failure
         await page.getByRole("button", { name: "Sign in to Axiom" }).click();
         await expect(page.getByTestId("sidebar-nav")).toBeVisible();
         expect(ldap.binds.at(-1)).toMatchObject({ dn: dnOf("alice"), pw: "alice-secret", ok: true });

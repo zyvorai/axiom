@@ -39,9 +39,9 @@ async function loginAs(browser, baseURL, username, password) {
   const ctx = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
   await page.goto("/");
-  await page.getByPlaceholder("Username").fill(username);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(username);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByPlaceholder("Password").fill(password);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
   return { ctx, page };
 }
@@ -496,7 +496,7 @@ test.describe("settings integrations", () => {
         expect(providers.oidc.client_id).toBe("axiom-e2e");
         const p = await anon.newPage();
         await p.goto("/");
-        await p.getByPlaceholder("Username").fill("someone");
+        await p.getByRole("textbox", { name: "Username", exact: true }).fill("someone");
         await p.getByRole("button", { name: "Continue", exact: true }).click();
         await expect(p.getByRole("link", { name: "Sign in with SSO" })).toHaveAttribute("href", "/api/v1/auth/oidc/login");
         await expect(p.getByText("Lab mode — no SSO configured")).toHaveCount(0);
@@ -582,7 +582,7 @@ test.describe("settings integrations", () => {
       await c.getByLabel("Port", { exact: true }).fill(String(pg.port));
       await c.getByLabel("Database", { exact: true }).fill("platform");
       await c.getByLabel("SSL mode", { exact: true }).fill("disable");
-      await c.getByLabel("Password", { exact: true }).fill(SECRET);
+      await c.getByRole("textbox", { name: "Password", exact: true }).fill(SECRET);
       const put = waitMutation(page, "PUT", /\/integrations$/);
       await c.getByRole("button", { name: "Save" }).click();
       const putRes = await put;
