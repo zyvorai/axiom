@@ -151,6 +151,29 @@
     "notReady": "Non prêts",
     "otherPods": "Non démarrés",
     "storageAria": "{{pct}} % du stockage utilisé",
-    "timeline": "Chronologie"
+    "timeline": "Chronologie",
+    "heat": {
+      "title": "Carte thermique des nœuds",
+      "description": "Charge par nœud. Sélectionnez une tuile pour ouvrir le nœud.",
+      "metricGroup": "Métrique de la carte thermique",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "Mémoire",
+        "pods": "Pods"
+      },
+      "low": "Faible",
+      "high": "Élevée",
+      "noData": "Aucune donnée",
+      "level": {
+        "0": "Faible",
+        "1": "Modérée",
+        "2": "Élevée",
+        "3": "Critique"
+      },
+      "podsOf": "{{used}} pods sur {{cap}}",
+      "cpu": "CPU",
+      "mem": "Mém.",
+      "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
+    }
   }
 }

@@ -4,6 +4,9 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Node heatmap and scroll reveals.** Overview and Nodes show one tile per node shaded by CPU, memory or pod pressure (percentage printed in each tile, links to the node); Overview sections now reveal and count up as they scroll into view, and motion is skipped under reduced-motion. Also fixes the red status colour in dashboard charts.
+
 ### Changed
 - **Axiom has its own mark.** The top bar and the sign-in screen show an Axiom tile (blue gradient, white A) instead of the Zyvor Z, and the app now ships `favicon.svg` (it had no icon before). "by Zyvor" stays in the wordmark.
 

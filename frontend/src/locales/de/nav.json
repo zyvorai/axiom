@@ -151,6 +151,29 @@
     "notReady": "Nicht bereit",
     "otherPods": "Nicht aktiv",
     "storageAria": "{{pct}} % des Speichers belegt",
-    "timeline": "Zeitleiste"
+    "timeline": "Zeitleiste",
+    "heat": {
+      "title": "Knoten-Heatmap",
+      "description": "Auslastung pro Knoten. Kachel wählen, um den Knoten zu öffnen.",
+      "metricGroup": "Heatmap-Metrik",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "Speicher",
+        "pods": "Pods"
+      },
+      "low": "Niedrig",
+      "high": "Hoch",
+      "noData": "Keine Daten",
+      "level": {
+        "0": "Niedrig",
+        "1": "Mäßig",
+        "2": "Hoch",
+        "3": "Kritisch"
+      },
+      "podsOf": "{{used}} von {{cap}} Pods",
+      "cpu": "CPU",
+      "mem": "Spei.",
+      "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
+    }
   }
 }

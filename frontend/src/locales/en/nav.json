@@ -151,6 +151,29 @@
     "notReady": "Not ready",
     "otherPods": "Not running",
     "storageAria": "{{pct}}% of storage in use",
-    "timeline": "Timeline"
+    "timeline": "Timeline",
+    "heat": {
+      "title": "Node heatmap",
+      "description": "Pressure per node. Select a tile to open the node.",
+      "metricGroup": "Heatmap metric",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "Memory",
+        "pods": "Pods"
+      },
+      "low": "Low",
+      "high": "High",
+      "noData": "No data",
+      "level": {
+        "0": "Low",
+        "1": "Moderate",
+        "2": "High",
+        "3": "Critical"
+      },
+      "podsOf": "{{used}} of {{cap}} pods",
+      "cpu": "CPU",
+      "mem": "Mem",
+      "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
+    }
   }
 }

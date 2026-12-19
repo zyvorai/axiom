@@ -150,6 +150,29 @@
     "notReady": "未就绪",
     "otherPods": "未运行",
     "storageAria": "已使用 {{pct}}% 的存储",
-    "timeline": "时间线"
+    "timeline": "时间线",
+    "heat": {
+      "title": "节点热力图",
+      "description": "各节点的负载。选择图块以打开节点。",
+      "metricGroup": "热力图指标",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "内存",
+        "pods": "Pod"
+      },
+      "low": "低",
+      "high": "高",
+      "noData": "无数据",
+      "level": {
+        "0": "低",
+        "1": "中",
+        "2": "高",
+        "3": "严重"
+      },
+      "podsOf": "{{cap}} 个 Pod 中的 {{used}} 个",
+      "cpu": "CPU",
+      "mem": "内存",
+      "tileAria": "{{name}}，{{metric}} {{value}}，{{level}}"
+    }
   }
 }
