@@ -8,7 +8,7 @@ import { nextPreference, useTheme } from "@/lib/theme";
 import { ALL_NAMESPACES, useNamespace } from "@/lib/namespace";
 import NotificationInbox from "@/components/NotificationInbox";
 import UserMenu from "@/components/UserMenu";
-import ZyvorMark from "@/components/ZyvorMark";
+import AxiomMark from "@/components/AxiomMark";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function TopBar({ onToggleSidebar }) {
@@ -29,7 +29,7 @@ export default function TopBar({ onToggleSidebar }) {
             </button>
 
             <Link to="/overview" className="brand" aria-label={t("nav:topbar.home")}>
-                <ZyvorMark size={22} idPrefix="axiom-topbar" className="brand-mark" />
+                <AxiomMark size={22} idPrefix="axiom-topbar" className="brand-mark" />
                 <span className="brand-name">
                     Axiom<span>{t("nav:topbar.byZyvor")}</span>
                 </span>

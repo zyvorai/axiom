@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2, ShieldCheck, ArrowRight, ChevronLeft, CheckCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth";
-import ZyvorMark from "@/components/ZyvorMark";
+import AxiomMark from "@/components/AxiomMark";
 import { SSO, MFA } from "@/constants/testIds";
 import { toast } from "sonner";
 import { Trans, useTranslation } from "react-i18next";
@@ -190,7 +190,7 @@ export default function Login() {
     return (
         <PremiumLoginShell
             data-testid={SSO.page}
-            logo={<ZyvorMark size={40} idPrefix="axiom-login" className="axiom-login-mark" />}
+            logo={<AxiomMark size={40} idPrefix="axiom-login" className="axiom-login-mark" />}
             productName="Axiom"
             productWordmark="Axiom"
             heroTitle={t("auth:login.heroTitle")}
