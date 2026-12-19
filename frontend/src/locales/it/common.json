@@ -150,14 +150,18 @@
       "density": "Densità righe",
       "comfortable": "Comoda",
       "compact": "Compatta",
-      "rows": "{{total}} righe"
+      "rows": "{{total}} righe",
+      "columnsLabel": "Scegli le colonne visibili",
+      "columnsShown": "Colonne {{shown}}/{{total}}",
+      "columnsReset": "Adatta alla larghezza"
     },
     "empty": {
       "clearSearch": "Cancella ricerca"
     },
     "copy": {
       "label": "Copia {{what}}",
-      "done": "{{what}} copiato"
+      "done": "{{what}} copiato",
+      "kubectl": "comando kubectl"
     },
     "undo": {
       "label": "Annulla",

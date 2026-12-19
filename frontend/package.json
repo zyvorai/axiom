@@ -69,7 +69,7 @@
     "build": "vite build",
     "lint:design": "sh scripts/lint-design.sh",
     "lint:a11y": "node scripts/lint-a11y.js",
-    "test:unit": "node --test scripts/chartData.test.mjs",
+    "test:unit": "node --test scripts/chartData.test.mjs scripts/metadata.test.mjs",
     "lint:i18n": "node scripts/lint-i18n.js",
     "lint": "sh scripts/lint-design.sh && node scripts/lint-a11y.js && node scripts/lint-i18n.js && eslint src",
     "lint:js": "eslint src",

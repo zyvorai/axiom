@@ -5,6 +5,7 @@ import GlassCard from "@/components/GlassCard";
 import DetailHeader from "@/components/DetailHeader";
 import StatusBadge from "@/components/StatusBadge";
 import FeatureTile from "@/components/FeatureTile";
+import MetadataPanel from "@/components/MetadataPanel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -116,6 +117,13 @@ export default function NamespaceDetail() {
                 <FeatureTile icon={Layers} label={t("pages:namespaceDetail.workloads")} value={workloads.length} />
                 <FeatureTile icon={Network} label={t("pages:namespaces.specs.services")} value={services.length} />
             </div>
+
+            <MetadataPanel
+                target={{ kind: "Namespace", name: ns }}
+                labels={meta.labels}
+                annotations={meta.annotations}
+                onChanged={(res) => setMeta((m) => ({ ...m, labels: res.labels, annotations: res.annotations }))}
+            />
 
             <Tabs defaultValue="pods">
                 <TabsList className="tabs">

@@ -147,14 +147,18 @@
       "density": "行密度",
       "comfortable": "舒适",
       "compact": "紧凑",
-      "rows": "{{total}} 行"
+      "rows": "{{total}} 行",
+      "columnsLabel": "选择可见列",
+      "columnsShown": "列 {{shown}}/{{total}}",
+      "columnsReset": "适应宽度"
     },
     "empty": {
       "clearSearch": "清除搜索"
     },
     "copy": {
       "label": "复制 {{what}}",
-      "done": "已复制 {{what}}"
+      "done": "已复制 {{what}}",
+      "kubectl": "kubectl 命令"
     },
     "undo": {
       "label": "撤销",

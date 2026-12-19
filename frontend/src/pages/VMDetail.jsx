@@ -15,8 +15,9 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import { ArrowLeft, ArrowRightLeft, Check, Copy, Cpu, MemoryStick, Play, Square, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRightLeft, Cpu, MemoryStick, Play, Square, Terminal } from "lucide-react";
 import { toast } from "sonner";
+import CopyButton from "@/components/CopyButton";
 import { VMS } from "@/constants/testIds";
 import { EmptyState } from "@/components/Viz";
 
@@ -30,7 +31,6 @@ const ACTION_TOASTS = {
 function ConsolePanel({ vm }) {
     const { t } = useTranslation();
     const [info, setInfo] = useState(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         let alive = true;
@@ -46,12 +46,6 @@ function ConsolePanel({ vm }) {
     if (info === null) return <Skeleton className="h-40 rounded-xl bg-muted" />;
     if (info === false) return <div className="border-y border-border p-6 text-center text-sm text-muted-foreground">{t("pages:vmDetail.console.unavailable")}</div>;
 
-    const copy = () => {
-        navigator.clipboard?.writeText(info.virtctl);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-    };
-
     return (
         <div className="space-y-4 border-y border-border bg-muted p-6">
             <div className="text-sm font-medium">{info.ready ? t("pages:vmDetail.console.ready") : t("pages:vmDetail.console.notReady")}</div>
@@ -59,9 +53,7 @@ function ConsolePanel({ vm }) {
                 <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vmDetail.console.runLocally")}</div>
                 <div className="flex items-center gap-2 rounded-lg border border-border bg-background/40 px-3 py-2">
                     <code className="mono flex-1 truncate text-xs">{info.virtctl}</code>
-                    <button type="button" onClick={copy} className="text-muted-foreground hover:text-foreground">
-                        {copied ? <Check className="h-3.5 w-3.5 text-tone-green" /> : <Copy className="h-3.5 w-3.5" />}
-                    </button>
+                    <CopyButton value={info.virtctl} what={t("pages:vmDetail.console.copyVirtctl")} />
                 </div>
             </div>
             {info.vncPath && (

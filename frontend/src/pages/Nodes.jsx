@@ -17,6 +17,7 @@ import { toastUndo } from "@/lib/undo";
 // the one-click inverse of a node action (drain has none: it goes through its own confirm flow)
 const INVERSE = { cordon: "uncordon", uncordon: "cordon" };
 import { useTranslation } from "react-i18next";
+import CopyButton from "@/components/CopyButton";
 
 // Toast texts per node action (static keys so every string is checked).
 function nodeActionRequested(t, action, name) {
@@ -105,7 +106,7 @@ export default function Nodes() {
                             <StatusBadge status={n.status} />
                         </div>
                         <div className="-mt-2 mb-3.5 text-[12.5px] text-ink-3">
-                            {n.role} · {n.internalIp}
+                            {n.role} · {n.internalIp}<CopyButton value={n.internalIp} what={t("pages:nodeDetail.copyAddress")} />
                         </div>
 
                         <div className="cg-node-spark" data-testid={`node-spark-${n.name}`}>

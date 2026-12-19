@@ -26,13 +26,14 @@ type DemoProvider struct {
 	vmRunning    map[string]bool
 	extraVolumes []Volume
 	extraVMs     []VirtualMachine
+	meta         map[string]*demoMeta // edited labels/annotations (metadata_demo.go)
 }
 
 func NewDemoProvider() *DemoProvider {
 	d := &DemoProvider{
 		workloads: map[string]Workload{}, pods: map[string][]Pod{}, lastReplicas: map[string]int32{}, sealed: map[string]bool{},
 		namespaces: map[string]*Namespace{}, cordoned: map[string]bool{}, nodeTaints: map[string][]TaintSummary{},
-		rollouts: map[string]*demoRolloutState{}, vmRunning: map[string]bool{},
+		rollouts: map[string]*demoRolloutState{}, vmRunning: map[string]bool{}, meta: map[string]*demoMeta{},
 	}
 	seed := []Workload{
 		{Namespace: "payments", Name: "payments-api", Kind: "Deployment", Image: "ghcr.io/zyvorai/payments:v2.8.4", Desired: 12, Ready: 12, Available: 12, Status: "Healthy", Age: "3d"},
@@ -401,6 +402,7 @@ func (d *DemoProvider) ListNodes(ctx context.Context) ([]Node, error) {
 		if extra := d.nodeTaints[n.Name]; len(extra) > 0 {
 			n.Taints = append(append([]TaintSummary{}, n.Taints...), extra...)
 		}
+		n.Labels, n.Annotations = d.demoMetadataLocked("Node", "", n.Name)
 	}
 	return nodes, nil
 }
@@ -630,7 +632,9 @@ func (d *DemoProvider) ListNamespaces(ctx context.Context) ([]Namespace, error) 
 	}
 	out := make([]Namespace, 0, len(nsMap))
 	for _, n := range nsMap {
-		out = append(out, *n)
+		ns := *n
+		ns.Labels, ns.Annotations = d.demoMetadataLocked("Namespace", "", n.Name)
+		out = append(out, ns)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out, nil

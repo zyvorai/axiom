@@ -44,6 +44,8 @@ import NodeDrainWizard from "@/components/NodeDrainWizard";
 import { NODE_DRAIN } from "@/constants/testIds";
 import { useTranslation, Trans } from "react-i18next";
 import { EmptyState } from "@/components/Viz";
+import CopyButton from "@/components/CopyButton";
+import MetadataPanel from "@/components/MetadataPanel";
 
 // Toast texts per node action (static keys so every string is checked).
 function nodeActionRequested(t, action, name) {
@@ -292,7 +294,7 @@ export default function NodeDetail() {
                     <>
                         <StatusBadge status={node.status} />
                         <span>·</span>
-                        <span className="mono">{node.internalIp}</span>
+                        <span className="mono">{node.internalIp}<CopyButton value={node.internalIp} what={t("pages:nodeDetail.copyAddress")} /></span>
                         <span>·</span>
                         <span>{node.age}</span>
                     </>
@@ -350,6 +352,12 @@ export default function NodeDetail() {
                 </TabsList>
 
                 <TabsContent value="overview" className="mt-4 space-y-4">
+                    <MetadataPanel
+                        target={{ kind: "Node", name: node.name }}
+                        labels={node.labels}
+                        annotations={node.annotations}
+                        onChanged={(res) => setNode((n) => ({ ...n, labels: res.labels, annotations: res.annotations }))}
+                    />
                     <GlassCard>
                         <SpecTable
                             title={t("pages:nodeDetail.system")}

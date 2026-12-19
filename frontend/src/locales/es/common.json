@@ -150,14 +150,18 @@
       "density": "Densidad de filas",
       "comfortable": "Cómoda",
       "compact": "Compacta",
-      "rows": "{{total}} filas"
+      "rows": "{{total}} filas",
+      "columnsLabel": "Elegir columnas visibles",
+      "columnsShown": "Columnas {{shown}}/{{total}}",
+      "columnsReset": "Ajustar al ancho"
     },
     "empty": {
       "clearSearch": "Borrar búsqueda"
     },
     "copy": {
       "label": "Copiar {{what}}",
-      "done": "{{what}} copiado"
+      "done": "{{what}} copiado",
+      "kubectl": "comando kubectl"
     },
     "undo": {
       "label": "Deshacer",

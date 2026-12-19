@@ -34,7 +34,9 @@
       "theme": "テーマ",
       "light": "ライト",
       "dark": "ダーク",
-      "system": "システム"
+      "system": "システム",
+      "density": "表の密度",
+      "densityHint": "すべての一覧の行間隔です。長い表の上のツールバーでも変更できます。"
     },
     "oidc": {
       "title": "OIDC シングルサインオン",
@@ -517,7 +519,8 @@
     "osImage": "OS イメージ",
     "containerRuntime": "コンテナーランタイム",
     "conditions": "状態",
-    "keyRequired": "Taint を追加するにはキーが必要です。"
+    "keyRequired": "Taint を追加するにはキーが必要です。",
+    "copyAddress": "ノードのアドレス"
   },
   "onboarding": {
     "title": "はじめに",
@@ -1460,7 +1463,8 @@
       "ready": "VM はコンソールアクセスの準備ができています",
       "notReady": "VM の準備ができていません",
       "runLocally": "ローカルで実行（kubeconfig が必要）",
-      "subresource": "Kubernetes API サブリソース"
+      "subresource": "Kubernetes API サブリソース",
+      "copyVirtctl": "virtctl コマンド"
     },
     "backToList": "仮想マシン",
     "notFound": "VM <code>{{name}}</code> が見つかりませんでした。",
@@ -1496,7 +1500,8 @@
       "runLocally": "ローカルで実行（kubeconfig が必要）",
       "subresource": "Kubernetes API サブリソース",
       "novncTitle": "埋め込みコンソール",
-      "novncWaiting": "VM コンソール待機中…"
+      "novncWaiting": "VM コンソール待機中…",
+      "copyVirtctl": "virtctl コマンド"
     },
     "protection": {
       "new": "新規",
@@ -1720,7 +1725,10 @@
       "pending": "リサイズ保留中",
       "inProgress": "リサイズ進行中",
       "legacy": "リサイズの状態: {{status}}"
-    }
+    },
+    "copyNode": "ノード名 {{name}}",
+    "copyIp": "Pod の IP",
+    "copyImage": "イメージ参照"
   },
   "pods": {
     "title": "Pod",
@@ -2152,5 +2160,34 @@
     },
     "noHistory": "まだ履歴がありません。",
     "sceneNone": "イラスト: まだデータがありません"
+  },
+  "metadata": {
+    "title": "ラベルとアノテーション",
+    "edit": "編集",
+    "editTitle": "{{name}} のラベルとアノテーションを編集",
+    "hint": "変更されるのはこのオブジェクト自身のメタデータだけです。ワークロードの場合、Pod には影響せず再起動もありません。Kubernetes または Axiom が管理するキーはロックされています。",
+    "key": "キー",
+    "value": "値",
+    "keyAria": "{{n}} 行目のキー",
+    "valueAria": "{{n}} 行目の値",
+    "none": "なし",
+    "locked": "Kubernetes または Axiom が管理(読み取り専用)",
+    "keep": "{{key}} を残す",
+    "remove": "{{key}} を削除",
+    "edited": "編集済み",
+    "addLabel": "ラベルを追加",
+    "addAnnotation": "アノテーションを追加",
+    "pending": "未保存の変更 {{n}} 件",
+    "noChanges": "変更はありません",
+    "saved": "{{name}} のラベルとアノテーションを更新しました",
+    "failed": "ラベルとアノテーションを更新できませんでした",
+    "errors": {
+      "keyRequired": "キーは必須です",
+      "keyInvalid": "英数字、'-'、'_'、'.' を使い、63 文字以内で、先頭と末尾は英数字にします。小文字の DNS プレフィックスと '/' を前置できます",
+      "valueInvalid": "63 文字以内。英数字、'-'、'_'、'.' を使い、先頭と末尾は英数字にします(空でも可)",
+      "duplicate": "このキーはすでに使われています",
+      "reserved": "Kubernetes または Axiom が管理するキーはここでは編集できません",
+      "tooBig": "アノテーションの合計は 256 KiB までです"
+    }
   }
 }

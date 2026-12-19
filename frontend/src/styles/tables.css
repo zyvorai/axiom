@@ -53,6 +53,26 @@
 .ax .tt-bar:not(:has(.tt-filter)) .tt-count {
   margin-left: 0;
 }
+/* a narrow card: the toolbar wraps instead of being clipped by the card (320px phones) */
+@media (max-width: 639px) {
+  .ax .tt-bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+  .ax .tt-filter {
+    flex: 1 1 100%;
+  }
+  .ax .tt-count {
+    margin-right: 0;
+  }
+  .ax .tt-bar .tt-cols,
+  .ax .tt-bar .tt-density {
+    margin-left: auto;
+  }
+  .ax .tt-cols + .tt-density {
+    margin-left: 0;
+  }
+}
 .ax .tt-density {
   margin-left: auto;
   padding: 2px;
@@ -101,23 +121,90 @@
   color: var(--ink);
 }
 
-/* long lists scroll with the page and their header sticks under the top bar; on narrower screens
-   the list scrolls inside its card as before */
+/* columns that do not fit are hidden (lib/columnFit.js, the Columns menu brings them back) */
+.ax [data-col-hidden] {
+  display: none;
+}
+.ax .tt-cols {
+  gap: 6px;
+  white-space: nowrap;
+}
+.ax .tt-bar > .tt-cols:only-child {
+  margin-left: auto;
+}
+.ax .tt-cols + .tt-density {
+  margin-left: 0;
+}
+
+/* on a phone the name column may wrap, so a long name or its message line never forces a scroll */
+@media (max-width: 639px) {
+  .ax .tbl td:first-child,
+  .ax .tbl .name,
+  .ax .ui-table td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ax .tbl .name small {
+    display: block;
+  }
+  /* an ellipsised line (an image under a name) must not set the column's minimum width */
+  .ax .tbl td .truncate,
+  .ax .ui-table td .truncate {
+    max-width: min(14rem, 45vw);
+  }
+  /* row actions wrap instead of widening the table */
+  .ax .tbl td:last-child,
+  .ax .ui-table td:last-child {
+    white-space: normal;
+  }
+  .ax .tbl td:last-child > .flex,
+  .ax .ui-table td:last-child > .flex {
+    flex-wrap: wrap;
+  }
+  .ax .card select,
+  .ax .card .select {
+    max-width: 100%;
+  }
+  /* the VM clone/export/restore lists are 12-column grids: one column on a phone */
+  .ax .vm-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ax .vm-row > * {
+    grid-column: auto !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* long lists scroll with the page and their header sticks under the top bar. A list whose columns
+   fit its card (data-cols-fit, set by TableTools; every width, phones included) does the same;
+   one that cannot be made to fit still scrolls inside its card */
 .ax .tbl-scroll {
   max-height: 65vh;
   overflow: auto;
 }
 @media (min-width: 1024px) {
-  .ax .card:has(.tbl-scroll) {
-    overflow: clip;
-  }
   .ax .tbl-scroll {
     max-height: none;
     overflow: visible;
   }
-  .ax .tbl-scroll .ui-table-wrap {
-    overflow: visible;
-  }
+}
+.ax .tbl-scroll[data-cols-fit] {
+  max-height: none;
+  overflow: visible;
+}
+.ax .card:has(.tbl-scroll) {
+  overflow: clip;
+}
+.ax .tbl-scroll .ui-table-wrap {
+  overflow: visible;
+}
+.ax .page .tbl-scroll[data-cols-fit] thead th,
+.ax .page .tbl-scroll[data-cols-fit] .ui-table thead th {
+  top: var(--bar-h);
+  background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+}
+@media (min-width: 1024px) {
   .ax .page .tbl-scroll thead th,
   .ax .page .tbl-scroll .ui-table thead th {
     top: var(--bar-h);
@@ -205,5 +292,78 @@
   .ax .copy-btn:focus-visible,
   .ax .copy-btn.is-done {
     opacity: 1;
+  }
+}
+
+/* labels and annotations editor (components/MetadataEditor.jsx, MetadataPanel.jsx) */
+.ax .md-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 28px;
+  gap: 8px;
+  align-items: center;
+}
+.ax .md-row[data-removed="true"] input {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+.ax .md-btn,
+.ax .md-lock {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs, 6px);
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+}
+.ax .md-btn {
+  cursor: pointer;
+}
+.ax .md-btn:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.ax .md-btn:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 1px;
+}
+.ax .md-err {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  color: var(--red);
+}
+.ax .md-annotations {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.ax .md-annotations > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
+  gap: 12px;
+  font-size: var(--fs-small);
+}
+.ax .md-annotations dt,
+.ax .md-annotations dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ax .md-annotations dt {
+  color: var(--ink-2);
+}
+@media (max-width: 639px) {
+  .ax .md-row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  .ax .md-row > input:nth-of-type(2) {
+    grid-column: 1;
+  }
+  .ax .md-annotations > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 }

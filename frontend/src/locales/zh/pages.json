@@ -34,7 +34,9 @@
       "theme": "主题",
       "light": "浅色",
       "dark": "深色",
-      "system": "跟随系统"
+      "system": "跟随系统",
+      "density": "表格密度",
+      "densityHint": "所有列表的行间距。长表格上方的工具栏中也可设置。"
     },
     "oidc": {
       "title": "OIDC 单点登录",
@@ -517,7 +519,8 @@
     "osImage": "操作系统镜像",
     "containerRuntime": "容器运行时",
     "conditions": "状况",
-    "keyRequired": "添加污点前需要填写键。"
+    "keyRequired": "添加污点前需要填写键。",
+    "copyAddress": "节点地址"
   },
   "onboarding": {
     "title": "快速入门",
@@ -1460,7 +1463,8 @@
       "ready": "VM 已可访问控制台",
       "notReady": "VM 未就绪",
       "runLocally": "在本地运行（需要 kubeconfig）",
-      "subresource": "Kubernetes API 子资源"
+      "subresource": "Kubernetes API 子资源",
+      "copyVirtctl": "virtctl 命令"
     },
     "backToList": "虚拟机",
     "notFound": "未找到 VM <code>{{name}}</code>。",
@@ -1496,7 +1500,8 @@
       "runLocally": "在本地运行（需要 kubeconfig）",
       "subresource": "Kubernetes API 子资源",
       "novncTitle": "嵌入式控制台",
-      "novncWaiting": "正在等待虚拟机控制台…"
+      "novncWaiting": "正在等待虚拟机控制台…",
+      "copyVirtctl": "virtctl 命令"
     },
     "protection": {
       "new": "新建",
@@ -1720,7 +1725,10 @@
       "pending": "调整大小等待中",
       "inProgress": "调整大小进行中",
       "legacy": "调整大小状态：{{status}}"
-    }
+    },
+    "copyNode": "节点名称 {{name}}",
+    "copyIp": "Pod IP",
+    "copyImage": "镜像引用"
   },
   "pods": {
     "title": "Pod",
@@ -2152,5 +2160,34 @@
     },
     "noHistory": "暂无历史数据。",
     "sceneNone": "插图：暂无数据"
+  },
+  "metadata": {
+    "title": "标签和注解",
+    "edit": "编辑",
+    "editTitle": "编辑 {{name}} 的标签和注解",
+    "hint": "仅更改此对象自身的元数据；对工作负载而言不包括其 Pod，因此不会重启。Kubernetes 或 Axiom 管理的键已锁定。",
+    "key": "键",
+    "value": "值",
+    "keyAria": "第 {{n}} 行的键",
+    "valueAria": "第 {{n}} 行的值",
+    "none": "无",
+    "locked": "由 Kubernetes 或 Axiom 管理，只读",
+    "keep": "保留 {{key}}",
+    "remove": "移除 {{key}}",
+    "edited": "已编辑",
+    "addLabel": "添加标签",
+    "addAnnotation": "添加注解",
+    "pending": "{{n}} 项待保存的更改",
+    "noChanges": "尚无更改",
+    "saved": "已更新 {{name}} 的标签和注解",
+    "failed": "无法更新标签和注解",
+    "errors": {
+      "keyRequired": "必须填写键",
+      "keyInvalid": "使用字母、数字、'-'、'_' 和 '.'，最多 63 个字符，以字母或数字开头和结尾；前面可加小写 DNS 前缀和 '/'",
+      "valueInvalid": "最多 63 个字符：字母、数字、'-'、'_' 和 '.'，以字母或数字开头和结尾（可为空）",
+      "duplicate": "该键已被使用",
+      "reserved": "Kubernetes 或 Axiom 管理的键不能在此编辑",
+      "tooBig": "注解总大小上限为 256 KiB"
+    }
   }
 }

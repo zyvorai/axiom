@@ -75,6 +75,9 @@ func (sp *SwitchableProvider) DeleteVolume(a0 context.Context, a1 string, a2 str
 func (sp *SwitchableProvider) Utilization(a0 context.Context) (UtilizationSeries, error) {
 	return sp.current(a0).Utilization(a0)
 }
+func (sp *SwitchableProvider) PatchMetadata(a0 context.Context, a1 string, a2 string, a3 string, a4 MetadataPatch) (MetadataResult, error) {
+	return sp.current(a0).PatchMetadata(a0, a1, a2, a3, a4)
+}
 func (sp *SwitchableProvider) Cordon(a0 context.Context, a1 string, a2 bool) error {
 	return sp.current(a0).Cordon(a0, a1, a2)
 }

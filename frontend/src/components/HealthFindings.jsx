@@ -61,7 +61,7 @@ export function HealthFinding({ finding, testId, compact = false }) {
             <div className="flex flex-wrap items-center gap-2">
                 <SeverityBadge severity={finding.severity} />
                 <span className="text-sm font-medium">{finding.title}</span>
-                <span className="mono text-xs text-muted-foreground">
+                <span className="mono min-w-0 break-all text-xs text-muted-foreground">
                     {href ? (
                         <Link to={href} className="text-tone-link hover:underline">
                             {finding.namespace ? `${finding.namespace}/` : ""}

@@ -925,13 +925,19 @@
 }
 .card-h {
   display: flex;
+  flex-wrap: wrap; /* a narrow card (320px phone) drops the right-hand control under the title instead of being clipped */
   align-items: flex-start;
-  gap: 14px;
+  gap: 8px 14px;
   margin-bottom: 20px;
 }
 .card-h .r {
   margin-left: auto;
   flex: none;
+  max-width: 100%;
+}
+.card-h .r select {
+  min-width: 0;
+  max-width: 100%;
 }
 .grid {
   display: grid;

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * Always visible on touch screens, revealed on hover/focus of its row on a pointer device (see
  * `.copy-btn` in styles/tables.css).
  */
-export default function CopyButton({ value, what, className }) {
+export default function CopyButton({ value, what, className, icon: Icon = Copy }) {
     const { t } = useTranslation();
     const [done, setDone] = useState(false);
     const timer = useRef(0);
@@ -27,7 +27,7 @@ export default function CopyButton({ value, what, className }) {
     };
     return (
         <button type="button" className={cn("copy-btn", done && "is-done")} aria-label={done ? t("common:ui.copy.done", { what: what || String(value) }) : label} title={label} data-testid="copy-button" onClick={copy}>
-            {done ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+            {done ? <Check size={13} aria-hidden="true" /> : <Icon size={13} aria-hidden="true" />}
         </button>
     );
 }

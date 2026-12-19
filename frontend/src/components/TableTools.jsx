@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Rows3, Rows4, Search } from "lucide-react";
+import { Columns3, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { applyDensity, getDensity, setDensity } from "@/lib/density";
+import { applyDensity } from "@/lib/density";
+import DensityToggle from "@/components/DensityToggle";
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { applyHidden, fit, headLabel, setChoice, signatureOf } from "@/lib/columnFit";
 
 /*
  * Shared list behaviour for every long table in the console, so no page carries its own copy:
@@ -11,7 +14,8 @@ import { applyDensity, getDensity, setDensity } from "@/lib/density";
  *   - click-to-sort column headers (aria-sort, keyboard operable),
  *   - the sticky header and the density spacing live in styles/tables.css.
  * It enhances rendered `table.tbl` / `table.ui-table` elements in <main> that have MIN_ROWS or more
- * rows. Rows are only reordered (appended in the new order) or hidden with the `hidden` attribute,
+ * rows. Every table, long or short, also fits its container: columns that do not fit are hidden
+ * (lib/columnFit.js) and a Columns menu in the toolbar brings them back. Rows are only reordered (appended in the new order) or hidden with the `hidden` attribute,
  * never created or removed, so React keeps owning the markup; a MutationObserver re-applies the
  * sort and filter after React renders new rows.
  */
@@ -36,17 +40,43 @@ export function compareCells(a, b) {
     return collator.compare(a, b);
 }
 
-function Toolbar({ state, showFilter, onFilter, filter }) {
+function ColumnsMenu({ cols, onToggle, onReset }) {
     const { t } = useTranslation();
-    const [density, setD] = useState(getDensity);
-    useEffect(() => {
-        const sync = () => setD(getDensity());
-        window.addEventListener("axiom:density", sync);
-        return () => window.removeEventListener("axiom:density", sync);
-    }, []);
+    const first = cols.labels.findIndex(Boolean);
+    const toggleable = cols.labels.map((label, i) => ({ label, i })).filter((c) => c.i > first && c.label);
+    const shown = cols.labels.length - cols.hidden.length;
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <button type="button" className="btn btn-line btn-sm tt-cols" data-testid="table-columns" aria-label={t("common:ui.table.columnsLabel")}>
+                    <Columns3 size={14} aria-hidden="true" />
+                    {t("common:ui.table.columnsShown", { shown, total: cols.labels.length })}
+                </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" data-testid="table-columns-menu">
+                {toggleable.map(({ label, i }) => (
+                    <DropdownMenuCheckboxItem key={i} checked={!cols.hidden.includes(i)} onSelect={(e) => e.preventDefault()} onCheckedChange={() => onToggle(i)}>
+                        {label}
+                    </DropdownMenuCheckboxItem>
+                ))}
+                {!cols.auto && (
+                    <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onSelect={onReset}>{t("common:ui.table.columnsReset")}</DropdownMenuItem>
+                    </>
+                )}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
+function Toolbar({ state, showFilter, onFilter, filter, full, cols, onToggleCol, onResetCols }) {
+    const { t } = useTranslation();
+    const showCols = cols && (cols.hidden.length > 0 || !cols.auto);
+    if (!full && !showCols) return null;
     return (
         <div className="tt-bar" role="toolbar" aria-label={t("common:ui.table.tools")}>
-            {showFilter && (
+            {full && showFilter && (
                 <label className="input tt-filter">
                     <Search size={14} className="text-ink-3" aria-hidden="true" />
                     <input
@@ -60,36 +90,22 @@ function Toolbar({ state, showFilter, onFilter, filter }) {
                     />
                 </label>
             )}
-            <span className="tt-count" role="status" aria-live="polite" data-testid="table-count">
-                {state.filtered
-                    ? state.shown
-                        ? t("common:ui.table.count", { shown: state.shown, total: state.total })
-                        : t("common:ui.table.none")
-                    : t("common:ui.table.rows", { total: state.total })}
-            </span>
-            <div className="seg tt-density" role="group" aria-label={t("common:ui.table.density")}>
-                {[
-                    ["comfortable", Rows3],
-                    ["compact", Rows4],
-                ].map(([id, Icon]) => (
-                    <button
-                        key={id}
-                        type="button"
-                        data-testid={`density-${id}`}
-                        aria-pressed={density === id}
-                        title={t(`common:ui.table.${id}`)}
-                        aria-label={t(`common:ui.table.${id}`)}
-                        onClick={() => setDensity(id)}
-                    >
-                        <Icon size={15} aria-hidden="true" />
-                    </button>
-                ))}
-            </div>
+            {full && (
+                <span className="tt-count" role="status" aria-live="polite" data-testid="table-count">
+                    {state.filtered
+                        ? state.shown
+                            ? t("common:ui.table.count", { shown: state.shown, total: state.total })
+                            : t("common:ui.table.none")
+                        : t("common:ui.table.rows", { total: state.total })}
+                </span>
+            )}
+            {showCols && <ColumnsMenu cols={cols} onToggle={onToggleCol} onReset={onResetCols} />}
+            {full && <DensityToggle className="tt-density" />}
         </div>
     );
 }
 
-function enhance(table, hasPageSearch) {
+function enhance(table, hasPageSearch, full) {
     const tbody = table.tBodies[0];
     const head = table.tHead?.rows[0];
     if (!tbody || !head) return null;
@@ -128,10 +144,36 @@ function enhance(table, hasPageSearch) {
         queueMicrotask(() => (st.busy = false));
     };
 
+    // responsive columns: hide what does not fit, remember a person's own choice per table
+    const sig = signatureOf(table);
+    const labels = [...head.cells].map(headLabel);
+    let cols = { labels, hidden: [], auto: true };
+    const scroller = table.closest(".tbl-scroll");
+    const fitNow = () => {
+        const r = fit(table, sig);
+        cols = { labels, hidden: r.hidden, auto: r.auto };
+        if (scroller) {
+            if (r.fits) scroller.setAttribute("data-cols-fit", "");
+            else scroller.removeAttribute("data-cols-fit");
+        }
+        render(last);
+    };
+    const toggleCol = (i) => {
+        const next = cols.hidden.includes(i) ? cols.hidden.filter((x) => x !== i) : [...cols.hidden, i];
+        setChoice(sig, next);
+        fitNow();
+    };
+    const resetCols = () => {
+        setChoice(sig, null);
+        fitNow();
+    };
+
     let last = { filtered: false, shown: 0, total: 0 };
     const render = (s) => {
         last = s;
-        root.render(<Toolbar state={s} showFilter={!hasPageSearch} filter={st.filter} onFilter={(v) => ((st.filter = v), apply())} />);
+        root.render(
+            <Toolbar state={s} showFilter={!hasPageSearch} filter={st.filter} onFilter={(v) => ((st.filter = v), apply())} full={full} cols={cols} onToggleCol={toggleCol} onResetCols={resetCols} />,
+        );
     };
 
     const sortBy = (i) => {
@@ -139,7 +181,7 @@ function enhance(table, hasPageSearch) {
         else ((st.col = i), (st.dir = 1));
         apply();
     };
-    [...head.cells].forEach((th, i) => {
+    if (full) [...head.cells].forEach((th, i) => {
         if (!th.textContent.trim() || th.querySelector("input,button,[role=checkbox]")) return;
         th.dataset.ttSort = "1";
         th.tabIndex = 0;
@@ -153,14 +195,31 @@ function enhance(table, hasPageSearch) {
         });
     });
 
+    let fitRaf = 0;
+    const scheduleFit = () => {
+        if (!fitRaf)
+            fitRaf = requestAnimationFrame(() => {
+                fitRaf = 0;
+                if (table.isConnected) fitNow();
+            });
+    };
     const mo = new MutationObserver(() => {
-        if (!st.busy) apply();
+        if (full && !st.busy) apply();
+        scheduleFit();
     });
     mo.observe(tbody, { childList: true, subtree: true, characterData: true });
+    const ro = new ResizeObserver(scheduleFit);
+    ro.observe(table.parentElement);
+    ro.observe(table);
     render(last);
-    apply();
+    if (full) apply();
+    fitNow();
     return () => {
         mo.disconnect();
+        ro.disconnect();
+        cancelAnimationFrame(fitRaf);
+        scroller?.removeAttribute("data-cols-fit");
+        applyHidden(table, []);
         setTimeout(() => root.unmount());
         mount.remove();
     };
@@ -174,7 +233,7 @@ export default function TableTools() {
         let raf = 0;
         const scan = () => {
             raf = 0;
-            for (const [tb, cleanup] of live) {
+            for (const [tb, { cleanup }] of live) {
                 if (!tb.isConnected) {
                     cleanup();
                     live.delete(tb);
@@ -184,12 +243,17 @@ export default function TableTools() {
             if (!main) return;
             const hasPageSearch = !!main.querySelector(".page [data-search-input]");
             main.querySelectorAll("table.tbl, table.ui-table").forEach((tb) => {
-                if (live.has(tb) || tb.closest("[role=dialog],[data-no-tools]")) return;
+                if (tb.closest("[role=dialog],[data-no-tools]")) return;
                 const body = tb.tBodies[0];
-                if (!body || body.rows.length < MIN_ROWS) return;
-                if ([...body.rows].some((r) => [...r.cells].some((c) => c.colSpan > 1))) return; // expandable detail rows
-                const cleanup = enhance(tb, hasPageSearch);
-                if (cleanup) live.set(tb, cleanup);
+                if (!body || !tb.tHead || body.rows.length < 1) return;
+                // long lists get sort, filter and density; a body cell spanning columns is an expandable detail row
+                const full = body.rows.length >= MIN_ROWS && ![...body.rows].some((r) => [...r.cells].some((c) => c.colSpan > 1));
+                const cur = live.get(tb);
+                if (cur && cur.full === full) return;
+                if (cur) cur.cleanup();
+                const cleanup = enhance(tb, hasPageSearch, full);
+                if (cleanup) live.set(tb, { cleanup, full });
+                else live.delete(tb);
             });
         };
         const mo = new MutationObserver(() => {
@@ -201,7 +265,7 @@ export default function TableTools() {
         return () => {
             mo.disconnect();
             cancelAnimationFrame(raf);
-            for (const c of live.values()) c();
+            for (const c of live.values()) c.cleanup();
         };
     }, []);
     return null;
