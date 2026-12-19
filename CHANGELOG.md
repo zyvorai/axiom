@@ -4,6 +4,22 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Sortable, filterable long lists.** Tables with 8 or more rows get click-to-sort headers, a row count, a comfortable/compact density switch (remembered in this browser) and, where the page has no search box, a row filter. The header of the main lists (Pods, Workloads, Secrets, ConfigMaps, Custom Resources) stays visible under the top bar while the page scrolls.
+- **Copy buttons** on pod IPs, service cluster IPs, ingress hosts and on the name in every detail-page header.
+- **Empty states with a next step** (Clear search, Create ConfigMap/Secret/autoscaler, Run workload) and **loading skeletons** instead of "Loading…" lines.
+- **Undo toast** for cordon/uncordon, stopping/starting a workload and suspending/resuming a CronJob; these no longer need a confirmation, destructive actions still do.
+- **Command palette**: a Recent group with the pages you visited last and Quick actions (cordon/uncordon a node, restart a workload).
+
+### Fixed
+
+- The cluster chip and namespace select no longer crowd the top bar below 1180px; they are in the menu sheet.
+- Overview and Getting started titles and the metric tiles on Overview and Fleet use the compact type scale (30px at most).
+- Pod statuses such as CrashLoopBackOff and ImagePullBackOff show in red, not the neutral blue.
+- Tertiary text that was below 4.5:1 (the empty-cell dash, the node heatmap caption) is readable in both themes.
+- Visual-regression baselines (`e2e/tests/visual.spec.js-snapshots`) were regenerated for the new look.
+
 ### Changed
 
 - **Top-bar navigation, no sidebar.** Pages are now reached from section tabs in the top bar (Cluster, Workloads, Network, Storage, Config, Observe, Admin, plus Extensions when plugins are installed). Each tab opens a full-width panel with the section's pages (icon, name, one-line hint, a few sub-links such as Ops → Helm / GitOps / Audit / Cost, and the live alert count); it opens on hover or click and closes on Escape, a click outside or picking a page, and the current section is marked. Below 1180px the tabs become a menu button with a section list. The sidebar, its collapse setting and the "toggle sidebar" button are removed; every route is unchanged. Breadcrumbs now sit at the top of the page.

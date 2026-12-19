@@ -131,11 +131,22 @@ The login screen (`frontend/src/pages/Login.jsx` + `axiom-login.css`, via the sh
 
 `AppShell.jsx` renders `.ax` → a sticky `.bar` top bar, then `main` (breadcrumbs row, then the page).
 
-- Top bar (`.bar`, `48px`, backdrop-blurred): the menu button (below 1180px), the Zyvor mark + **Axiom** wordmark (links to `/overview`), the section tabs, then on the right the cluster pill, a namespace select, a `.search` chip that opens the command palette (⌘K), a **Connect** pill (1600px and wider), an alerts bell, the theme toggle and the user avatar menu. Below `760px` the bar compacts to fit a ~360px viewport.
+- Top bar (`.bar`, `48px`, backdrop-blurred): the menu button (below 1180px), the Zyvor mark + **Axiom** wordmark (links to `/overview`), the section tabs, then on the right the cluster pill, a namespace select (the cluster pill and namespace select move into the menu sheet below 1180px), a `.search` chip that opens the command palette (⌘K), a **Connect** pill (1600px and wider), an alerts bell, the theme toggle and the user avatar menu. Below `760px` the bar compacts to fit a ~360px viewport.
 - `Breadcrumbs.jsx` renders as a `.crumbs` row at the top of `main` — `Clusters / {cluster} / {page}`, with a mono resource-name segment on detail pages. **Self-hides on `/overview`** so the product home reads as a marketing first viewport.
 - Cluster switcher (the top-bar chip in `TopBar.jsx`, state in `frontend/src/lib/cluster.js`) is **real**: it's backed by `GET /api/v1/clusters` and `POST /api/v1/clusters/{name}/activate`. Selecting a cluster switches which one every API call hits, then reloads the page. A single-cluster deployment (the normal in-cluster case) renders the switcher as a static, non-interactive `.cluster` pill instead of a dropdown — there's nothing to switch to, so it doesn't pretend otherwise. Demo mode registers three clusters, so the dropdown and switching are both fully exercisable without a live kubeconfig.
 
+## Lists, copy, empty and loading states
+
+- **Long tables** (`components/TableTools.jsx`, `styles/tables.css`): any `table.tbl` / `table.ui-table` in `<main>` with 8 or more rows gets, with no per-page code, click-to-sort headers (`aria-sort`, Enter/Space; IPs, ages like `11d`, numbers and text each sort in their own order), a toolbar with the row count, a comfortable/compact **density** switch (remembered in `localStorage["axiom-density"]`, `html[data-density]`) and a row filter where the page has no search box of its own. Tables with colspan detail rows are left alone. Rows are only reordered or hidden, never created, so React keeps owning the markup.
+- **Sticky headers** sit under the 48px bar (`--bar-h`): a main list wraps its table in `.tbl-scroll`, which scrolls with the page from 1024px up and inside its card below that.
+- **Copy** (`components/CopyButton.jsx`): ids, IPs, hosts and detail-page names. Hover/focus reveals it on a pointer device; it is always visible on touch.
+- **Empty states** take an `action` (a button or link): clear the search, create the resource, run a workload. **Loading** uses `LoadingRows` / `Skeleton`, not a "Loading…" line or a spinner.
+- **Undo** (`lib/undo.js`): cheap reversible actions (cordon/uncordon, stop/start a workload, suspend/resume a CronJob) run at once with an Undo toast; only destructive ones go through the confirm dialog.
+- **Tertiary text**: `--ink-3` is the lowest text tone (4.5:1 on cards in both themes); `--ink-4` (`--text-quaternary`) is decorative only (dividers, icons).
+
 ## Command palette
+
+Besides navigation and live search, the palette lists the pages you visited last (**Recent**, `lib/recent.js`) and **Quick actions** that exist as UI actions: cordon/uncordon a node (with the Undo toast) and restart a workload. Nothing destructive is offered; hidden for viewers.
 
 `frontend/src/components/CommandPalette.jsx` — ⌘K opens a `cmdk`-based dialog with a "Navigate" group listing all 26 top-level routes (from the shared `frontend/src/constants/navItems.js`, the same list the top-bar panels render, so the two can't drift apart again), plus live-searched "Pods"/"Workloads"/"Namespaces" groups fetched once per palette session from the existing list endpoints (`/pods`, `/workloads`, `/namespaces`) and filtered by `cmdk`'s built-in fuzzy match as you type — not a static page list. Selecting a pod/workload jumps straight to its detail route; selecting a namespace jumps to the Namespaces page (there's no per-namespace detail route to link to more precisely).
 
@@ -322,7 +333,7 @@ VISUAL=1 AXIOM_E2E_BASE_URL=http://localhost:5090 npx playwright test --project=
 npm run test:visual:update                                                                # after an intentional change
 ```
 
-Use a fresh demo server so data is deterministic. Review the diff images Playwright writes before updating baselines. Verified stable across two identical runs and verified to fail on a changed page.
+Use a fresh demo server so data is deterministic. Baselines were regenerated for the top-bar navigation, compact type scale and the list changes. Review the diff images Playwright writes before updating baselines. Verified stable across two identical runs and verified to fail on a changed page.
 
 ## Routing and loading
 
