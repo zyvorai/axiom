@@ -104,8 +104,6 @@ function RolloutDialog({ workload, onOpenChange }) {
                     await api.post(`${base}/${back}`);
                     load();
                 });
-                // the toast sits under the dialog's overlay, so close the dialog to leave Undo reachable
-                onOpenChange(false);
             } else toast.success(t("toasts:workloads.actionRequested", { action }));
             load();
         } catch (e) {

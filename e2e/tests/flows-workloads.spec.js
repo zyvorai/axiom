@@ -1034,9 +1034,10 @@ test("node detail: add a taint (POST /taints) then remove it (DELETE /taints/{ke
   await expect(page.getByLabel("Key", { exact: true })).toHaveValue(""); // form reset
   expect((await findNode(page, "axiom-03")).taints).toContainEqual({ key, value: "gpu", effect: "NoSchedule" });
 
-  await page.getByRole("button", { name: `Remove taint ${key}` }).click();
+  // removing a taint is reversible: no confirm dialog, the toast offers Undo instead
   const del = waitMutation(page, "DELETE", new RegExp(`/nodes/axiom-03/taints/${key}$`));
-  await confirmDialog(page, "Remove");
+  await page.getByRole("button", { name: `Remove taint ${key}` }).click();
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   const res = await del;
   expect(res.status()).toBeLessThan(300);
   expect(new URL(res.url()).searchParams.get("effect")).toBe("NoSchedule");

@@ -676,3 +676,11 @@
   margin-left: 4px;
   flex-shrink: 0;
 }
+
+/* toasts stay above a modal's overlay and clickable while one is open: an Undo raised from a dialog
+   (a rollout pause) must be reachable without closing the dialog first */
+.ax [data-sonner-toaster],
+[data-sonner-toaster] {
+  z-index: 2147483000;
+  pointer-events: auto;
+}
