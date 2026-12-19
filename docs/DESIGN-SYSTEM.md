@@ -325,6 +325,12 @@ Pages fetch on mount and most have no failure path, so failures are handled once
 
 If a new page has a meaningful empty or error state of its own, render it — the banner is the safety net, not the design.
 
+## Charts and graphics
+
+Shared, dependency-free SVG/HTML components live in `frontend/src/components/charts/` (`Spark`, `Gauge`, `HBars`, `Heatmap`, `EventLane`, `Illustrations`; tooltips via `useChartTip`) with their styles in `styles/charts.css`; data shaping is in `lib/chartData.mjs` (`npm run test:unit`). Rules: theme tokens only, marks use the text-safe tones (`--green`, `--amber`, `--red`, `--blue-btn`) for 3:1 on a card; state is always also a word, icon or shape (gauge state word + icon, diamond = warning, circle = normal, printed counts in heatmap cells); each chart has an accessible name or a real/hidden table, tooltips open on focus and close with Escape, no looping animation, text sizes from `type-scale.css`. A chart with no data shows an empty state, never an invented series.
+
+`Integrations.jsx` renders the "Works with" strip from `lib/integrations.js` (every entry needs code or docs behind it; logos are Simple Icons paths in `lib/brandIcons.js`, CC0, currentColor; the disclaimer line must stay).
+
 ## Visual regression
 
 `e2e/tests/visual.spec.js` screenshots the key screens (overview, getting started, nodes, pods, workloads, VM detail, settings, 404, the Run-workload dialog, and the login hero/password step) in **both themes** at 1280×800 with reduced motion, against baselines committed in `e2e/tests/visual.spec.js-snapshots/`. It is **opt-in and not part of `npm test`/CI**: baselines are per-OS (font rendering differs between macOS and Linux), so they are recorded on macOS.
