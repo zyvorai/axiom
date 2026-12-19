@@ -4,12 +4,17 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
-## [0.17.0] - 2026-12-19
+## [0.18.0] - 2026-12-20
 
 ### Added
 
 - **Graphics on the dashboards** (shared SVG components in `frontend/src/components/charts/`, no new dependency): Overview gains pod phases, capacity headroom gauges (CPU, memory, storage, pods), restart leaders, a namespace x pod-phase heatmap and a 24 h event timeline; Nodes cards get a CPU sparkline; Storage a provisioned-capacity-per-class bar chart; Alerts a 24 h warning timeline (with an all-clear illustration); Ops shows cost per namespace bars and a GitOps sync-status bar; Getting Started a launch illustration. Every graphic has an accessible name or table, keyboard-reachable tooltips, a skeleton and an empty state, and no looping animation. Demo mode now has a 24 h event history and per-node CPU history (deterministic).
 - **"Works with"** strip (Getting Started, Overview, the website and README): the technologies Axiom really integrates with, as monochrome inline logos (Simple Icons, CC0) linked to docs, with a no-endorsement note.
+
+## [0.17.0] - 2026-12-19
+
+### Added
+
 - **Keyboard navigation of the section panels**: Left/Right/Home/End move between the tabs (one tab stop, roving focus), Down/Up open the panel and move between its pages by row, Home/End jump to the first/last page, Escape returns to the tab.
 - **Pinned and recent pages** at the top of every panel; a star in each page header pins the page (kept in this browser). The command palette can pin/unpin too.
 - **More palette actions**: scale a workload (opens the scale dialog), delete a workload (through the usual confirm dialog), copy the kubectl command for the current resource, switch namespace, pin the page, switch table density; `g` then a letter hints next to pages, a key-hint footer, and seven more go-to shortcuts (nodes, jobs, services, configmaps, secrets, alerts, settings) listed in the `?` overlay.
