@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import CopyButton from "@/components/CopyButton";
 import { usePageTitle } from "@/lib/pageTitle";
+import PinButton from "@/components/PinButton";
 
 // Flat detail-page header — see .detail-head in axiom-shell.css. Bigger
 // sibling of PageHeader for resource-detail pages (Pod/Node/Workload/etc):
@@ -17,6 +18,7 @@ export default function DetailHeader({ eyebrow, name, meta, action, className })
                     <h1 className="name" title={name}>
                         {name}
                         {typeof name === "string" && <CopyButton value={name} what={name} />}
+                        <PinButton label={name} />
                     </h1>
                     {meta && <div className="meta">{meta}</div>}
                 </div>

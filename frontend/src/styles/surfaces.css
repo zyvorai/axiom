@@ -579,3 +579,88 @@
     transition: none;
   }
 }
+
+/* pin star in page headers, and the pinned / recent rows at the top of a navigation panel */
+.ax .pin-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border: 0;
+  border-radius: var(--radius-xs, 6px);
+  color: var(--ink-3);
+  background: none;
+  cursor: pointer;
+  transition: color 0.15s var(--ease-apple), background 0.15s var(--ease-apple), opacity 0.15s var(--ease-apple);
+}
+.ax .pin-btn:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.ax .pin-btn.is-pinned {
+  color: var(--orange);
+}
+.ax .pin-btn:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .ax .head:not(:hover) .pin-btn:not(.is-pinned):not(:focus-visible),
+  .ax .detail-head:not(:hover) .pin-btn:not(.is-pinned):not(:focus-visible) {
+    opacity: 0;
+  }
+}
+.ax .snav-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ax .snav-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.ax .snav-quick-h {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 72px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ax .snav-chip {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  color: var(--ink);
+  transition: background 0.15s var(--ease-apple);
+}
+.ax .snav-chip:hover {
+  background: var(--hover);
+}
+.ax .snav-link:focus-visible,
+.ax .snav-children a:focus-visible,
+.ax .snav-chip:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: -1px;
+}
+
+/* compact metric tiles on detail pages: two to a row on a phone instead of four tall cards */
+@media (max-width: 760px) {
+  .ax .stats:has(> .stat.compact) {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ax .stats:has(> .stat.compact) .stat {
+    padding: 14px 16px;
+  }
+}
