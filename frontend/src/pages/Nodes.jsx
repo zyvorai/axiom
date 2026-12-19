@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
+import NodeHeatmap from "@/components/NodeHeatmap";
+import "@/styles/dashboard.css";
 import { RingGauge, toneForPct } from "@/components/Viz";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Cpu, MemoryStick, Boxes, Server, Ban, CheckCircle2, LogOut, CircuitBoard } from "lucide-react";
@@ -73,6 +75,12 @@ export default function Nodes() {
                 description={t("pages:nodes.description")}
                 action={<span className="text-[13px] text-ink-3">{t("pages:nodes.total", { count: nodes.length })}</span>}
             />
+
+            {nodes.length > 0 && (
+                <section aria-label={t("nav:dash.heat.title")} className="dash-card mb-5">
+                    <NodeHeatmap nodes={nodes} compact />
+                </section>
+            )}
 
             <div className="grid g3">
                 {nodes.map((n) => (

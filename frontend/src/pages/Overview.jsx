@@ -5,7 +5,7 @@ import { usePageTitle } from "@/lib/pageTitle";
 import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, Boxes, Cpu, Layers, Rocket, Server } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { OVERVIEW } from "@/constants/testIds";
 import { useAlertsCount } from "@/lib/alerts";
 import OverviewHealth from "@/components/OverviewHealth";
@@ -15,6 +15,7 @@ import AreaTrend from "@/components/charts/AreaTrend";
 import StatusDonut from "@/components/charts/StatusDonut";
 import StatusBar from "@/components/charts/StatusBar";
 import CountUp from "@/components/charts/CountUp";
+import NodeHeatmap from "@/components/NodeHeatmap";
 import { relTime } from "@/lib/troubleshoot";
 import "@/styles/dashboard.css";
 
@@ -90,14 +91,19 @@ function usePolled(path, params, ms) {
     return data;
 }
 
-function Reveal({ children, className, index = 0, ...rest }) {
+/** Fades and lifts into place the first time it scrolls into view (instantly when motion is reduced). */
+function Reveal({ children, className, index = 0, now = false, ...rest }) {
     const reduced = useReducedMotion();
+    const target = { opacity: 1, y: 0 };
+    const transition = reduced
+        ? { duration: 0 }
+        : { type: "spring", stiffness: 120, damping: 20, mass: 0.9, delay: Math.min(index, 4) * 0.07 };
     return (
         <motion.div
             className={className}
-            initial={reduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: reduced ? 0 : Math.min(index, 8) * 0.06, ease: [0.28, 0.11, 0.32, 1] }}
+            initial={reduced ? false : { opacity: 0, y: 28 }}
+            {...(now ? { animate: target } : { whileInView: target, viewport: { once: true, margin: "0px 0px -8% 0px" } })}
+            transition={transition}
             {...rest}
         >
             {children}
@@ -112,6 +118,11 @@ export default function Overview() {
     const alertCount = useAlertsCount();
     const workloads = usePolled("/workloads", null, 15000);
     const changes = usePolled("/changes", { window: "24h" }, 30000);
+    const nodeList = usePolled("/nodes", null, 30000);
+    const reduced = useReducedMotion();
+    const { scrollY } = useScroll();
+    const ringY = useTransform(scrollY, [0, 420], [0, -34]);
+    const copyY = useTransform(scrollY, [0, 420], [0, 14]);
 
     useEffect(() => {
         let alive = true;
@@ -206,8 +217,8 @@ export default function Overview() {
         <div data-testid={OVERVIEW.root} className="page dash">
             <SetupBanner />
 
-            <Reveal className="dash-hero">
-                <div>
+            <Reveal now className="dash-hero">
+                <motion.div style={reduced ? undefined : { y: copyY }}>
                     <div className="eyebrow">{data.region}</div>
                     <h1>{data.cluster}</h1>
                     <p className="lede">{t("pages:overview.tagline")}</p>
@@ -220,9 +231,9 @@ export default function Overview() {
                             {t("pages:overview.viewNodes")}
                         </Link>
                     </div>
-                </div>
+                </motion.div>
                 {total > 0 && (
-                    <div className="dash-hero-ring">
+                    <motion.div className="dash-hero-ring" style={reduced ? undefined : { y: ringY }}>
                         <RingGauge value={readyPct} tone={readyTone(readyPct)} label={t("nav:dash.readyAria", { pct: readyPct })}>
                             <b>
                                 <CountUp value={readyPct} />
@@ -231,13 +242,13 @@ export default function Overview() {
                             <span>{t("nav:dash.ready")}</span>
                         </RingGauge>
                         <p className="cap">{t("nav:dash.readyCaption", { ready, total })}</p>
-                    </div>
+                    </motion.div>
                 )}
             </Reveal>
 
             <div className="dash-tiles">
                 {tiles.map((c, i) => (
-                    <Reveal key={c.key} index={i + 1} className="dash-card dash-tile" style={{ "--tint": c.tint }} data-testid={OVERVIEW.metric(c.key)}>
+                    <Reveal key={c.key} index={i} className="dash-card dash-tile" style={{ "--tint": c.tint }} data-testid={OVERVIEW.metric(c.key)}>
                         <span className="ico" aria-hidden="true">
                             <c.icon size={18} strokeWidth={2} />
                         </span>
@@ -249,9 +260,10 @@ export default function Overview() {
                         {c.fill != null && (
                             <div className="bar-mini" aria-hidden="true">
                                 <motion.i
-                                    initial={{ width: 0 }}
-                                    animate={{ width: `${c.fill}%` }}
-                                    transition={{ duration: 0.9, delay: 0.2 + i * 0.06, ease: [0.28, 0.11, 0.32, 1] }}
+                                    initial={reduced ? false : { width: 0 }}
+                                    whileInView={{ width: `${c.fill}%` }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 0.2 + i * 0.06, ease: [0.28, 0.11, 0.32, 1] }}
                                 />
                             </div>
                         )}
@@ -261,7 +273,7 @@ export default function Overview() {
 
             <div className="dash-grid two">
                 {trends.map((tr, i) => (
-                    <Reveal key={tr.id} index={i + 5} className="dash-card">
+                    <Reveal key={tr.id} index={i} className="dash-card">
                         <div className="dash-card-h">
                             <h3>{tr.label}</h3>
                         </div>
@@ -293,7 +305,7 @@ export default function Overview() {
             </div>
 
             <div className="dash-grid three">
-                <Reveal index={7} className="dash-card">
+                <Reveal index={0} className="dash-card">
                     <div className="dash-card-h">
                         <h3>{t("nav:dash.workloadStatus")}</h3>
                         <Link to="/workloads">{t("nav:dash.viewAll")}</Link>
@@ -310,7 +322,7 @@ export default function Overview() {
                     )}
                 </Reveal>
 
-                <Reveal index={8} className="dash-card">
+                <Reveal index={1} className="dash-card">
                     <div className="dash-card-h">
                         <h3>{t("nav:dash.capacity")}</h3>
                     </div>
@@ -361,7 +373,7 @@ export default function Overview() {
                     )}
                 </Reveal>
 
-                <Reveal index={9} className="dash-card">
+                <Reveal index={2} className="dash-card">
                     <div className="dash-card-h">
                         <h3>{t("pages:recentChanges.title")}</h3>
                         <Link to="/timeline">{t("nav:dash.timeline")}</Link>
@@ -386,11 +398,23 @@ export default function Overview() {
                 </Reveal>
             </div>
 
-            <Reveal index={10} className="dash-sec">
+            {Array.isArray(nodeList) && nodeList.length > 0 && (
+                <Reveal className="dash-sec" data-testid="overview-node-heatmap">
+                    <div className="dash-sec-h">
+                        <h2>{t("nav:dash.heat.title")}</h2>
+                        <p>{t("nav:dash.heat.description")}</p>
+                    </div>
+                    <div className="dash-card">
+                        <NodeHeatmap nodes={nodeList} />
+                    </div>
+                </Reveal>
+            )}
+
+            <Reveal className="dash-sec">
                 <OverviewHealth />
             </Reveal>
 
-            <Reveal index={11} className="dash-sec">
+            <Reveal className="dash-sec">
                 <div className="dash-sec-h">
                     <h2>{t("pages:overview.informed.title")}</h2>
                     <p>{t("pages:overview.informed.description")}</p>

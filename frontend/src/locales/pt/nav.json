@@ -151,6 +151,29 @@
     "notReady": "Não prontos",
     "otherPods": "Não em execução",
     "storageAria": "{{pct}}% do armazenamento em uso",
-    "timeline": "Linha do tempo"
+    "timeline": "Linha do tempo",
+    "heat": {
+      "title": "Mapa de calor dos nós",
+      "description": "Pressão por nó. Selecione um bloco para abrir o nó.",
+      "metricGroup": "Métrica do mapa de calor",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "Memória",
+        "pods": "Pods"
+      },
+      "low": "Baixa",
+      "high": "Alta",
+      "noData": "Sem dados",
+      "level": {
+        "0": "Baixa",
+        "1": "Moderada",
+        "2": "Alta",
+        "3": "Crítica"
+      },
+      "podsOf": "{{used}} de {{cap}} pods",
+      "cpu": "CPU",
+      "mem": "Mem",
+      "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
+    }
   }
 }

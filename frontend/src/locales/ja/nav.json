@@ -150,6 +150,29 @@
     "notReady": "未準備",
     "otherPods": "停止中",
     "storageAria": "ストレージの {{pct}}% を使用中",
-    "timeline": "タイムライン"
+    "timeline": "タイムライン",
+    "heat": {
+      "title": "ノードのヒートマップ",
+      "description": "ノードごとの負荷です。タイルを選ぶとノードを開きます。",
+      "metricGroup": "ヒートマップの指標",
+      "metric": {
+        "cpu": "CPU",
+        "memory": "メモリ",
+        "pods": "Pod"
+      },
+      "low": "低",
+      "high": "高",
+      "noData": "データなし",
+      "level": {
+        "0": "低",
+        "1": "中",
+        "2": "高",
+        "3": "危険"
+      },
+      "podsOf": "{{cap}} 件中 {{used}} 件の Pod",
+      "cpu": "CPU",
+      "mem": "メモリ",
+      "tileAria": "{{name}}、{{metric}} {{value}}、{{level}}"
+    }
   }
 }
