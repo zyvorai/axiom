@@ -25,7 +25,7 @@ import { useTranslation } from "react-i18next";
 import { formatDate } from "@/lib/i18n";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { MFA, LDAP_MFA } from "@/constants/testIds";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, StatusBar, tallyBy } from "@/components/Viz";
 
 function parseNamespaces(text) {
     return text
@@ -309,6 +309,19 @@ export default function Users() {
                     </button>
                 }
             />
+
+            {data.length > 0 && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.users.aria")}
+                    stats={[
+                        { key: "t", label: t("pages:strip.users.total"), value: data.length },
+                        { key: "m", label: t("pages:strip.users.mfa"), value: data.filter((u) => u.mfaEnabled).length },
+                        { key: "s", label: t("pages:strip.users.scoped"), value: data.filter((u) => u.namespaces && u.namespaces.length > 0).length },
+                    ]}
+                >
+                    <StatusBar thin ariaLabel={t("pages:strip.users.chart")} segments={tallyBy(data, (u) => accountRoleLabel(t, u.role))} />
+                </StatStrip>
+            )}
 
             <div className="card p-0">
                 {data.length === 0 ? (

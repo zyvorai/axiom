@@ -458,3 +458,124 @@
     padding-left: 16px;
   }
 }
+
+/* ── list-page stat strip ── */
+.ui-strip {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 32px;
+  padding: 14px 20px;
+  margin-bottom: 14px;
+}
+.page > * + .ui-strip {
+  margin-top: 14px;
+}
+.ui-strip-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+}
+.ui-strip-stats dt {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.ui-strip-stats dd {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ui-strip-viz {
+  min-width: 0;
+}
+.ui-strip-viz .ui-legend {
+  margin-top: 8px;
+}
+.ui-buckets-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.ui-buckets-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--ui-track);
+}
+.ui-buckets-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  min-height: 3px;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.ui-buckets-stack > i {
+  display: block;
+  min-height: 2px;
+  background: var(--c, var(--blue-btn));
+}
+.ui-buckets-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.ui-barlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ui-barlist li {
+  display: grid;
+  grid-template-columns: minmax(80px, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.ui-barlist-l {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-barlist-l small {
+  margin-left: 6px;
+  color: var(--ink-3);
+}
+.ui-barlist .ui-cell-bar {
+  min-width: 0;
+}
+.ui-barlist .ui-cell-bar .ui-bar {
+  flex: 1;
+}
+.ui-barlist .ui-cell-bar > span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .ui-strip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 16px;
+  }
+  .ui-barlist li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-strip .ui-bar > i {
+    transition: none;
+  }
+}

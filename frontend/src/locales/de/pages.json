@@ -2028,5 +2028,62 @@
     "degraded": "Beeinträchtigt",
     "unreachable": "Nicht erreichbar",
     "unknown": "Unbekannt"
+  },
+  "strip": {
+    "events": {
+      "aria": "Ereignisübersicht",
+      "total": "Ereignisse",
+      "warnings": "Warnungen",
+      "normal": "Normal",
+      "objects": "Objekte",
+      "chart": "Ereignisse im Zeitverlauf, von alt nach neu: {{warning}} Warnungen, {{normal}} normal",
+      "now": "jetzt"
+    },
+    "jobs": {
+      "aria": "Job-Übersicht",
+      "cronJobs": "CronJobs",
+      "suspended": "Pausiert",
+      "jobs": "Jobs",
+      "failed": "Fehlgeschlagen",
+      "chart": "Jobs nach Status"
+    },
+    "quotas": {
+      "aria": "Kontingentübersicht",
+      "quotas": "Kontingente",
+      "namespaces": "Namespaces",
+      "near": "Bei 80 % oder mehr",
+      "chart": "Höchste Auslastung gegenüber dem harten Limit",
+      "usage": "{{used}} von {{hard}} ({{pct}} %)"
+    },
+    "services": {
+      "aria": "Service-Übersicht",
+      "total": "Services",
+      "noEndpoints": "Ohne Endpunkte",
+      "exposed": "Extern erreichbar",
+      "chart": "Services nach Typ"
+    },
+    "ingresses": {
+      "aria": "Ingress-Übersicht",
+      "total": "Ingresses",
+      "hosts": "Hosts",
+      "tls": "Mit TLS",
+      "chart": "Ingresses nach Klasse",
+      "noClass": "Keine Klasse"
+    },
+    "hpa": {
+      "aria": "Autoscaler-Übersicht",
+      "total": "Autoscaler",
+      "atMax": "Bei max. Replikaten",
+      "scaling": "Skaliert gerade",
+      "chart": "Aktuelle gegenüber Ziel-Auslastung",
+      "usage": "{{current}} % von {{target}} % Ziel"
+    },
+    "users": {
+      "aria": "Kontenübersicht",
+      "total": "Konten",
+      "mfa": "2FA aktiv",
+      "scoped": "Auf Namespaces beschränkt",
+      "chart": "Konten nach Rolle"
+    }
   }
 }
