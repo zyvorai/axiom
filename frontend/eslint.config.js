@@ -1,20 +1,20 @@
 // Focused lint: catches the mistakes a bundler happily ships (an undefined variable or
 // JSX component throws at runtime, e.g. a removed import). Deliberately NOT a full
-// style ruleset. craco's build-time eslint (craco.config.js) still runs hooks checks.
+// style ruleset. hooks rules run via `npm run lint`.
 const react = require("eslint-plugin-react");
 const hooks = require("eslint-plugin-react-hooks");
 const globals = require("globals");
 
 module.exports = [
-  { ignores: ["build/**", "node_modules/**", "scripts/**", "craco.config.js", "tailwind.config.js", "postcss.config.js", "eslint.config.js"] },
+  { ignores: ["build/**", "node_modules/**", "scripts/**", "vite.config.mjs", "tailwind.config.js", "postcss.config.js", "eslint.config.js"] },
   {
     files: ["src/**/*.{js,jsx}"],
-    linterOptions: { reportUnusedDisableDirectives: "off" }, // exhaustive-deps directives are for craco's build-time eslint
+    linterOptions: { reportUnusedDisableDirectives: "off" },
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.browser, process: "readonly" },
+      globals: { ...globals.browser },
     },
     plugins: { react, "react-hooks": hooks },
     rules: {

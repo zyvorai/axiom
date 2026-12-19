@@ -1,12 +1,12 @@
 # Axiom Design System
 
-`frontend/` is a React 19 + CRACO + Tailwind + shadcn/ui app wired to Axiom's real Go API. Its visual language is the **Netra** web design system (apple.com-derived) with a Meta-style presentation on the Overview: `#000` / `#f5f5f7` canvas, bordered 28px-radius cards, blue-topped metric tiles, pill buttons and uppercase badges, blue hero glows, and tight 600-weight headlines. Type is the system **SF Pro** stack; there are no web fonts. Theme toggle lives in the top bar and under **Settings → Appearance**.
+`frontend/` is a React 19 + Vite + Tailwind + shadcn/ui app wired to Axiom's real Go API. Its visual language is the **Netra** web design system (apple.com-derived) with a Meta-style presentation on the Overview: `#000` / `#f5f5f7` canvas, bordered 28px-radius cards, blue-topped metric tiles, pill buttons and uppercase badges, blue hero glows, and tight 600-weight headlines. Type is the system **SF Pro** stack; there are no web fonts. Theme toggle lives in the top bar and under **Settings → Appearance**.
 
 The reference is `netra/web/src/styles.css`; token values here are copied from it (see also `zeus-os/docs/netra-design-system.md`). If Netra's tokens change, change them in `tokens.css` first.
 
 Three files carry the system:
 
-- **`frontend/src/styles/tokens.css`** — **the single source of truth.** Every colour, radius, motion curve, font stack and terminal/syntax colour is a CSS custom property here (light on `:root`, dark on `:root[data-theme="dark"]`). It also defines the short shell aliases (`--bg`, `--ink`, `--line`, `--blue` …) so the shell CSS reads the same values. Imported first from `src/index.js`.
+- **`frontend/src/styles/tokens.css`** — **the single source of truth.** Every colour, radius, motion curve, font stack and terminal/syntax colour is a CSS custom property here (light on `:root`, dark on `:root[data-theme="dark"]`). It also defines the short shell aliases (`--bg`, `--ink`, `--line`, `--blue` …) so the shell CSS reads the same values. Imported first from `src/main.jsx`.
 - **`frontend/src/index.css`** — the Tailwind/shadcn bridge. shadcn needs HSL triplets (so `bg-primary/50` opacity modifiers work); they are *derived from the same values* as `tokens.css` and must be mirrored by hand when a colour changes. Dark `--border` is a solid colour, not alpha-in-HSL, so `border-border/50` works.
 - **`frontend/src/axiom-shell.css`** — the component vocabulary consumed by the app shell and every page: `.bar`/`.side`/`.item`, `.head`/`.detail-head`, `.card`, `.pill`, `.tbl`, `.tile`/`.vm`, `.tabs`, `.stat`/`.stats`/`.meter`, `.btn*`, `.hero`/`.check`/`.notice`/`.section-h`, plus the shared layout helpers listed below. Plain CSS classes scoped under `.ax`, like the login page's `axiom-login.css`. **No literal colours** — everything comes from tokens.
 
@@ -32,7 +32,7 @@ The blue **fill** stays `#0071e3` in both themes (white label); only the *link/t
 
 Radii: `xs 6 · sm 10 · md 12 · base 14 · lg 16 · xl 18 · 2xl 24 · 3xl 28 · pill 980`. Cards use 3xl, entity tiles 2xl, metric tiles xl, inputs md, buttons/badges pill. Tailwind's `rounded-*` scale is mapped onto these.
 
-Type is the system stack (`--font-display` body/UI, `--font-hero` headlines; `-apple-system, BlinkMacSystemFont, "SF Pro Text/Display", "Inter Variable", "Segoe UI", sans-serif`, `font-synthesis: none`). Mono is `ui-monospace, SFMono-Regular, "SF Mono", Menlo`, with self-hosted JetBrains Mono Variable as a non-Apple fallback (imported in `src/index.js`). **Inter Variable** (self-hosted via `@fontsource-variable/inter`, imported in `src/index.js`) sits after the SF Pro families, so Windows/Linux/Android get a face with SF-like metrics instead of Segoe/Helvetica/Roboto and the identity is the same everywhere. The browser only downloads it when nothing earlier in the stack resolves — on Apple platforms it is never requested; elsewhere only the ~48 kB Latin file loads. (Netra itself uses no web fonts; this is a deliberate addition.)
+Type is the system stack (`--font-display` body/UI, `--font-hero` headlines; `-apple-system, BlinkMacSystemFont, "SF Pro Text/Display", "Inter Variable", "Segoe UI", sans-serif`, `font-synthesis: none`). Mono is `ui-monospace, SFMono-Regular, "SF Mono", Menlo`, with self-hosted JetBrains Mono Variable as a non-Apple fallback (imported in `src/main.jsx`). **Inter Variable** (self-hosted via `@fontsource-variable/inter`, imported in `src/main.jsx`) sits after the SF Pro families, so Windows/Linux/Android get a face with SF-like metrics instead of Segoe/Helvetica/Roboto and the identity is the same everywhere. The browser only downloads it when nothing earlier in the stack resolves — on Apple platforms it is never requested; elsewhere only the ~48 kB Latin file loads. (Netra itself uses no web fonts; this is a deliberate addition.)
 
 ### Using colours in code
 
@@ -296,7 +296,7 @@ The UI is audited with axe-core (WCAG 2.0 A/AA) on every route in both themes; t
 
 ## Display preferences
 
-`styles/accessibility.css` (imported last in `App.js` so it wins the cascade) handles two user settings; both were verified by emulating them in a browser.
+`styles/accessibility.css` (imported last in `App.jsx` so it wins the cascade) handles two user settings; both were verified by emulating them in a browser.
 
 - **Forced colours** (Windows High Contrast): the system drops backgrounds, shadows and gradients, so state that lives only there vanishes. The stylesheet gives buttons/links a `ButtonText` border, disabled controls `GrayText`, the active nav item a `Highlight` outline and rail, selected tabs a thick `Highlight` underline (unselected use `Canvas`), meters and step markers explicit borders/`Highlight` fills, `aria-current="step"` a `Highlight` border, and keeps status dots' colour (they sit next to a text label). Only system colour keywords are used there.
 - **Reduced motion:** `@media (prefers-reduced-motion: reduce)` disables animations/transitions **globally** (the older rule was scoped to `.ax` and missed dialogs, menus and toasts, which render in portals). Measured: 0 animations running with the preference on, including the live-dot pulse.
@@ -327,7 +327,7 @@ Use a fresh demo server so data is deterministic. Review the diff images Playwri
 
 ## Routing and loading
 
-Every page except the login is loaded with `React.lazy` (`App.js`) behind a `Suspense` boundary in `AppShell.jsx`, so the sidebar and top bar stay mounted while a page chunk loads (main bundle ≈ 168 kB gzipped). Unknown URLs render `pages/NotFound.jsx` inside the shell rather than redirecting to the Overview.
+Every page except the login is loaded with `React.lazy` (`App.jsx`) behind a `Suspense` boundary in `AppShell.jsx`, so the sidebar and top bar stay mounted while a page chunk loads (main bundle ≈ 168 kB gzipped). Unknown URLs render `pages/NotFound.jsx` inside the shell rather than redirecting to the Overview.
 
 ## Page headers
 

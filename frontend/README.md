@@ -1,6 +1,6 @@
 # Axiom frontend
 
-React 19 + [CRACO](https://craco.js.org/) (Create React App, un-ejected) + Tailwind CSS + [shadcn/ui](https://ui.shadcn.com/) (Radix primitives). This is the embedded web UI for [Zyvor Axiom](../README.md) — see the root README and [`docs/DESIGN-SYSTEM.md`](../docs/DESIGN-SYSTEM.md) for the page list and design tokens.
+React 19 + [Vite](https://vite.dev/) + Tailwind CSS + [shadcn/ui](https://ui.shadcn.com/) (Radix primitives). This is the embedded web UI for [Zyvor Axiom](../README.md) — see the root README and [`docs/DESIGN-SYSTEM.md`](../docs/DESIGN-SYSTEM.md) for the page list and design tokens.
 
 ## Develop against a running backend
 
@@ -10,7 +10,7 @@ make demo &                 # Go backend on :5090 (AXIOM_MODE=demo, demo/demo)
 
 # in this directory
 npm install --legacy-peer-deps
-npm start                   # dev server on :3000, proxies /api to :5090 (see "proxy" in package.json)
+npm start                   # dev server on :3000, proxies /api to :5090 (see `vite.config.mjs`)
 ```
 
 `--legacy-peer-deps` is needed because a couple of transitive peer-dependency ranges are stricter than what's actually compatible here (this mirrors what `scripts/sync-ui.sh` runs).
@@ -27,7 +27,7 @@ Output goes to `build/`. This repo doesn't consume it directly from here — `sc
 
 ```text
 src/
-  App.js              route table
+  App.jsx             route table
   pages/*.jsx           one file per route
   components/           shared shell (Sidebar, TopBar, AppShell, ViewerBanner), PodTerminal.jsx (xterm.js)
   components/ui/        shadcn/ui primitives (button, dialog, table, tabs, ...)
