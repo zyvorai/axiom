@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CopyButton from "@/components/CopyButton";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
@@ -17,7 +18,7 @@ import {
     DialogTitle,
     DialogFooter,
 } from "@/components/ui/dialog";
-import { Cpu, MemoryStick, X, Play, Square, ArrowRightLeft, Terminal, Copy, Check, Camera, Copy as CopyIcon, Upload, RotateCcw, Plus } from "lucide-react";
+import { Cpu, MemoryStick, X, Play, Square, ArrowRightLeft, Terminal, Camera, Copy as CopyIcon, Upload, RotateCcw, Plus } from "lucide-react";
 import { VMS } from "@/constants/testIds";
 import { toast } from "sonner";
 
@@ -51,7 +52,6 @@ function NoVncEmbed({ wsPath, ready }) {
 function ConsolePanel({ vm }) {
     const { t } = useTranslation();
     const [info, setInfo] = useState(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         let alive = true;
@@ -66,12 +66,6 @@ function ConsolePanel({ vm }) {
 
     if (info === null) return <Skeleton className="h-40 rounded-xl bg-muted" />;
     if (info === false) return <div className="rounded-xl border border-border p-6 text-center text-sm text-muted-foreground">{t("pages:vms.console.unavailable")}</div>;
-
-    const copy = () => {
-        navigator.clipboard?.writeText(info.virtctl);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-    };
 
     return (
         <div className="space-y-4 rounded-xl border border-border bg-muted p-6">
@@ -97,9 +91,7 @@ function ConsolePanel({ vm }) {
                 <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.runLocally")}</div>
                 <div className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2">
                     <code className="mono flex-1 truncate text-xs text-tone-green">{info.virtctl}</code>
-                    <button onClick={copy} aria-label={t("common:actions.copy")} title={t("common:actions.copy")} className="text-muted-foreground hover:text-foreground">
-                        {copied ? <Check className="h-3.5 w-3.5 text-tone-green" /> : <Copy className="h-3.5 w-3.5" />}
-                    </button>
+                    <CopyButton value={info.virtctl} what={t("pages:vms.console.copyVirtctl")} />
                 </div>
             </div>
             <div>
@@ -164,7 +156,7 @@ function ProtectionSection({ title, newTitle, icon: Icon, endpoint, columns, for
                     items.map((it, i) => (
                         <div
                             key={i}
-                            className="grid grid-cols-12 items-center gap-3 border-b px-4 py-3 last:border-none hover:bg-muted"
+                            className="vm-row grid grid-cols-12 items-center gap-3 border-b px-4 py-3 last:border-none hover:bg-muted"
                         >
                             {columns.map((c) => (
                                 <div key={c.key} className={c.span || "col-span-3"}>
