@@ -746,6 +746,11 @@ test("pod detail: Terminal tab one-shot exec posts to /exec; YAML Save posts to 
   const name = `e2e-podyaml-${uid()}`;
   await seedWorkload(page, name, 1);
   const pod = `${name}-01`;
+  // A kubernetes-tagged build reports interactiveExec:true and shows the xterm
+  // terminal; this test covers the one-shot panel, so pin the capability off.
+  await page.route("**/api/v1/realtime/capabilities", (route) =>
+    route.fulfill({ json: { interactiveExec: false, logFollow: true, mode: "demo", podProxy: false } }),
+  );
   await page.goto(`/pods/default/${pod}`);
   await expect(page.getByRole("heading", { name: pod })).toBeVisible();
 
