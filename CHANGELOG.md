@@ -6,6 +6,8 @@ All notable changes to Zyvor Axiom are documented here.
 
 ### Added
 
+- **Docs and website refreshed.** New README and a fifteen-minute [Get started tutorial](docs/TUTORIAL.md) (also on the Pages site), new light and dark screenshots of the redesigned console in the README, tutorial and website, and a new social preview image. Removed outdated material: the old-design PDFs (client overview, field sheet, customer PDFs), the old social posts and hero GIF/video, the rename map and the competitor research note.
+
 - **Node heatmap and scroll reveals.** Overview and Nodes show one tile per node shaded by CPU, memory or pod pressure (percentage printed in each tile, links to the node); Overview sections now reveal and count up as they scroll into view, and motion is skipped under reduced-motion. Also fixes the red status colour in dashboard charts.
 
 - **Summary strips on list pages.** Events (events over time, warning/normal split), Jobs, Quotas (highest usage against hard limits), Services and Ingresses (type/class breakdown), Autoscaling (current vs target utilisation) and Users (role split) show a slim strip of 2-4 numbers and one compact chart above the table, derived from data the page already loads and hidden when there is nothing to show. `Viz.jsx` gains `StatStrip`, `BucketBars`, `BarList` and `tallyBy`; strings are `pages:strip.*` in all 8 locales.
