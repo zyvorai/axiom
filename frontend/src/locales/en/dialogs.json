@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "Delete ConfigMap {{name}}?",
-      "description": "This cannot be undone."
+      "description": "{{name}} in {{namespace}} will be removed. Pods that mount it keep their current copy until they restart. This cannot be undone."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "Delete secret {{name}}?",
-      "description": "This also removes all its keys. This cannot be undone."
+      "description": "{{name}} in {{namespace}} and all its keys will be removed. Pods that use it may fail to start. This cannot be undone."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "Delete namespace {{name}}?",
-      "description": "This deletes every resource in this namespace. This cannot be undone."
+      "description": "Namespace {{name}} and every resource in it will be removed. This cannot be undone."
     },
     "create": {
       "title": "Create namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "Delete autoscaler {{name}}?",
-      "description": "This cannot be undone."
+      "description": "{{name}} in {{namespace}} will be removed. Its target keeps the current replica count and stops autoscaling. This cannot be undone."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "Delete CronJob {{name}}?",
-      "description": "This cannot be undone."
+      "description": "{{name}} in {{namespace}} will stop scheduling and its job history will be removed. This cannot be undone."
     },
     "deleteJob": {
       "title": "Delete job {{name}}?",
-      "description": "This cannot be undone."
+      "description": "{{name}} in {{namespace}} and its pods will be removed. This cannot be undone."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Scale · {{name}}",
       "scaling": "Scaling…",
-      "submit": "Scale"
+      "submit": "Scale",
+      "help": "Currently {{current}}. Scale to 0 to stop it.",
+      "invalid": "Enter a whole number of 0 or more."
     },
     "delete": {
       "title": "Delete {{kind}} {{name}}?",
-      "description": "This cannot be undone. Its pods will be removed too."
+      "description": "{{name}} and its pods in {{namespace}} will be removed. This cannot be undone."
     },
     "bulkDelete": {
       "title_one": "Delete {{count}} workload?",

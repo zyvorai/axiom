@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "删除 ConfigMap {{name}}？",
-      "description": "此操作无法撤销。"
+      "description": "{{namespace}} 中的 {{name}} 将被删除。挂载它的 Pod 在重启前仍使用当前副本。此操作无法撤销。"
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "删除 Secret {{name}}？",
-      "description": "这也会删除其所有键。此操作无法撤销。"
+      "description": "{{namespace}} 中的 {{name}} 及其所有键将被删除。使用它的 Pod 可能无法启动。此操作无法撤销。"
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "删除 Namespace {{name}}？",
-      "description": "这将删除此 Namespace 中的所有资源。此操作无法撤销。"
+      "description": "命名空间 {{name}} 及其中所有资源将被删除。此操作无法撤销。"
     },
     "create": {
       "title": "创建 Namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "删除自动扩缩器 {{name}}？",
-      "description": "此操作无法撤销。"
+      "description": "{{namespace}} 中的 {{name}} 将被删除。其目标保持当前副本数并停止自动伸缩。此操作无法撤销。"
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "删除 CronJob {{name}}？",
-      "description": "此操作无法撤销。"
+      "description": "{{namespace}} 中的 {{name}} 将停止调度，其作业历史也将被删除。此操作无法撤销。"
     },
     "deleteJob": {
       "title": "删除 Job {{name}}？",
-      "description": "此操作无法撤销。"
+      "description": "{{namespace}} 中的 {{name}} 及其 Pod 将被删除。此操作无法撤销。"
     }
   },
   "podDetail": {
@@ -398,11 +398,13 @@
     "scale": {
       "title": "扩缩 · {{name}}",
       "scaling": "正在扩缩…",
-      "submit": "扩缩"
+      "submit": "扩缩",
+      "help": "当前 {{current}}。设为 0 将停止它。",
+      "invalid": "请输入不小于 0 的整数。"
     },
     "delete": {
       "title": "删除 {{kind}} {{name}}？",
-      "description": "此操作无法撤销。其 Pod 也将被删除。"
+      "description": "{{namespace}} 中的 {{name}} 及其 Pod 将被删除。此操作无法撤销。"
     },
     "bulkDelete": {
       "title_other": "删除 {{count}} 个工作负载？",

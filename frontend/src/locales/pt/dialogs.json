@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "Excluir o ConfigMap {{name}}?",
-      "description": "Isso não pode ser desfeito."
+      "description": "{{name}} em {{namespace}} será removido. Pods que o montam mantêm a cópia atual até reiniciarem. Isso não pode ser desfeito."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "Excluir o Secret {{name}}?",
-      "description": "Isso também remove todas as suas chaves. Isso não pode ser desfeito."
+      "description": "{{name}} em {{namespace}} e todas as suas chaves serão removidos. Pods que o usam podem não iniciar. Isso não pode ser desfeito."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "Excluir o Namespace {{name}}?",
-      "description": "Isso exclui todos os recursos deste Namespace. Isso não pode ser desfeito."
+      "description": "O namespace {{name}} e todos os seus recursos serão removidos. Isso não pode ser desfeito."
     },
     "create": {
       "title": "Criar Namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "Excluir o autoescalador {{name}}?",
-      "description": "Isso não pode ser desfeito."
+      "description": "{{name}} em {{namespace}} será removido. O alvo mantém o número atual de réplicas e deixa de escalar automaticamente. Isso não pode ser desfeito."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "Excluir o CronJob {{name}}?",
-      "description": "Isso não pode ser desfeito."
+      "description": "{{name}} em {{namespace}} deixará de ser agendado e seu histórico de jobs será removido. Isso não pode ser desfeito."
     },
     "deleteJob": {
       "title": "Excluir o Job {{name}}?",
-      "description": "Isso não pode ser desfeito."
+      "description": "{{name}} em {{namespace}} e seus pods serão removidos. Isso não pode ser desfeito."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Escalar · {{name}}",
       "scaling": "Escalando…",
-      "submit": "Escalar"
+      "submit": "Escalar",
+      "help": "Agora {{current}}. Com 0 ele para.",
+      "invalid": "Digite um número inteiro igual ou maior que 0."
     },
     "delete": {
       "title": "Excluir {{kind}} {{name}}?",
-      "description": "Isso não pode ser desfeito. Seus Pods também serão removidos."
+      "description": "{{name}} e seus pods em {{namespace}} serão removidos. Isso não pode ser desfeito."
     },
     "bulkDelete": {
       "title_one": "Excluir {{count}} workload?",

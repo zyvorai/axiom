@@ -116,7 +116,6 @@ function MetricsPanel({ name }) {
 
 function TaintsPanel({ name, taints, onChanged }) {
     const { t } = useTranslation();
-    const confirm = useConfirm();
     const [key, setKey] = useState("");
     const [value, setValue] = useState("");
     const [effect, setEffect] = useState("NoSchedule");
@@ -127,7 +126,11 @@ function TaintsPanel({ name, taints, onChanged }) {
         setBusy(true);
         try {
             await api.post(`/nodes/${encodeURIComponent(name)}/taints`, { key, value, effect });
-            toast.success(t("toasts:nodes.taintAdded", { name }));
+            const added = { key, effect };
+            toastUndo(t("toasts:nodes.taintAdded", { name }), async () => {
+                await api.delete(`/nodes/${encodeURIComponent(name)}/taints/${encodeURIComponent(added.key)}`, { params: { effect: added.effect } });
+                onChanged();
+            });
             setKey("");
             setValue("");
             onChanged();
@@ -138,19 +141,17 @@ function TaintsPanel({ name, taints, onChanged }) {
         }
     };
 
+    // Reversible, so no confirm: the taint is removed at once and the toast offers Undo.
     const remove = async (taint) => {
-        const ok = await confirm({
-            title: t("dialogs:nodeDetail.removeTaint.title", { key: taint.key }),
-            description: t("dialogs:nodeDetail.removeTaint.description"),
-            confirmLabel: t("common:actions.remove"),
-        });
-        if (!ok) return;
         try {
             await api.delete(`/nodes/${encodeURIComponent(name)}/taints/${encodeURIComponent(taint.key)}`, {
                 params: { effect: taint.effect },
             });
-            toast.success(t("toasts:nodes.taintRemoved", { name }));
             onChanged();
+            toastUndo(t("toasts:nodes.taintRemoved", { name }), async () => {
+                await api.post(`/nodes/${encodeURIComponent(name)}/taints`, { key: taint.key, value: taint.value || "", effect: taint.effect });
+                onChanged();
+            });
         } catch (e) {
             toast.error(t("toasts:nodes.removeTaintFailed"), { description: e?.response?.data?.error || e.message });
         }
@@ -175,10 +176,11 @@ function TaintsPanel({ name, taints, onChanged }) {
             </GlassCard>
             <GlassCard className="p-4">
                 <div className="mb-3 text-sm font-medium">{t("pages:nodeDetail.addTaint")}</div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="node-detail-key" className="text-xs text-muted-foreground">{t("common:fields.key")}</Label>
-                        <Input id="node-detail-key" value={key} onChange={(e) => setKey(e.target.value)} placeholder="dedicated" />
+                        <Input id="node-detail-key" value={key} onChange={(e) => setKey(e.target.value)} placeholder="dedicated" aria-describedby="node-detail-key-help" />
+                        <p id="node-detail-key-help" className="text-[12px] text-ink-3">{t("pages:nodeDetail.keyRequired")}</p>
                     </div>
                     <div className="space-y-1.5">
                         <Label htmlFor="node-detail-value" className="text-xs text-muted-foreground">{t("common:fields.value")}</Label>
@@ -198,7 +200,7 @@ function TaintsPanel({ name, taints, onChanged }) {
                         </Select>
                     </div>
                     <div className="flex items-end">
-                        <Button variant="brand" onClick={add} disabled={busy || !key} className="w-full rounded-xl">
+                        <Button variant="brand" onClick={add} disabled={busy || !key} title={!key ? t("pages:nodeDetail.keyRequired") : undefined} className="w-full rounded-xl">
                             <Plus className="mr-1.5 h-3.5 w-3.5" /> {t("common:actions.add")}
                         </Button>
                     </div>

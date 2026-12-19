@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
@@ -96,8 +96,17 @@ function RolloutDialog({ workload, onOpenChange }) {
     const act = async (action) => {
         setBusy(action);
         try {
-            await api.post(`/workloads/${workload.namespace}/${workload.kind}/${encodeURIComponent(workload.name)}/rollout/${action}`);
-            toast.success(t("toasts:workloads.actionRequested", { action }));
+            const base = `/workloads/${workload.namespace}/${workload.kind}/${encodeURIComponent(workload.name)}/rollout`;
+            await api.post(`${base}/${action}`);
+            const back = { pause: "resume", resume: "pause" }[action];
+            if (back) {
+                toastUndo(t("toasts:workloads.actionRequested", { action }), async () => {
+                    await api.post(`${base}/${back}`);
+                    load();
+                });
+                // the toast sits under the dialog's overlay, so close the dialog to leave Undo reachable
+                onOpenChange(false);
+            } else toast.success(t("toasts:workloads.actionRequested", { action }));
             load();
         } catch (e) {
             toast.error(t("toasts:workloads.actionFailed", { action }), { description: e?.response?.data?.error || e.message });
@@ -182,10 +191,13 @@ function ScaleDialog({ workload, onOpenChange, onDone }) {
         if (!valid) return;
         setBusy(true);
         try {
-            await api.post(`/workloads/${workload.namespace}/${workload.kind}/${encodeURIComponent(workload.name)}/scale`, {
-                replicas: count,
+            const base = `/workloads/${workload.namespace}/${workload.kind}/${encodeURIComponent(workload.name)}/scale`;
+            const previous = workload.desired ?? workload.ready ?? 1;
+            await api.post(base, { replicas: count });
+            toastUndo(t("toasts:workloads.scaled", { name: workload.name, replicas }), async () => {
+                await api.post(base, { replicas: previous });
+                onDone();
             });
-            toast.success(t("toasts:workloads.scaled", { name: workload.name, replicas }));
             onOpenChange(false);
             onDone();
         } catch (e) {
@@ -201,9 +213,15 @@ function ScaleDialog({ workload, onOpenChange, onDone }) {
                 <DialogHeader>
                     <DialogTitle className="mono text-sm">{t("dialogs:workloads.scale.title", { name: workload.name })}</DialogTitle>
                 </DialogHeader>
-                <Input type="number" min={0} step={1} aria-label={t("common:fields.replicas")} aria-invalid={!valid} value={replicas} onChange={(e) => setReplicas(e.target.value)} className="bg-muted/30" />
+                <div className="space-y-1.5">
+                    <Label htmlFor="scale-replicas" className="text-xs text-muted-foreground">{t("common:fields.replicas")}</Label>
+                    <Input id="scale-replicas" type="number" min={0} step={1} aria-invalid={!valid} aria-describedby="scale-replicas-help" value={replicas} onChange={(e) => setReplicas(e.target.value)} className="bg-muted/30" />
+                    <p id="scale-replicas-help" role={valid ? undefined : "alert"} className={valid ? "text-[12px] text-ink-3" : "text-[12px] text-tone-red"}>
+                        {valid ? t("dialogs:workloads.scale.help", { current: workload.desired ?? 0 }) : t("dialogs:workloads.scale.invalid")}
+                    </p>
+                </div>
                 <DialogFooter>
-                    <Button onClick={submit} disabled={busy || !valid} className="rounded-xl">
+                    <Button onClick={submit} disabled={busy || !valid} title={!valid ? t("dialogs:workloads.scale.invalid") : undefined} className="rounded-xl">
                         {busy ? t("dialogs:workloads.scale.scaling") : t("dialogs:workloads.scale.submit")}
                     </Button>
                 </DialogFooter>
@@ -288,7 +306,7 @@ function WorkloadActions({ w, onChanged, onScale, onRollout }) {
     const remove = async () => {
         const ok = await confirm({
             title: t("dialogs:workloads.delete.title", { kind: w.kind, name: w.name }),
-            description: t("dialogs:workloads.delete.description"),
+            description: t("dialogs:workloads.delete.description", { name: w.name, namespace: w.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;
@@ -460,7 +478,7 @@ function LaunchWizard({ open, onOpenChange, onLaunched }) {
                     />
 
                     <TabsContent value="form" className="mt-4 space-y-3">
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div className="space-y-1.5">
                                 <Label htmlFor="workloads-namespace" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                                 <Input id="workloads-namespace" value={form.namespace} onChange={(e) => set({ namespace: e.target.value })} className="bg-muted/30" />
@@ -479,7 +497,7 @@ function LaunchWizard({ open, onOpenChange, onLaunched }) {
                             <Label htmlFor="workloads-image" className="text-xs text-muted-foreground">{t("common:fields.image")}</Label>
                             <Input id="workloads-image" value={form.image} onChange={(e) => set({ image: e.target.value })} placeholder="ghcr.io/zyvorai/checkout:v1" className="bg-muted/30" />
                         </div>
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             <div className="space-y-1.5">
                                 <Label htmlFor="workloads-replicas" className="text-xs text-muted-foreground">{t("common:fields.replicas")}</Label>
                                 <Input id="workloads-replicas" type="number" min={1} value={form.replicas} onChange={(e) => set({ replicas: Number(e.target.value) })} className="bg-muted/30" />
@@ -610,6 +628,19 @@ export default function Workloads() {
             clearInterval(timer);
         };
     }, []);
+
+    // the command palette opens the scale dialog through ?scale=namespace/kind/name
+    const [searchParams, setSearchParams] = useSearchParams();
+    const scaleParam = searchParams.get("scale");
+    useEffect(() => {
+        if (!scaleParam || !data) return;
+        const [wns, wkind, wname] = scaleParam.split("/");
+        const target = data.find((w) => w.namespace === wns && w.kind === wkind && w.name === wname);
+        if (target) setScaleTarget(target);
+        const next = new URLSearchParams(searchParams);
+        next.delete("scale");
+        setSearchParams(next, { replace: true });
+    }, [scaleParam, data, searchParams, setSearchParams]);
 
     const { namespaces, kinds, rows } = useMemo(() => {
         if (!data) return { namespaces: [], kinds: [], rows: [] };

@@ -185,13 +185,13 @@ function ClusterCard({ c, onSwitch, history }) {
 
             {reachable ? (
                 <>
-                    <div className="grid grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                         <Metric label={t("pages:fleet.metrics.nodes")} value={c.readyNodes} of={c.nodes} />
                         <Metric label={t("pages:fleet.metrics.pods")} value={c.runningPods} of={c.pods} />
                         <Metric label={t("pages:fleet.metrics.apps")} value={c.workloads} />
                         <Metric label={t("pages:fleet.metrics.warnings")} value={c.warnings} />
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <Meter label={t("common:fields.cpu")} value={c.cpuPercent} />
                         <Meter label={t("common:fields.memory")} value={c.memoryPercent} />
                     </div>

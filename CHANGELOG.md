@@ -6,6 +6,10 @@ All notable changes to Zyvor Axiom are documented here.
 
 ### Added
 
+- **Keyboard navigation of the section panels**: Left/Right/Home/End move between the tabs (one tab stop, roving focus), Down/Up open the panel and move between its pages by row, Home/End jump to the first/last page, Escape returns to the tab.
+- **Pinned and recent pages** at the top of every panel; a star in each page header pins the page (kept in this browser). The command palette can pin/unpin too.
+- **More palette actions**: scale a workload (opens the scale dialog), delete a workload (through the usual confirm dialog), copy the kubectl command for the current resource, switch namespace, pin the page, switch table density; `g` then a letter hints next to pages, a key-hint footer, and seven more go-to shortcuts (nodes, jobs, services, configmaps, secrets, alerts, settings) listed in the `?` overlay.
+- **Undo toast** for scaling a workload, pausing/resuming a rollout and adding/removing a node taint (removing a taint no longer asks for a confirmation).
 - **Sortable, filterable long lists.** Tables with 8 or more rows get click-to-sort headers, a row count, a comfortable/compact density switch (remembered in this browser) and, where the page has no search box, a row filter. The header of the main lists (Pods, Workloads, Secrets, ConfigMaps, Custom Resources) stays visible under the top bar while the page scrolls.
 - **Copy buttons** on pod IPs, service cluster IPs, ingress hosts and on the name in every detail-page header.
 - **Empty states with a next step** (Clear search, Create ConfigMap/Secret/autoscaler, Run workload) and **loading skeletons** instead of "Loading…" lines.
@@ -14,6 +18,9 @@ All notable changes to Zyvor Axiom are documented here.
 
 ### Fixed
 
+- The demo's Overview findings linked to namespaces `default`, `axiom-system` and `labs` that the demo namespace list did not contain ("Namespace was not found"); the demo now has them, and a Go test checks every finding namespace exists.
+- A section panel could fail to open (or close at once) when a tab was clicked just after navigating: the late route-change close no longer closes a panel opened a moment before.
+- Confirm dialogs for deleting workloads, ConfigMaps, Secrets, namespaces, jobs, CronJobs and autoscalers name the object and say what happens to what depends on it. The scale dialog has a label and an inline message for an invalid count; the taint form says why Add is disabled. Dialog form rows stack on phones.
 - The cluster chip and namespace select no longer crowd the top bar below 1180px; they are in the menu sheet.
 - Overview and Getting started titles and the metric tiles on Overview and Fleet use the compact type scale (30px at most).
 - Pod statuses such as CrashLoopBackOff and ImagePullBackOff show in red, not the neutral blue.

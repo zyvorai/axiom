@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "Supprimer la ConfigMap {{name}} ?",
-      "description": "Cette action est irréversible."
+      "description": "{{name}} dans {{namespace}} sera supprimé. Les pods qui le montent gardent leur copie jusqu’au redémarrage. Cette action est irréversible."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "Supprimer le Secret {{name}} ?",
-      "description": "Toutes ses clés seront également supprimées. Cette action est irréversible."
+      "description": "{{name}} dans {{namespace}} et toutes ses clés seront supprimés. Les pods qui l’utilisent peuvent ne plus démarrer. Cette action est irréversible."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "Supprimer le namespace {{name}} ?",
-      "description": "Toutes les ressources de ce namespace seront supprimées. Cette action est irréversible."
+      "description": "Le namespace {{name}} et toutes ses ressources seront supprimés. Cette action est irréversible."
     },
     "create": {
       "title": "Créer un namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "Supprimer l'autoscaler {{name}} ?",
-      "description": "Cette action est irréversible."
+      "description": "{{name}} dans {{namespace}} sera supprimé. Sa cible garde le nombre actuel de réplicas et n’est plus mise à l’échelle automatiquement. Cette action est irréversible."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "Supprimer le CronJob {{name}} ?",
-      "description": "Cette action est irréversible."
+      "description": "{{name}} dans {{namespace}} ne sera plus planifié et son historique de jobs sera supprimé. Cette action est irréversible."
     },
     "deleteJob": {
       "title": "Supprimer le job {{name}} ?",
-      "description": "Cette action est irréversible."
+      "description": "{{name}} dans {{namespace}} et ses pods seront supprimés. Cette action est irréversible."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Mise à l'échelle · {{name}}",
       "scaling": "Mise à l'échelle…",
-      "submit": "Mettre à l'échelle"
+      "submit": "Mettre à l'échelle",
+      "help": "Actuellement {{current}}. 0 l’arrête.",
+      "invalid": "Saisissez un nombre entier supérieur ou égal à 0."
     },
     "delete": {
       "title": "Supprimer {{kind}} {{name}} ?",
-      "description": "Cette action est irréversible. Ses pods seront également supprimés."
+      "description": "{{name}} et ses pods dans {{namespace}} seront supprimés. Cette action est irréversible."
     },
     "bulkDelete": {
       "title_one": "Supprimer {{count}} charge de travail ?",

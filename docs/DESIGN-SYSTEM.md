@@ -83,6 +83,8 @@ Buttons are pills (`--radius-pill`), 36px by default (netra's compact tier), `.b
 
 `frontend/src/components/SectionNav.jsx` groups `constants/navItems.js`'s routes into section tabs (**Cluster**, **Workloads**, **Network**, **Storage**, **Config**, **Observe**, **Admin**, plus **Extensions** for dynamically-registered plugins; each item's `section` field). A tab opens a full-width panel on hover or click (icon, label, one-line hint, a few sub-links, live alert count) and closes on Escape, a click outside, leaving the bar or a route change. Below `1180px` the tabs become a menu button that opens `MobileNav.jsx` (the same sections as a list). There is no sidebar.
 
+Keyboard: the tabs are one tab stop (roving `tabindex`); Left/Right/Home/End move between them, Down/Up open the panel and land on its first/last page, arrows then move through the pages by row and column (geometry, `neighbour()` in `SectionNav.jsx`), Home/End jump to the ends, Up from the first row returns to the tab, Escape closes and refocuses the tab. The top of each panel lists **Pinned** pages (`lib/pins.js`; the star in `PageHeader`/`DetailHeader` is `PinButton.jsx`) and the last few **Recent** ones (`lib/recent.js`).
+
 Page order:
 
 | UI | Route | Notes |
@@ -146,7 +148,7 @@ The login screen (`frontend/src/pages/Login.jsx` + `axiom-login.css`, via the sh
 
 ## Command palette
 
-Besides navigation and live search, the palette lists the pages you visited last (**Recent**, `lib/recent.js`) and **Quick actions** that exist as UI actions: cordon/uncordon a node (with the Undo toast) and restart a workload. Nothing destructive is offered; hidden for viewers.
+Besides navigation and live search, the palette lists the pages you visited last (**Recent**, `lib/recent.js`) and **Quick actions** that exist as UI actions: cordon/uncordon a node (with the Undo toast) and restart a workload. Scale (opens the Workloads scale dialog through `?scale=ns/kind/name`), restart and delete a workload (delete uses the same confirm dialog as the Workloads menu), copy the kubectl command for the current resource (`lib/kubectl.js`), switch namespace, pin the page and switch table density sit next to them; node/workload actions are hidden for viewers. Shortcut hints (`g p`) come from `lib/shortcuts.js`, the same list the `?` overlay shows.
 
 `frontend/src/components/CommandPalette.jsx` — ⌘K opens a `cmdk`-based dialog with a "Navigate" group listing all 26 top-level routes (from the shared `frontend/src/constants/navItems.js`, the same list the top-bar panels render, so the two can't drift apart again), plus live-searched "Pods"/"Workloads"/"Namespaces" groups fetched once per palette session from the existing list endpoints (`/pods`, `/workloads`, `/namespaces`) and filtered by `cmdk`'s built-in fuzzy match as you type — not a static page list. Selecting a pod/workload jumps straight to its detail route; selecting a namespace jumps to the Namespaces page (there's no per-namespace detail route to link to more precisely).
 

@@ -516,7 +516,8 @@
     "system": "系统",
     "osImage": "操作系统镜像",
     "containerRuntime": "容器运行时",
-    "conditions": "状况"
+    "conditions": "状况",
+    "keyRequired": "添加污点前需要填写键。"
   },
   "onboarding": {
     "title": "快速入门",

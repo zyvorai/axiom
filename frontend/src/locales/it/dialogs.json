@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "Eliminare la ConfigMap {{name}}?",
-      "description": "L'operazione non può essere annullata."
+      "description": "{{name}} in {{namespace}} verrà rimosso. I pod che lo montano mantengono la copia fino al riavvio. L’operazione non può essere annullata."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "Eliminare il Secret {{name}}?",
-      "description": "Vengono rimosse anche tutte le sue chiavi. L'operazione non può essere annullata."
+      "description": "{{name}} in {{namespace}} e tutte le sue chiavi verranno rimossi. I pod che lo usano potrebbero non avviarsi. L’operazione non può essere annullata."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "Eliminare il namespace {{name}}?",
-      "description": "Vengono eliminate tutte le risorse di questo namespace. L'operazione non può essere annullata."
+      "description": "Il namespace {{name}} e tutte le sue risorse verranno rimossi. L’operazione non può essere annullata."
     },
     "create": {
       "title": "Crea namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "Eliminare l'autoscaler {{name}}?",
-      "description": "L'operazione non può essere annullata."
+      "description": "{{name}} in {{namespace}} verrà rimosso. La destinazione mantiene il numero attuale di repliche e non scala più automaticamente. L’operazione non può essere annullata."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "Eliminare il CronJob {{name}}?",
-      "description": "L'operazione non può essere annullata."
+      "description": "{{name}} in {{namespace}} non verrà più pianificato e la sua cronologia di job verrà rimossa. L’operazione non può essere annullata."
     },
     "deleteJob": {
       "title": "Eliminare il Job {{name}}?",
-      "description": "L'operazione non può essere annullata."
+      "description": "{{name}} in {{namespace}} e i suoi pod verranno rimossi. L’operazione non può essere annullata."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Scala · {{name}}",
       "scaling": "Scalatura…",
-      "submit": "Scala"
+      "submit": "Scala",
+      "help": "Ora {{current}}. Con 0 si ferma.",
+      "invalid": "Inserisci un numero intero da 0 in su."
     },
     "delete": {
       "title": "Eliminare {{kind}} {{name}}?",
-      "description": "L'operazione non può essere annullata. Verranno rimossi anche i suoi Pod."
+      "description": "{{name}} e i suoi pod in {{namespace}} verranno rimossi. L’operazione non può essere annullata."
     },
     "bulkDelete": {
       "title_one": "Eliminare {{count}} workload?",

@@ -171,7 +171,7 @@ function InstallChartDialog({ open, onOpenChange, onInstalled }) {
                     <DialogTitle>{t("dialogs:ops.installChart.title")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="ops-namespace" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                             <Input id="ops-namespace" value={form.namespace} onChange={(e) => set({ namespace: e.target.value })} className="bg-muted/30" />
@@ -185,7 +185,7 @@ function InstallChartDialog({ open, onOpenChange, onInstalled }) {
                         <Label htmlFor="ops-chart-repo-url" className="text-xs text-muted-foreground">{t("dialogs:ops.installChart.repoUrl")}</Label>
                         <Input id="ops-chart-repo-url" value={form.repoUrl} onChange={(e) => set({ repoUrl: e.target.value })} placeholder="https://charts.example.com" className="bg-muted/30" />
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="ops-chart-name" className="text-xs text-muted-foreground">{t("dialogs:ops.installChart.chartName")}</Label>
                             <Input id="ops-chart-name" value={form.chartName} onChange={(e) => set({ chartName: e.target.value })} placeholder="ingress-nginx" className="bg-muted/30" />
@@ -799,7 +799,7 @@ function CreateRoleDialog({ open, onOpenChange, onCreated }) {
                     <DialogTitle>{t("dialogs:ops.createRole.title")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="ops-namespace-2" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                             <Input id="ops-namespace-2" value={namespace} onChange={(e) => setNamespace(e.target.value)} className="bg-muted/30" />
@@ -862,7 +862,7 @@ function CreateRoleBindingDialog({ open, onOpenChange, onCreated }) {
                     <DialogTitle>{t("dialogs:ops.createBinding.title")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                         <div className="space-y-1.5">
                             <Label htmlFor="ops-namespace-3" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                             <Input id="ops-namespace-3" value={namespace} onChange={(e) => setNamespace(e.target.value)} className="bg-muted/30" />

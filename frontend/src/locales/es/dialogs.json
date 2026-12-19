@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "¿Eliminar el ConfigMap {{name}}?",
-      "description": "Esta acción no se puede deshacer."
+      "description": "{{name}} en {{namespace}} se eliminará. Los pods que lo montan conservan su copia hasta reiniciarse. Esta acción no se puede deshacer."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "¿Eliminar el Secret {{name}}?",
-      "description": "También se eliminan todas sus claves. Esta acción no se puede deshacer."
+      "description": "{{name}} en {{namespace}} y todas sus claves se eliminarán. Los pods que lo usan podrían no arrancar. Esta acción no se puede deshacer."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "¿Eliminar el namespace {{name}}?",
-      "description": "Se eliminarán todos los recursos de este namespace. Esta acción no se puede deshacer."
+      "description": "El namespace {{name}} y todos sus recursos se eliminarán. Esta acción no se puede deshacer."
     },
     "create": {
       "title": "Crear namespace",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "¿Eliminar el autoescalador {{name}}?",
-      "description": "Esta acción no se puede deshacer."
+      "description": "{{name}} en {{namespace}} se eliminará. Su destino conserva el número actual de réplicas y deja de autoescalar. Esta acción no se puede deshacer."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "¿Eliminar el CronJob {{name}}?",
-      "description": "Esta acción no se puede deshacer."
+      "description": "{{name}} en {{namespace}} dejará de programarse y se eliminará su historial de jobs. Esta acción no se puede deshacer."
     },
     "deleteJob": {
       "title": "¿Eliminar el job {{name}}?",
-      "description": "Esta acción no se puede deshacer."
+      "description": "{{name}} en {{namespace}} y sus pods se eliminarán. Esta acción no se puede deshacer."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Escalar · {{name}}",
       "scaling": "Escalando…",
-      "submit": "Escalar"
+      "submit": "Escalar",
+      "help": "Ahora {{current}}. Con 0 se detiene.",
+      "invalid": "Introduzca un número entero de 0 o más."
     },
     "delete": {
       "title": "¿Eliminar {{kind}} {{name}}?",
-      "description": "Esta acción no se puede deshacer. También se eliminarán sus pods."
+      "description": "{{name}} y sus pods en {{namespace}} se eliminarán. Esta acción no se puede deshacer."
     },
     "bulkDelete": {
       "title_one": "¿Eliminar {{count}} carga de trabajo?",

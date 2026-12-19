@@ -149,7 +149,7 @@ function RestoreDialog({ open, onOpenChange, onCreated }) {
                     <Field label={t("common:fields.namespace")} value={form.namespace} onChange={(e) => set({ namespace: e.target.value })} />
                     <Field label={t("dialogs:backups.restore.snapshotName")} value={form.snapshotName} onChange={(e) => set({ snapshotName: e.target.value })} placeholder="postgres-nightly" />
                     <Field label={t("dialogs:backups.restore.pvcName")} value={form.pvcName} onChange={(e) => set({ pvcName: e.target.value })} placeholder="postgres-data-restored" />
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <Field label={t("dialogs:backups.restore.size")} value={form.size} onChange={(e) => set({ size: e.target.value })} placeholder="200Gi" />
                         <Field label={t("dialogs:backups.restore.accessMode")} value={form.accessModes} onChange={(e) => set({ accessModes: e.target.value })} placeholder="ReadWriteOnce" />
                     </div>

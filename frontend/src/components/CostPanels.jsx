@@ -60,7 +60,7 @@ function BudgetDialog({ open, onOpenChange, initial, onSaved }) {
                         <Label htmlFor="cost-budget-ns" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                         <Input id="cost-budget-ns" data-testid={T.budgetNamespace} value={ns} onChange={(e) => setNs(e.target.value)} disabled={!!initial?.namespace} placeholder="payments" className="bg-muted/30" />
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="cost-budget-amount" className="text-xs text-muted-foreground">{t("dialogs:costPanels.budget.amount")}</Label>
                             <Input id="cost-budget-amount" data-testid={T.budgetAmount} type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-muted/30" />

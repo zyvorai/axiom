@@ -516,7 +516,8 @@
     "system": "システム",
     "osImage": "OS イメージ",
     "containerRuntime": "コンテナーランタイム",
-    "conditions": "状態"
+    "conditions": "状態",
+    "keyRequired": "Taint を追加するにはキーが必要です。"
   },
   "onboarding": {
     "title": "はじめに",

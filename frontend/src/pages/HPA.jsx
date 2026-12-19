@@ -81,7 +81,7 @@ function CreateHPADialog({ open, onOpenChange, workloads, onCreated }) {
                             </SelectContent>
                         </Select>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="hpa-min-replicas" className="text-xs text-muted-foreground">{t("dialogs:autoscaling.create.minReplicas")}</Label>
                             <Input id="hpa-min-replicas" type="number" min={1} value={form.minReplicas} onChange={(e) => set({ minReplicas: Number(e.target.value) })} className="bg-muted/30" />
@@ -186,7 +186,7 @@ function HpaTab() {
     const remove = async (h) => {
         const ok = await confirm({
             title: t("dialogs:autoscaling.delete.title", { name: h.name }),
-            description: t("dialogs:autoscaling.delete.description"),
+            description: t("dialogs:autoscaling.delete.description", { name: h.name, namespace: h.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;
