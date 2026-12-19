@@ -5,6 +5,9 @@ All notable changes to Zyvor Axiom are documented here.
 ## [Unreleased]
 
 ### Changed
+- **Axiom has its own mark.** The top bar and the sign-in screen show an Axiom tile (blue gradient, white A) instead of the Zyvor Z, and the app now ships `favicon.svg` (it had no icon before). "by Zyvor" stays in the wordmark.
+
+### Changed
 - **Empty states unified.** About 60 remaining plain `.empty` blocks (Pods, Services, Ingresses, Secrets, Alerts, Events, Jobs, Storage, Networking, Ops, detail "not found" cards and more) now use the shared `EmptyState` illustration with a default title per illustration and the existing message as the hint. `Viz.jsx` gains six illustrations (box, network, key, bell, clock, check) and a `compact` size for table cells; new strings are `common:empty.art.*` in all 8 locales.
 - **Layout and overlay fixes.** Fleet's six summary tiles now use a responsive grid (6 / 3 / 2 columns) instead of wrapping unevenly at 1440px; on phones the top-bar cluster pill is a status dot (name kept as its accessible name); side sheets slide in from their own edge and keep left-aligned headers on mobile; the command palette's input no longer runs under the dialog close button.
 - **Visual audit fixes across pages (light and dark, 1440 and 390 px):** page-header actions wrap instead of running off screen (Backups, VM detail), table cards scroll sideways on phones instead of clipping columns, tab bars (Ops) stay on one scrollable row, Recent changes rows stack on phones, Getting Started step buttons drop below the text, Accelerators tiles are 2/4 across, Audit toolbar wraps, and Health check stat tiles no longer touch the card above.
