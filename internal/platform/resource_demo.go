@@ -23,6 +23,9 @@ func (d *DemoProvider) GetResource(ctx context.Context, ns, kind, name string) (
 	}
 	if strings.ToLower(kind) != "pod" {
 		d.mu.RLock()
+		if canon, ok := metadataKindOK(kind); ok {
+			detail.Labels, detail.Annotations = d.demoMetadataLocked(canon, ns, name)
+		}
 		if ps, ok := d.pods[ns+"/"+name]; ok {
 			detail.Pods = append([]Pod(nil), ps...)
 		}

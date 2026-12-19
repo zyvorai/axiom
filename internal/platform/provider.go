@@ -49,6 +49,9 @@ type Provider interface {
 	RolloutAction(context.Context, string, string, string, string) error
 	GetResource(context.Context, string, string, string) (ResourceDetail, error)
 	WorkloadNetworkGuard(context.Context, string, string, string) (NetworkGuardSummary, error)
+	// PatchMetadata merge-patches metadata.labels / metadata.annotations (kind, namespace, name, patch;
+	// kinds Deployment, StatefulSet, DaemonSet, Node, Namespace).
+	PatchMetadata(context.Context, string, string, string, MetadataPatch) (MetadataResult, error)
 
 	ListSecrets(context.Context, string) ([]SecretSummary, error)
 	GetSecret(context.Context, string, string, bool) (SecretDetail, error)

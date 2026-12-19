@@ -703,6 +703,8 @@ func (k *KubernetesProvider) ListNodes(ctx context.Context) ([]Node, error) {
 			Taints:            taints,
 			Unschedulable:     n.Spec.Unschedulable,
 			Age:               age(n.CreationTimestamp.Time),
+			Labels:            n.Labels,
+			Annotations:       n.Annotations,
 		}
 		applyNodeGPUFields(&node, resourceQuantityMap(n.Status.Capacity), resourceQuantityMap(n.Status.Allocatable), n.Labels)
 		out = append(out, node)
@@ -1078,7 +1080,7 @@ func (k *KubernetesProvider) ListNamespaces(ctx context.Context) ([]Namespace, e
 		if n.Status.Phase == corev1.NamespaceTerminating {
 			status = "Terminating"
 		}
-		out = append(out, Namespace{Name: n.Name, Status: status, Pods: podCounts[n.Name], Services: svcCounts[n.Name], Age: age(n.CreationTimestamp.Time)})
+		out = append(out, Namespace{Name: n.Name, Status: status, Pods: podCounts[n.Name], Services: svcCounts[n.Name], Age: age(n.CreationTimestamp.Time), Labels: n.Labels, Annotations: n.Annotations})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out, nil

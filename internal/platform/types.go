@@ -241,11 +241,13 @@ type PodPort struct {
 }
 
 type Namespace struct {
-	Name     string `json:"name"`
-	Status   string `json:"status"`
-	Pods     int    `json:"pods"`
-	Services int    `json:"services"`
-	Age      string `json:"age"`
+	Name        string            `json:"name"`
+	Status      string            `json:"status"`
+	Pods        int               `json:"pods"`
+	Services    int               `json:"services"`
+	Age         string            `json:"age"`
+	Labels      map[string]string `json:"labels,omitempty"`
+	Annotations map[string]string `json:"annotations,omitempty"`
 }
 
 type ServicePort struct {
@@ -333,6 +335,8 @@ type Node struct {
 	Taints           []TaintSummary    `json:"taints,omitempty"`
 	Unschedulable    bool              `json:"unschedulable,omitempty"`
 	Age              string            `json:"age"`
+	Labels           map[string]string `json:"labels,omitempty"`
+	Annotations      map[string]string `json:"annotations,omitempty"`
 }
 
 type RolloutRevision struct {
