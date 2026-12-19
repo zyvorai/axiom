@@ -14,9 +14,9 @@ const PASSWORD = process.env.AXIOM_E2E_PASSWORD || "demo";
 
 async function signIn(page) {
   await page.goto("/");
-  await page.getByPlaceholder("Username").fill(USERNAME);
+  await page.getByRole("textbox", { name: "Username", exact: true }).fill(USERNAME);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByPlaceholder("Password").fill(PASSWORD);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
   await expect(page.getByTestId("sidebar-nav")).toBeVisible();
 }

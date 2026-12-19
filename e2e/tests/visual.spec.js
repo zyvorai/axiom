@@ -21,7 +21,7 @@ async function signIn(page) {
   await page.goto("/login");
   await page.getByRole("textbox").first().fill(process.env.AXIOM_USERNAME || "demo");
   await page.getByRole("button", { name: /continue/i }).click();
-  await page.getByPlaceholder("Password").fill(process.env.AXIOM_PASSWORD || "demo");
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(process.env.AXIOM_PASSWORD || "demo");
   await page.getByRole("button", { name: /sign in to axiom/i }).click();
   await page.waitForURL(/overview/);
 }
@@ -76,7 +76,7 @@ for (const theme of ["dark", "light"]) {
       await page.goto("/login", { waitUntil: "networkidle" });
       await page.getByRole("textbox").first().fill("demo");
       await page.getByRole("button", { name: /continue/i }).click();
-      await page.getByPlaceholder("Password").waitFor();
+      await page.getByRole("textbox", { name: "Password", exact: true }).waitFor();
       await page.waitForTimeout(500);
       await expect(page).toHaveScreenshot(`${theme}-login-password.png`);
     });
