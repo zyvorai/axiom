@@ -15,11 +15,24 @@ export const SHORTCUTS = [
     { keys: ["g", "n"], id: "namespaces", label: "Go to Namespaces", group: "Go to", to: "/namespaces" },
     { keys: ["g", "e"], id: "events", label: "Go to Events", group: "Go to", to: "/events" },
     { keys: ["g", "l"], id: "logs", label: "Go to Logs", group: "Go to", to: "/logs" },
+    { keys: ["g", "d"], id: "nodes", label: "Go to Nodes", group: "Go to", to: "/nodes" },
+    { keys: ["g", "j"], id: "jobs", label: "Go to Jobs & CronJobs", group: "Go to", to: "/jobs" },
+    { keys: ["g", "s"], id: "services", label: "Go to Services", group: "Go to", to: "/services" },
+    { keys: ["g", "c"], id: "configmaps", label: "Go to ConfigMaps", group: "Go to", to: "/configmaps" },
+    { keys: ["g", "k"], id: "secrets", label: "Go to Secrets", group: "Go to", to: "/secrets" },
+    { keys: ["g", "a"], id: "alerts", label: "Go to Alerts", group: "Go to", to: "/alerts" },
+    { keys: ["g", "t"], id: "settings", label: "Go to Settings", group: "Go to", to: "/settings" },
 ];
 
 const GO_TARGETS = Object.fromEntries(
     SHORTCUTS.filter((s) => s.to).map((s) => [s.keys[1], s.to])
 );
+
+/** The "g then letter" hint for a route ("g p" for /pods), or null. */
+export function goHint(to) {
+    const s = SHORTCUTS.find((x) => x.to === to);
+    return s ? s.keys.join(" ") : null;
+}
 
 /** Event the shell listens to for opening the help dialog (also dispatched by the palette). */
 export const SHORTCUTS_EVENT = "axiom:shortcuts";

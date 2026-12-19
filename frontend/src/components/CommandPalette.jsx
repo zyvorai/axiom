@@ -19,6 +19,11 @@ import {
     Ban,
     CheckCircle2,
     RotateCw,
+    GitCommitHorizontal,
+    Trash2,
+    Terminal,
+    Rows3,
+    Star,
 } from "lucide-react";
 import {
     CommandDialog,
@@ -30,7 +35,13 @@ import {
     CommandSeparator,
 } from "@/components/ui/command";
 import { useCluster } from "@/lib/cluster";
-import { SHORTCUTS_EVENT } from "@/lib/shortcuts";
+import { SHORTCUTS_EVENT, goHint } from "@/lib/shortcuts";
+import { useNamespace, ALL_NAMESPACES } from "@/lib/namespace";
+import { useConfirm } from "@/components/ConfirmDialog";
+import { getDensity, setDensity } from "@/lib/density";
+import { kubectlFor } from "@/lib/kubectl";
+import { copyText } from "@/lib/troubleshoot";
+import { isPinned, togglePin } from "@/lib/pins";
 import { nextPreference, useTheme } from "@/lib/theme";
 import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
@@ -60,6 +71,8 @@ export default function CommandPalette() {
     const { clusters, activate } = useCluster();
     const { preference, setTheme } = useTheme();
     const { signOut, isViewer } = useAuth();
+    const confirm = useConfirm();
+    const { namespace: scope, namespaces: scopeNames, setNamespace } = useNamespace();
 
     useEffect(() => {
         const onKey = (e) => {
@@ -136,6 +149,31 @@ export default function CommandPalette() {
         }
     };
 
+    const deleteWorkload = async (w) => {
+        // the same confirm dialog and request as the Delete item in the Workloads menu
+        const ok = await confirm({
+            title: t("dialogs:workloads.delete.title", { kind: w.kind, name: w.name }),
+            description: t("dialogs:workloads.delete.description", { name: w.name, namespace: w.namespace }),
+            confirmLabel: t("common:actions.delete"),
+        });
+        if (!ok) return;
+        try {
+            await api.delete(`/workloads/${w.namespace}/${w.kind}/${encodeURIComponent(w.name)}`);
+            toast.success(t("toasts:workloads.deleted", { name: w.name }));
+        } catch (e) {
+            toast.error(t("toasts:workloads.deleteFailed"), { description: e?.response?.data?.error || e.message });
+        }
+    };
+    const kubectl = kubectlFor(pathname);
+    const copyKubectl = async () => {
+        if (!kubectl) return;
+        if (await copyText(kubectl.cmd)) toast.success(t("nav:palette.copiedKubectl"), { description: kubectl.cmd });
+    };
+    const pageLabel = () => document.title.replace(/ · Axiom$/, "");
+    const pinned = open && isPinned(pathname);
+    const compact = open && getDensity() === "compact";
+    const scalable = (w) => w.kind !== "CronJob" && w.kind !== "DaemonSet";
+
     const run = (fn) => {
         setOpen(false);
         fn();
@@ -168,6 +206,7 @@ export default function CommandPalette() {
                         >
                             <Icon className="mr-2 h-4 w-4 text-tone-link" />
                             {label}
+                            {goHint(to) && <kbd className="mono ml-auto rounded border border-border px-1.5 text-[11px] text-ink-3">{goHint(to)}</kbd>}
                         </CommandItem>
                     ))}
                 </CommandGroup>
@@ -362,6 +401,49 @@ export default function CommandPalette() {
                                         <span className="ml-auto text-xs text-muted-foreground">{w.namespace}</span>
                                     </CommandItem>
                                 ))}
+                            {workloads.filter(scalable).map((w) => (
+                                <CommandItem
+                                    key={`scale-${w.namespace}/${w.kind}/${w.name}`}
+                                    value={`scale workload ${w.name} ${w.namespace}`}
+                                    data-testid={PALETTE.item(`scale-${w.name}`)}
+                                    onSelect={() => run(() => navigate(`/workloads?scale=${encodeURIComponent(`${w.namespace}/${w.kind}/${w.name}`)}`))}
+                                >
+                                    <GitCommitHorizontal className="mr-2 h-4 w-4 text-tone-amber" />
+                                    {t("nav:palette.scaleWorkload", { name: w.name })}
+                                    <span className="ml-auto text-xs text-muted-foreground">{w.namespace}</span>
+                                </CommandItem>
+                            ))}
+                            {workloads.map((w) => (
+                                <CommandItem
+                                    key={`delete-${w.namespace}/${w.kind}/${w.name}`}
+                                    value={`delete workload ${w.name} ${w.namespace}`}
+                                    data-testid={PALETTE.item(`delete-${w.name}`)}
+                                    onSelect={() => run(() => deleteWorkload(w))}
+                                >
+                                    <Trash2 className="mr-2 h-4 w-4 text-tone-red" />
+                                    {t("nav:palette.deleteWorkload", { name: w.name })}
+                                    <span className="ml-auto text-xs text-muted-foreground">{w.namespace}</span>
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
+                    </>
+                )}
+                {scopeNames.length > 0 && (
+                    <>
+                        <CommandSeparator />
+                        <CommandGroup heading={t("nav:palette.switchNamespace")}>
+                            {[ALL_NAMESPACES, ...scopeNames].map((n) => (
+                                <CommandItem
+                                    key={`ns-${n}`}
+                                    value={`switch namespace ${n === ALL_NAMESPACES ? "all namespaces" : n}`}
+                                    data-testid={PALETTE.item(`namespace-${n}`)}
+                                    onSelect={() => run(() => setNamespace(n))}
+                                >
+                                    <FolderTree className="mr-2 h-4 w-4 text-tone-link" />
+                                    {n === ALL_NAMESPACES ? t("nav:palette.allNamespaces") : n}
+                                    <span className="ml-auto text-xs text-muted-foreground">{scope === n ? t("nav:palette.current") : ""}</span>
+                                </CommandItem>
+                            ))}
                         </CommandGroup>
                     </>
                 )}
@@ -390,6 +472,28 @@ export default function CommandPalette() {
                         <SunMoon className="mr-2 h-4 w-4 text-tone-amber" />
                         {t(`nav:palette.switchTheme.${nextPreference(preference)}`)}
                     </CommandItem>
+                    {kubectl && (
+                        <CommandItem value={`copy kubectl command ${kubectl.target}`} data-testid={PALETTE.item("kubectl")} onSelect={() => run(copyKubectl)}>
+                            <Terminal className="mr-2 h-4 w-4 text-tone-link" />
+                            {t("nav:palette.copyKubectl", { target: kubectl.target })}
+                        </CommandItem>
+                    )}
+                    <CommandItem
+                        value="pin this page unpin"
+                        data-testid={PALETTE.item("pin")}
+                        onSelect={() => run(() => togglePin(pathname, pageLabel()))}
+                    >
+                        <Star className="mr-2 h-4 w-4 text-tone-amber" />
+                        {t(pinned ? "nav:palette.unpinPage" : "nav:palette.pinPage")}
+                    </CommandItem>
+                    <CommandItem
+                        value="table density compact comfortable"
+                        data-testid={PALETTE.item("density")}
+                        onSelect={() => run(() => setDensity(compact ? "comfortable" : "compact"))}
+                    >
+                        <Rows3 className="mr-2 h-4 w-4 text-tone-link" />
+                        {t(compact ? "nav:palette.densityComfortable" : "nav:palette.densityCompact")}
+                    </CommandItem>
                     <CommandItem
                         value="keyboard shortcuts help"
                         data-testid={PALETTE.item("shortcuts")}
@@ -414,6 +518,17 @@ export default function CommandPalette() {
                     </CommandItem>
                 </CommandGroup>
             </CommandList>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[12px] text-ink-3" data-testid="palette-hints">
+                {[
+                    ["↑↓", "move"],
+                    ["↵", "select"],
+                    ["esc", "close"],
+                ].map(([k, id]) => (
+                    <span key={id} className="flex items-center gap-1.5">
+                        <kbd className="mono rounded border border-border px-1.5 text-[11px]">{k}</kbd> {t(`nav:palette.hints.${id}`)}
+                    </span>
+                ))}
+            </div>
         </CommandDialog>
     );
 }
