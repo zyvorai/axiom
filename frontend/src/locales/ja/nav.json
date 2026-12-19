@@ -133,5 +133,23 @@
   "clusterSwitcher": {
     "title": "設定でクラスターを開く",
     "label": "クラスター"
+  },
+  "dash": {
+    "readyAria": "ノード、Pod、VM の {{pct}}% が準備完了です",
+    "ready": "準備完了",
+    "readyCaption": "ノード、Pod、VM {{total}} 件中 {{ready}} 件が準備完了",
+    "peak": "ピーク {{value}}%",
+    "trendAria": "{{name}} 使用率の推移",
+    "noHistory": "使用状況の履歴はまだありません。",
+    "workloadStatus": "ワークロードの状態",
+    "viewAll": "すべて表示",
+    "capacity": "キャパシティ",
+    "nodes": "ノード",
+    "pods": "Pod",
+    "vms": "仮想マシン",
+    "notReady": "未準備",
+    "otherPods": "停止中",
+    "storageAria": "ストレージの {{pct}}% を使用中",
+    "timeline": "タイムライン"
   }
 }
