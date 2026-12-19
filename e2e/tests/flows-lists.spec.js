@@ -97,7 +97,7 @@ test.describe("copy buttons and empty states", () => {
     await expect(btn).toHaveAttribute("aria-label", /^Copied 10\./);
     await page.goto("/vms/default/edge-api-vm");
     await page.locator(".detail-head").hover();
-    await expect(page.locator(".detail-head").getByTestId("copy-button")).toHaveAttribute("aria-label", "Copy edge-api-vm");
+    await expect(page.locator(".detail-head").getByTestId("copy-button").first()).toHaveAttribute("aria-label", "Copy edge-api-vm");
   });
 
   test("an empty search offers Clear search, which brings the rows back", async ({ page }) => {

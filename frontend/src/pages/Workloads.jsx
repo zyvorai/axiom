@@ -46,6 +46,7 @@ import {
     DropdownMenuItem,
     DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import CopyButton from "@/components/CopyButton";
 import {
     MoreHorizontal,
     Play,
@@ -828,7 +829,7 @@ export default function Workloads() {
                                         >
                                             {w.name}
                                         </Link>
-                                        <div className="mono truncate text-[11px] text-muted-foreground">{w.image}</div>
+                                        <div className="mono truncate text-[11px] text-muted-foreground" title={w.image}>{w.image}<CopyButton value={w.image} what={t("pages:podDetail.copyImage")} /></div>
                                     </TableCell>
                                     <TableCell className="mono text-xs">{w.namespace}</TableCell>
                                     <TableCell className="text-xs">{w.kind}</TableCell>

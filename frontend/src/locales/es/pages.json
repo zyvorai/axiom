@@ -34,7 +34,9 @@
       "theme": "Tema",
       "light": "Claro",
       "dark": "Oscuro",
-      "system": "Sistema"
+      "system": "Sistema",
+      "density": "Densidad de tablas",
+      "densityHint": "Espaciado de filas en todas las listas. También en la barra sobre las tablas largas."
     },
     "oidc": {
       "title": "Inicio de sesión único OIDC",
@@ -524,7 +526,8 @@
     "osImage": "Imagen del SO",
     "containerRuntime": "Runtime de contenedores",
     "conditions": "Condiciones",
-    "keyRequired": "Un taint necesita una clave antes de poder añadirse."
+    "keyRequired": "Un taint necesita una clave antes de poder añadirse.",
+    "copyAddress": "dirección del nodo"
   },
   "onboarding": {
     "title": "Primeros pasos",
@@ -1471,7 +1474,8 @@
       "ready": "La VM está lista para el acceso por consola",
       "notReady": "La VM no está lista",
       "runLocally": "Ejecutar localmente (requiere kubeconfig)",
-      "subresource": "Subrecurso de la API de Kubernetes"
+      "subresource": "Subrecurso de la API de Kubernetes",
+      "copyVirtctl": "comando virtctl"
     },
     "backToList": "Máquinas virtuales",
     "notFound": "No se encontró la VM <code>{{name}}</code>.",
@@ -1507,7 +1511,8 @@
       "runLocally": "Ejecutar localmente (requiere kubeconfig)",
       "subresource": "Subrecurso de la API de Kubernetes",
       "novncTitle": "Consola integrada",
-      "novncWaiting": "Esperando la consola de la VM…"
+      "novncWaiting": "Esperando la consola de la VM…",
+      "copyVirtctl": "comando virtctl"
     },
     "protection": {
       "new": "Nuevo",
@@ -1732,7 +1737,10 @@
       "pending": "Redimensionado pendiente",
       "inProgress": "Redimensionado en curso",
       "legacy": "Estado del redimensionado: {{status}}"
-    }
+    },
+    "copyNode": "nombre del nodo {{name}}",
+    "copyIp": "IP del pod",
+    "copyImage": "referencia de imagen"
   },
   "pods": {
     "title": "Pods",
@@ -2169,5 +2177,34 @@
     },
     "noHistory": "Aún no hay historial.",
     "sceneNone": "Ilustración: aún no hay datos"
+  },
+  "metadata": {
+    "title": "Etiquetas y anotaciones",
+    "edit": "Editar",
+    "editTitle": "Editar etiquetas y anotaciones de {{name}}",
+    "hint": "Solo cambian los metadatos propios de este objeto; en una carga de trabajo no los de sus pods, así que nada se reinicia. Las claves de Kubernetes o Axiom están bloqueadas.",
+    "key": "Clave",
+    "value": "Valor",
+    "keyAria": "Clave de la fila {{n}}",
+    "valueAria": "Valor de la fila {{n}}",
+    "none": "Ninguna",
+    "locked": "Gestionada por Kubernetes o Axiom, solo lectura",
+    "keep": "Conservar {{key}}",
+    "remove": "Quitar {{key}}",
+    "edited": "Editada",
+    "addLabel": "Añadir etiqueta",
+    "addAnnotation": "Añadir anotación",
+    "pending": "{{n}} cambios pendientes",
+    "noChanges": "Aún sin cambios",
+    "saved": "Etiquetas y anotaciones de {{name}} actualizadas",
+    "failed": "No se pudieron actualizar las etiquetas y anotaciones",
+    "errors": {
+      "keyRequired": "Se necesita una clave",
+      "keyInvalid": "Usa letras, dígitos, '-', '_' y '.', hasta 63 caracteres, empezando y acabando en letra o dígito; puede ir antes un prefijo DNS en minúsculas y '/'",
+      "valueInvalid": "Hasta 63 caracteres: letras, dígitos, '-', '_' y '.', empezando y acabando en letra o dígito (vacío es válido)",
+      "duplicate": "Esta clave ya se usa",
+      "reserved": "Las claves de Kubernetes o Axiom no se pueden editar aquí",
+      "tooBig": "Las anotaciones están limitadas a 256 KiB en total"
+    }
   }
 }

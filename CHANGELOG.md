@@ -4,6 +4,19 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Edit labels and annotations** of a workload (Deployment, StatefulSet, DaemonSet), a node or a namespace, with per-row validation (Kubernetes key and value rules), system-owned keys shown locked, and an Undo toast. Backend: `PATCH /api/v1/{nodes|namespaces}/{name}/metadata` and `PATCH /api/v1/workloads/{namespace}/{kind}/{name}/metadata`, a merge patch through the provider (`Provider.PatchMetadata`; Kubernetes and demo), operator/admin only like other writes, namespace-restricted accounts limited to their namespaces, audited as `metadata.patch` by key name. Nodes and namespaces now return `labels` and `annotations`.
+- **Columns menu**: every table hides the columns that do not fit its card (name, status and actions last) and a Columns button shows or hides them; remembered per table.
+- **Table density in Settings -> Appearance**, sharing the setting with the table toolbar.
+- **Copy buttons** for a pod's node and IP, a node's address, image references (pod containers, workloads, intents, image security), the kubectl command of a detail page and the VM virtctl command.
+- **Arrow-key navigation in the mobile menu sheet** (roving focus, Home/End, Right/Left to open and close a section, Escape closes and returns focus, focus kept inside).
+
+### Fixed
+
+- Tables no longer scroll sideways inside their card on phones (Pods, Events, Ingresses, Ops cost, GitOps, ...) or at 1024px (Autoscaling, Gateway API, Events, Ops cost); the sticky header now works on phones for lists that fit.
+- VM clone, export and restore lists stack on a phone instead of squeezing a 12-column grid.
+
 ## [0.17.0] - 2026-12-19
 
 ### Added

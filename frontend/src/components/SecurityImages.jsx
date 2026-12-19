@@ -6,6 +6,7 @@ import GlassCard from "@/components/GlassCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SECURITY_VULNS } from "@/constants/testIds";
 import { EmptyState } from "@/components/Viz";
+import CopyButton from "@/components/CopyButton";
 
 // Read-only per-image vulnerability rollup, top CVEs and SBOM summary from
 // Trivy Operator VulnerabilityReports / SbomReports (GET /security/vulnerabilities).
@@ -126,6 +127,7 @@ export default function SecurityImages({ namespace }) {
                                             <tr key={im.image} data-testid={SECURITY_VULNS.imageRow(im.image)}>
                                                 <td className="name">
                                                     <span className="mono break-all">{im.image}</span>
+                                                    <CopyButton value={im.image} what={t("pages:podDetail.copyImage")} />
                                                     {im.fixes.length > 0 && (
                                                         <details className="mt-1 text-[12px] text-ink-3">
                                                             <summary>{t("pages:security.vulns.fixes")}</summary>
@@ -229,7 +231,7 @@ export default function SecurityImages({ namespace }) {
                                 <tbody>
                                     {data.sbom.map((s) => (
                                         <tr key={s.image} data-testid={SECURITY_VULNS.sbomRow(s.image)}>
-                                            <td className="name mono break-all">{s.image}</td>
+                                            <td className="name mono break-all">{s.image}<CopyButton value={s.image} what={t("pages:podDetail.copyImage")} /></td>
                                             <td>{t("pages:security.vulns.components", { count: s.components })}</td>
                                             <td className="text-[12.5px]">
                                                 {s.licenses.length === 0 ? (

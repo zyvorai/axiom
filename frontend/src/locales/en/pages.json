@@ -34,7 +34,9 @@
       "theme": "Theme",
       "light": "Light",
       "dark": "Dark",
-      "system": "System"
+      "system": "System",
+      "density": "Table density",
+      "densityHint": "Row spacing in every list. Also available in the toolbar above long tables."
     },
     "oidc": {
       "title": "OIDC single sign-on",
@@ -524,7 +526,8 @@
     "osImage": "OS image",
     "containerRuntime": "Container runtime",
     "conditions": "Conditions",
-    "keyRequired": "A taint needs a key before it can be added."
+    "keyRequired": "A taint needs a key before it can be added.",
+    "copyAddress": "node address"
   },
   "onboarding": {
     "title": "Getting started",
@@ -1471,7 +1474,8 @@
       "ready": "VM is ready for console access",
       "notReady": "VM is not ready",
       "runLocally": "Run locally (kubeconfig required)",
-      "subresource": "Kubernetes API subresource"
+      "subresource": "Kubernetes API subresource",
+      "copyVirtctl": "virtctl command"
     },
     "backToList": "Virtual Machines",
     "notFound": "VM <code>{{name}}</code> was not found.",
@@ -1507,7 +1511,8 @@
       "runLocally": "Run locally (kubeconfig required)",
       "subresource": "Kubernetes API subresource",
       "novncTitle": "Embedded console",
-      "novncWaiting": "Waiting for VM console…"
+      "novncWaiting": "Waiting for VM console…",
+      "copyVirtctl": "virtctl command"
     },
     "protection": {
       "new": "New",
@@ -1732,7 +1737,10 @@
       "pending": "Resize pending",
       "inProgress": "Resize in progress",
       "legacy": "Resize status: {{status}}"
-    }
+    },
+    "copyNode": "node name {{name}}",
+    "copyIp": "pod IP",
+    "copyImage": "image reference"
   },
   "pods": {
     "title": "Pods",
@@ -2169,5 +2177,34 @@
     },
     "noHistory": "No history yet.",
     "sceneNone": "Illustration: no data yet"
+  },
+  "metadata": {
+    "title": "Labels and annotations",
+    "edit": "Edit",
+    "editTitle": "Edit labels and annotations of {{name}}",
+    "hint": "Only this object's own metadata changes; for a workload that is not its pods, so nothing restarts. Keys owned by Kubernetes or Axiom are locked.",
+    "key": "Key",
+    "value": "Value",
+    "keyAria": "Key of row {{n}}",
+    "valueAria": "Value of row {{n}}",
+    "none": "None",
+    "locked": "Managed by Kubernetes or Axiom, read-only",
+    "keep": "Keep {{key}}",
+    "remove": "Remove {{key}}",
+    "edited": "Edited",
+    "addLabel": "Add label",
+    "addAnnotation": "Add annotation",
+    "pending": "{{n}} pending changes",
+    "noChanges": "No changes yet",
+    "saved": "Updated labels and annotations of {{name}}",
+    "failed": "Could not update labels and annotations",
+    "errors": {
+      "keyRequired": "A key is required",
+      "keyInvalid": "Use letters, digits, '-', '_' and '.', at most 63 characters, starting and ending with a letter or digit; an optional lowercase DNS prefix and '/' may come first",
+      "valueInvalid": "At most 63 characters: letters, digits, '-', '_' and '.', starting and ending with a letter or digit (empty is fine)",
+      "duplicate": "This key is already used",
+      "reserved": "Keys owned by Kubernetes or Axiom can't be edited here",
+      "tooBig": "Annotations are limited to 256 KiB in total"
+    }
   }
 }

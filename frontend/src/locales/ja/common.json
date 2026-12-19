@@ -147,14 +147,18 @@
       "density": "行の密度",
       "comfortable": "標準",
       "compact": "コンパクト",
-      "rows": "{{total}} 行"
+      "rows": "{{total}} 行",
+      "columnsLabel": "表示する列を選択",
+      "columnsShown": "列 {{shown}}/{{total}}",
+      "columnsReset": "幅に合わせる"
     },
     "empty": {
       "clearSearch": "検索をクリア"
     },
     "copy": {
       "label": "{{what}} をコピー",
-      "done": "{{what}} をコピーしました"
+      "done": "{{what}} をコピーしました",
+      "kubectl": "kubectl コマンド"
     },
     "undo": {
       "label": "元に戻す",

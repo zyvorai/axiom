@@ -6,6 +6,7 @@ import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/Viz";
+import CopyButton from "@/components/CopyButton";
 
 export default function PlatformIntents() {
     const { t } = useTranslation();
@@ -95,7 +96,7 @@ export default function PlatformIntents() {
                                     </td>
                                     <td className="mono">{it.namespace}</td>
                                     <td>{it.workloadKind}</td>
-                                    <td className="mono">{it.image}</td>
+                                    <td className="mono">{it.image}<CopyButton value={it.image} what={t("pages:podDetail.copyImage")} /></td>
                                     <td className="num">
                                         {it.replicas ? `${it.replicas}x ` : ""}
                                         {it.cpu} {it.memory}

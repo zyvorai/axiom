@@ -56,6 +56,7 @@ import { ExplainWithAiButton } from "@/components/AiAssistantDrawer";
 import { RunAgentButton } from "@/components/RunAgentButton";
 import MetricHistoryChart from "@/components/MetricHistoryChart";
 import { AI, POD_RESIZE } from "@/constants/testIds";
+import CopyButton from "@/components/CopyButton";
 
 function ExecPanel({ namespace, name, containers }) {
     const { t } = useTranslation();
@@ -129,7 +130,7 @@ function ContainerSpecCard({ c }) {
         <div className="border-t border-border py-5 first:border-t-0 first:pt-0">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="mono text-sm font-medium tracking-[-0.01em]">{c.name}</div>
-                <div className="mono truncate text-[12px] text-muted-foreground">{c.image}</div>
+                <div className="mono min-w-0 truncate text-[12px] text-muted-foreground" title={c.image}>{c.image}<CopyButton value={c.image} what={t("pages:podDetail.copyImage")} /></div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3 text-xs md:grid-cols-4">
                 <div>
@@ -439,9 +440,9 @@ export default function PodDetail() {
                     <>
                         <StatusBadge status={pod.status} />
                         <span>·</span>
-                        <span>{pod.node}</span>
+                        <span>{pod.node}<CopyButton value={pod.node} what={t("pages:podDetail.copyNode", { name: pod.node })} /></span>
                         <span>·</span>
-                        <span className="mono">{pod.ip}</span>
+                        <span className="mono">{pod.ip}<CopyButton value={pod.ip} what={t("pages:podDetail.copyIp")} /></span>
                         <span>·</span>
                         <span>{pod.age}</span>
                         {owner && (

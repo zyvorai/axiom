@@ -21,6 +21,8 @@ import ResourceGraph from "@/components/ResourceGraph";
 import MetricHistoryChart from "@/components/MetricHistoryChart";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import CopyButton from "@/components/CopyButton";
+import MetadataPanel from "@/components/MetadataPanel";
 
 export default function WorkloadDetail() {
     const { t } = useTranslation();
@@ -126,7 +128,7 @@ export default function WorkloadDetail() {
                             {summary.image && (
                                 <>
                                     <span>·</span>
-                                    <span className="mono">{summary.image}</span>
+                                    <span className="mono">{summary.image}<CopyButton value={summary.image} what={t("pages:podDetail.copyImage")} /></span>
                                 </>
                             )}
                             <span>·</span>
@@ -192,26 +194,12 @@ export default function WorkloadDetail() {
                             </div>
                         </GlassCard>
                     )}
-                    <GlassCard className="p-5">
-                        <div className="mb-3 text-sm font-medium">{t("common:fields.labels")}</div>
-                        <div className="flex flex-wrap gap-1.5">
-                            {Object.entries(detail.labels || {}).map(([k, v]) => (
-                                <KvChip key={k} name={k} value={v} tone={toneForKey(k)} />
-                            ))}
-                            {Object.keys(detail.labels || {}).length === 0 && <span className="text-xs text-muted-foreground">{t("pages:workloadDetail.noLabels")}</span>}
-                        </div>
-                    </GlassCard>
-                    {Object.keys(detail.annotations || {}).length > 0 ? (
-                        <SpecTable
-                            title={t("common:fields.annotations")}
-                            rows={Object.entries(detail.annotations).map(([k, v]) => ({ label: k, value: String(v), mono: true }))}
-                        />
-                    ) : (
-                        <GlassCard className="p-5">
-                            <div className="mb-1 text-sm font-medium">{t("common:fields.annotations")}</div>
-                            <span className="text-xs text-muted-foreground">{t("pages:workloadDetail.noAnnotations")}</span>
-                        </GlassCard>
-                    )}
+                    <MetadataPanel
+                        target={{ kind: detail.kind || kind, namespace, name }}
+                        labels={detail.labels}
+                        annotations={detail.annotations}
+                        onChanged={(res) => setDetail((d) => ({ ...d, labels: res.labels, annotations: res.annotations }))}
+                    />
                     {(detail.containerPorts || []).length > 0 && (
                         <GlassCard className="p-5">
                             <div className="mb-3 text-sm font-medium">{t("pages:workloadDetail.containerPorts")}</div>

@@ -375,6 +375,15 @@ Listing CRD *definitions* only requires the `apiextensions.k8s.io` RBAC grant Ax
 | GET | `/api/v1/nodes/{name}/metrics` | Live CPU/memory for the node plus a short in-memory rolling time series (not historical Prometheus data) — shares the per-pod metrics ring buffer, keyed `"node:<name>"` |
 | POST | `/api/v1/nodes/{name}/taints` | Add a taint: `{"key","value","effect"}` (`effect` one of `NoSchedule`\|`PreferNoSchedule`\|`NoExecute`) |
 | DELETE | `/api/v1/nodes/{name}/taints/{key}?effect=...` | Remove a taint matching `key` and `effect` |
+| PATCH | `/api/v1/nodes/{name}/metadata` | Edit labels/annotations as a merge patch (see below). Node detail and `GET /nodes` carry `labels` and `annotations` |
+
+**Label and annotation edits** (`PATCH /api/v1/nodes/{name}/metadata`, `PATCH /api/v1/namespaces/{name}/metadata`, `PATCH /api/v1/workloads/{namespace}/{kind}/{name}/metadata`; `kind` is Deployment, StatefulSet or DaemonSet): the body is a merge patch of only the keys to change,
+
+```json
+{"labels": {"set": {"team": "core"}, "remove": ["old"]}, "annotations": {"set": {"example.com/runbook": "https://wiki/x"}}}
+```
+
+Only the object's own `metadata` changes (for a workload not the pod template, so nothing rolls out); every other key, including system ones, is untouched, so the inverse of an edit is another edit (the UI's Undo). Keys follow the Kubernetes qualified-name rule, label values are at most 63 characters, annotations at most 256 KiB in total, 100 changes per request, and keys under `kubernetes.io`, `k8s.io` (and subdomains, except `app.kubernetes.io`) and `axiom.zyvor.dev` are refused with `400`. The result is `{kind, namespace, name, labels, annotations}`. The viewer role gets `403` like for every write, namespace-restricted accounts may only patch workloads in their namespaces, an unknown object is `404`, and each edit is audited as `metadata.patch` with the key names (never the values).
 
 A cordoned node's `status` reports `"SchedulingDisabled"` (and `unschedulable: true`) instead of its usual `"Ready"`/`"NotReady"` — this is how the Nodes page decides whether to show Cordon or Uncordon. Uncordon reverts `status` to the normal condition-derived value.
 

@@ -25,6 +25,7 @@ import { NAV } from "@/constants/testIds";
 import AiSettingsCard from "@/components/AiSettingsCard";
 import BillingSettingsCard from "@/components/BillingSettingsCard";
 import LanguageSelect from "@/components/LanguageSelect";
+import DensityToggle from "@/components/DensityToggle";
 import { EmptyState } from "@/components/Viz";
 
 function Field({ label, id, ...props }) {
@@ -550,6 +551,13 @@ export default function Settings() {
                                 <div className="text-[12.5px] text-ink-3">{t("common:language.hint")}</div>
                             </div>
                             <LanguageSelect compact />
+                        </div>
+                        <div className="rule-row">
+                            <div>
+                                <div className="text-[14px]">{t("pages:settings.appearance.density")}</div>
+                                <div className="text-[12.5px] text-ink-3">{t("pages:settings.appearance.densityHint")}</div>
+                            </div>
+                            <DensityToggle testIdPrefix="settings-density" />
                         </div>
                     </div>
                 </div>

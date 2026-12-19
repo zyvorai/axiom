@@ -150,14 +150,18 @@
       "density": "Zeilendichte",
       "comfortable": "Komfortabel",
       "compact": "Kompakt",
-      "rows": "{{total}} Zeilen"
+      "rows": "{{total}} Zeilen",
+      "columnsLabel": "Sichtbare Spalten wählen",
+      "columnsShown": "Spalten {{shown}}/{{total}}",
+      "columnsReset": "An Breite anpassen"
     },
     "empty": {
       "clearSearch": "Suche leeren"
     },
     "copy": {
       "label": "{{what}} kopieren",
-      "done": "{{what}} kopiert"
+      "done": "{{what}} kopiert",
+      "kubectl": "kubectl-Befehl"
     },
     "undo": {
       "label": "Rückgängig",
