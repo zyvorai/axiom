@@ -13,15 +13,15 @@ Product home for the activated cluster — marketing-style hero, capacity, inven
 ## How to get there
 
 - Route: `/overview`
-- Nav: **Top bar brand (Axiom) or Sidebar → Overview (default after login)**
+- Nav: **Top bar brand (Axiom) or Top bar → Cluster → Overview (default after login)**
 
 ## Operate from the console (UX)
 
 1. Land on `/overview` after sign-in (or click Overview / the Axiom wordmark).
 2. Read the hero (cluster name, health line, CTAs), then scroll capacity rings, inventory counts, and utilization charts.
 3. Use **Stay informed** links for Alerts, Events, and Logs — Overview does not dump alert/activity lists on the home screen.
-4. Use the sidebar cluster switcher when multiple clusters are configured (demo mode ships three).
-5. Jump elsewhere via sidebar or ⌘K (compact Search in the top bar).
+4. Use the top-bar cluster chip when multiple clusters are configured (demo mode ships three).
+5. Jump elsewhere via the top bar or ⌘K (compact Search in the top bar).
 6. **Empty / fail:** Metrics blank → API unreachable or wrong activated cluster; re-login.
 7. **Success:** Hero + capacity/inventory match `kubectl` reality (or demo fixtures).
 

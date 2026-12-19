@@ -13,7 +13,7 @@ Ingress (legacy) and Gateway API exposure inventory. **Setura** is the preferred
 ## How to get there
 
 - Route: `/ingresses`
-- Nav: **Sidebar → Ingresses**
+- Nav: **Top bar → Ingresses**
 
 ## Operate from the console (UX)
 

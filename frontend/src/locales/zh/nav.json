@@ -1,14 +1,4 @@
 {
-  "groups": {
-    "Core": "核心",
-    "Cluster": "集群",
-    "Network": "网络",
-    "Storage": "存储",
-    "Config": "配置",
-    "Observe": "观测",
-    "Admin": "管理",
-    "Extensions": "扩展"
-  },
   "items": {
     "getting-started": "快速入门",
     "overview": "概览",
@@ -41,13 +31,52 @@
     "users": "用户",
     "settings": "设置"
   },
-  "sidebar": {
-    "expand": "展开侧边栏",
-    "collapse": "收起侧边栏",
-    "collapseShort": "收起"
+  "sections": {
+    "cluster": "集群",
+    "workloads": "工作负载",
+    "network": "网络",
+    "storage": "存储",
+    "config": "配置",
+    "observe": "观测",
+    "admin": "管理",
+    "extensions": "扩展"
+  },
+  "hints": {
+    "overview": "集群健康状况与最近变更",
+    "getting-started": "通往第一个工作负载的捷径",
+    "fleet": "一览所有已连接的集群",
+    "nodes": "每个 Node 的容量、状态和 Pod",
+    "namespaces": "项目、配额及其工作负载",
+    "workloads": "Deployment、StatefulSet 和 DaemonSet",
+    "pods": "状态、重启与资源用量",
+    "jobs": "运行一次或按计划运行",
+    "autoscaling": "按 CPU、内存或自定义指标伸缩",
+    "platform-intents": "描述所需资源，应用清单",
+    "vms": "与容器并列管理虚拟机",
+    "networking": "流量、策略与 Cilium 状态",
+    "services": "集群 IP、端口与端点",
+    "ingresses": "从外部进入 Service 的路由",
+    "storage": "卷、声明与存储类",
+    "atlas": "Ceph、NFS 和 ZFS 卷",
+    "backups": "恢复点与 Velero 计划",
+    "configmaps": "工作负载读取的配置",
+    "secrets": "凭据、令牌与证书",
+    "quotas": "每个 Namespace 的资源上限",
+    "custom-resources": "浏览 CRD 及其对象",
+    "logs": "实时与近期的容器日志",
+    "events": "集群正在报告什么",
+    "timeline": "按资源顺序查看变更",
+    "health-check": "找出问题及修复方法",
+    "alerts": "需要关注的警告",
+    "ops": "Helm、GitOps、代理、审计与成本",
+    "security": "漏洞与安全态势报告",
+    "users": "账户及其角色",
+    "settings": "集群、外观与集成"
+  },
+  "subLinks": {
+    "clusters": "集群"
   },
   "topbar": {
-    "toggleSidebar": "切换侧边栏",
     "home": "Axiom 首页",
     "byZyvor": "by Zyvor",
     "namespace": "Namespace",
@@ -61,7 +90,11 @@
     "toggleTheme": "切换主题（当前为{{theme}}）",
     "themeTitle": "主题：{{theme}}",
     "clusterState": "{{name}}：{{state}}",
-    "clusterStateError": "{{name}}：{{state}} — {{error}}"
+    "clusterStateError": "{{name}}：{{state}} — {{error}}",
+    "menu": "菜单",
+    "closeMenu": "关闭菜单",
+    "sections": "栏目",
+    "sectionPages": "{{section}}页面"
   },
   "theme": {
     "light": "浅色",
@@ -129,10 +162,6 @@
   },
   "breadcrumbs": {
     "clusters": "集群"
-  },
-  "clusterSwitcher": {
-    "title": "在设置中打开集群",
-    "label": "集群"
   },
   "dash": {
     "readyAria": "{{pct}}% 的节点、Pod 和虚拟机已就绪",

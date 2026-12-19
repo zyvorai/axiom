@@ -24,7 +24,7 @@ await page.getByPlaceholder("Username").fill("demo");
 await page.getByRole("button", { name: "Continue", exact: true }).click();
 await page.getByPlaceholder("Password").fill("demo");
 await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-await page.getByTestId("sidebar-nav").waitFor();
+await page.getByTestId("global-nav").waitFor();
 for (const [name, path, h, dy = 0] of SHOTS) {
   await page.goto(base + path);
   await page.waitForTimeout(2600);

@@ -13,7 +13,7 @@ Deployments, StatefulSets, DaemonSets — scale, restart, seal, rollout, and Run
 ## How to get there
 
 - Route: `/workloads`
-- Nav: **Sidebar → Workloads**
+- Nav: **Top bar → Workloads**
 
 ## Operate from the console (UX)
 

@@ -12,7 +12,7 @@
 // objects, agent runs and VM protection objects have no delete endpoint.
 const http = require("http");
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText } = require("./helpers");
+const { signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, gotoNav } = require("./helpers");
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -51,7 +51,7 @@ test.describe("virtual machines", () => {
     const t = track(page);
     const name = `e2e-vm-${uid()}`;
     try {
-      await page.getByTestId("nav-link-vms").click();
+      await gotoNav(page, "vms");
       await page.getByRole("button", { name: "Create VM" }).click();
       const dlg = page.getByRole("dialog");
       const create = dlg.getByRole("button", { name: "Create", exact: true });
@@ -303,7 +303,7 @@ test.describe("backups", () => {
     const id = uid();
     const snap = `e2e-snap-${id}`;
     const pvc = `e2e-restored-${id}`;
-    await page.getByTestId("nav-link-backups").click();
+    await gotoNav(page, "backups");
 
     await page.getByRole("button", { name: "Create snapshot" }).click();
     let dlg = page.getByRole("dialog");
@@ -499,7 +499,7 @@ test.describe("atlas", () => {
   test("create volume against the built-in demo fabric", async ({ page }) => {
     const t = track(page);
     const name = `e2e-vol-${uid()}`;
-    await page.getByTestId("nav-link-atlas").click();
+    await gotoNav(page, "atlas");
     await expect(page.getByText("Atlas not connected")).toHaveCount(0);
     await page.getByRole("button", { name: "Create volume" }).click();
     const dlg = page.getByRole("dialog");
@@ -549,7 +549,7 @@ test.describe("atlas", () => {
       const put = await apiSend(page, "PUT", "/integrations", { atlasUrl: `http://127.0.0.1:${port}` });
       expect(put.status).toBe(200);
 
-      await page.getByTestId("nav-link-atlas").click();
+      await gotoNav(page, "atlas");
       await expect(page.getByText("Atlas not connected")).toHaveCount(0);
       await page.getByRole("button", { name: "Create volume" }).click();
       let dlg = page.getByRole("dialog");
@@ -605,7 +605,7 @@ test.describe("ops: helm", () => {
   test("install a chart, then uninstall it", async ({ page }) => {
     const t = track(page);
     const rel = `e2e-rel-${uid()}`;
-    await page.getByTestId("nav-link-ops").click();
+    await gotoNav(page, "ops");
     await expect(page.getByRole("tab", { name: "Helm" })).toHaveAttribute("data-state", "active");
 
     await page.getByRole("button", { name: "Install chart" }).click();

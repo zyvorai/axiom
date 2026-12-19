@@ -13,7 +13,7 @@ Atlas storage control-plane panel — backends, pools, volumes, buckets, policie
 ## How to get there
 
 - Route: `/atlas`
-- Nav: **Sidebar → Atlas**
+- Nav: **Top bar → Atlas**
 
 ## Operate from the console (UX)
 

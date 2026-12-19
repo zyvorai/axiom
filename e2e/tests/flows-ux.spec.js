@@ -7,7 +7,7 @@
 // console error, and cross-check with an independent API read. Designed for a demo-mode server
 // (a few assertions rely on seeded demo data and skip themselves elsewhere).
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, waitMutation, toastText } = require("./helpers");
+const { signIn, track, apiGet, apiSend, waitMutation, toastText, gotoNav } = require("./helpers");
 
 test.beforeEach(async ({ page }) => {
   await signIn(page);
@@ -25,7 +25,7 @@ async function isDemo(page) {
   return demoCache;
 }
 
-/** Opens a sidebar page and waits for its table rows. */
+/** Opens a page and waits for its table rows. */
 async function go(page, path, heading) {
   await page.goto(path);
   if (heading) await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
@@ -52,7 +52,7 @@ test.describe("namespace selector and URL filters", () => {
     for (const cell of await page.locator("tbody tr td:nth-child(3)").allTextContents()) expect(cell).toBe("payments");
 
     // other pages follow the same selection (client-side navigation keeps the shell mounted)
-    await page.getByTestId("nav-link-workloads").click();
+    await gotoNav(page, "workloads");
     await expect(page.getByRole("heading", { name: "Workloads", level: 1 })).toBeVisible();
     await expect(page.getByRole("link", { name: "payments-api", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "checkout", exact: true })).toHaveCount(0);

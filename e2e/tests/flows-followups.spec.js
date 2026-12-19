@@ -67,7 +67,7 @@ async function signInAs(page, user, pass) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(pass);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+  await expect(page.getByTestId("global-nav")).toBeVisible();
 }
 
 
@@ -280,7 +280,7 @@ test.describe("require-MFA policy and QR enrolment", () => {
       await page.getByRole("button", { name: "Sign in to Axiom" }).click();
       await page.getByTestId("login-mfa-code").fill(totp(secret, 1));
       await page.getByTestId("login-mfa-submit").click();
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
       await expect(page.getByTestId("mfa-enrollment-gate")).toHaveCount(0);
       const after = await (await page.request.get("/api/v1/session")).json();
       expect(after.mfa).toEqual({ required: true, enrolled: true });

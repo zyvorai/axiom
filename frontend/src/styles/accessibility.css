@@ -27,7 +27,7 @@
    fills, status dots. Give each an explicit, system-coloured border/outline instead. */
 @media (forced-colors: active) {
   /* buttons and button-styled links need a boundary (their fill is gone) */
-  button:not([role="tab"]):not([role="checkbox"]):not([role="switch"]):not([role="combobox"]):not(.item):not(.grp-h),
+  button:not([role="tab"]):not([role="checkbox"]):not([role="switch"]):not([role="combobox"]):not(.snav-tab):not(.mnav-section),
   a.btn,
   .login-cta-primary,
   .login-cta-secondary,
@@ -55,12 +55,13 @@
     outline-offset: 2px;
   }
 
-  /* active sidebar item: fill is gone, so outline it and keep the rail */
-  .item[aria-current="page"] {
+  /* the current page / section in the top-bar navigation: fill is gone, so outline it */
+  .snav-link[aria-current="page"],
+  .mnav-list a[aria-current="page"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
-  .item[aria-current="page"]::before {
+  .snav-tab[data-active="true"]::after {
     forced-color-adjust: none;
     background: Highlight;
   }

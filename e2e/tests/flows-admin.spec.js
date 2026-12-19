@@ -175,7 +175,7 @@ test.describe("users", () => {
     // --- the new account can really sign in through the login page ---
     const viewer = await loginAs(browser, baseURL, name, pw);
     try {
-      await expect(viewer.page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(viewer.page.getByTestId("global-nav")).toBeVisible();
       await viewer.page.getByTestId("user-menu-trigger").click();
       await expect(viewer.page.getByText(name, { exact: true }).last()).toBeVisible();
       await expect(viewer.page.getByRole("menu").getByText("Viewer", { exact: true })).toBeVisible();
@@ -224,7 +224,7 @@ test.describe("users", () => {
     const gone = await loginAs(browser, baseURL, name, pw);
     try {
       await expect(gone.page.getByText("Check your username and password.")).toBeVisible();
-      await expect(gone.page.getByTestId("sidebar-nav")).toHaveCount(0);
+      await expect(gone.page.getByTestId("global-nav")).toHaveCount(0);
     } finally {
       await gone.ctx.close();
     }
@@ -366,7 +366,7 @@ test.describe("users", () => {
       // new password works through the real login page; the old one does not
       const ok = await loginAs(browser, baseURL, name, newPw);
       try {
-        await expect(ok.page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(ok.page.getByTestId("global-nav")).toBeVisible();
       } finally {
         await ok.ctx.close();
       }
@@ -805,7 +805,7 @@ test.describe("settings integrations", () => {
     expect((await apiSend(page, "POST", "/users", { username: name, password: pw, role: "viewer" })).status).toBe(201);
     const v = await loginAs(browser, baseURL, name, pw);
     try {
-      await expect(v.page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(v.page.getByTestId("global-nav")).toBeVisible();
       await v.page.goto("/settings");
       await expect(card(v.page, "Atlas")).toBeVisible();
       await fn(v.page);

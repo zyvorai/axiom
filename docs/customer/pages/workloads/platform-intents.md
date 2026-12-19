@@ -13,7 +13,7 @@ Intent-driven placement / platform requests surfaced in the console.
 ## How to get there
 
 - Route: `/platform-intents`
-- Nav: **Sidebar → Platform Intents**
+- Nav: **Top bar → Platform Intents**
 
 ## Operate from the console (UX)
 

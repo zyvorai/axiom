@@ -1,6 +1,6 @@
 /*
  * Authenticated app shell — Netra design language (apple.com-derived):
- * glass top bar, flat sidebar, bordered 28px-radius cards, blue-topped metric
+ * glass top bar, bordered 28px-radius cards, blue-topped metric
  * tiles, pill buttons, uppercase badges, eyebrow + glow page heads.
  *
  * Plain CSS classes scoped under `.ax` (set in AppShell.jsx). All colours,
@@ -54,12 +54,12 @@
   }
 }
 
-/* ── top bar (glass nav, 48px) ── */
+/* ── top bar (glass nav) ── */
 .bar {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 52px;
+  height: 48px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -152,7 +152,9 @@
   gap: 5px;
   font-size: 12px;
   color: var(--ink-3);
-  margin-left: 10px;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 16px clamp(18px, 3.5vw, 64px) 0;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -318,184 +320,286 @@
   cursor: not-allowed;
 }
 
-/* ── frame + sidebar ── */
-.frame {
-  display: flex;
+/* ── section tabs + full-width panel (apple.com global nav) ── */
+.bar-menu {
+  display: none;
 }
-.side {
-  width: 248px;
-  flex: none;
-  position: sticky;
-  top: 52px;
-  height: calc(100vh - 52px);
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
-  padding: 18px 12px 12px;
-  transition: width 0.22s var(--ease-apple);
-  background: color-mix(in srgb, var(--bg-2) 55%, var(--bg));
+.snav {
+  display: none;
+  margin-left: 14px;
 }
-.side.min {
-  width: 64px;
-}
-.side-scroll {
-  flex: 1;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink-4) transparent;
-}
-.grp {
-  margin-bottom: 18px;
-}
-.grp-h {
+.snav-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
-  width: 100%;
-  height: 24px;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.snav-tab {
+  height: 32px;
   padding: 0 12px;
-  margin-bottom: 2px;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  transition: color 0.15s var(--ease-apple), background 0.15s var(--ease-apple);
+  cursor: pointer;
+}
+.snav-tab:hover,
+.snav-tab[data-open="true"] {
+  color: var(--ink);
+  background: var(--hover);
+}
+.snav-tab[data-active="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* the current section carries a short accent bar under its name */
+.snav-tab[data-active="true"]::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 14px;
+  margin: 2px auto -4px;
+  border-radius: 2px;
+  background: var(--blue-btn);
+}
+.snav-scrim {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: snav-fade 0.2s var(--ease-apple) both;
+}
+.snav-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  /* solid: the bar is already a backdrop-filter root, so the panel cannot blur the page itself */
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--pop-shadow);
+  animation: snav-rise 0.22s var(--ease-apple) both;
+}
+@keyframes snav-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes snav-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.snav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 36px;
+}
+.snav-title {
+  margin: 0 0 14px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
-  border-radius: var(--radius-xs);
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: pointer;
 }
-.grp-h:hover {
-  color: var(--ink-2);
+.snav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.grp-h svg {
-  transition: transform 0.18s var(--ease-apple);
+.snav-item {
+  min-width: 0;
 }
-.grp.closed .grp-h svg {
-  transform: rotate(-90deg);
+.snav-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  transition: background 0.15s var(--ease-apple);
 }
-.grp.closed .item {
-  display: none;
+.snav-link:hover {
+  background: var(--hover);
 }
-.side.min .grp-h {
-  height: 6px;
-  opacity: 0;
-  pointer-events: none;
+.snav-link[aria-current="page"] .snav-label {
+  color: var(--blue);
 }
-.item {
-  position: relative;
+.snav-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue-btn) 12%, transparent);
+}
+.snav-text {
+  min-width: 0;
+}
+.snav-label {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 34px;
-  padding: 0 12px;
-  margin-bottom: 1px;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  color: var(--ink-2);
-  white-space: nowrap;
-  transition: background 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
-  cursor: pointer;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
-.item svg {
-  flex: none;
-  color: var(--ink-3);
-  transition: color 0.2s var(--ease-apple);
-}
-.item:hover {
-  background: var(--hover);
-  color: var(--ink);
-}
-.item[aria-current="page"] {
-  background: color-mix(in srgb, var(--blue-btn) 13%, transparent);
-  color: var(--blue);
-  font-weight: 600;
-}
-.item[aria-current="page"] svg {
-  color: var(--blue);
-}
-.item .lbl {
-  flex: 1;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.item .sub {
-  color: var(--ink-3);
-  font-size: 12px;
-}
-.item .cnt {
-  min-width: 22px;
-  padding: 1px 7px;
+.snav-cnt {
+  padding: 0 7px;
   border-radius: var(--radius-pill);
-  background: var(--hover);
-  text-align: center;
   font-size: 11.5px;
-  color: var(--ink-3);
+  font-weight: 600;
+  color: var(--orange);
+  background: color-mix(in srgb, var(--accent-amber) 18%, transparent);
   font-variant-numeric: tabular-nums;
 }
-.item[aria-current="page"] .cnt {
-  background: color-mix(in srgb, var(--blue-btn) 14%, transparent);
-  color: var(--blue);
-}
-.item .cnt.warn {
-  background: color-mix(in srgb, var(--accent-amber) 18%, transparent);
-  color: var(--orange);
-  font-weight: 600;
-}
-.side.min .item {
-  justify-content: center;
-  padding: 0;
-}
-.side.min .lbl,
-.side.min .sub,
-.side.min .cnt {
-  display: none;
-}
-.tip {
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+.snav-hint {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
   font-size: 12px;
-  background: var(--bg-3);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s;
-  white-space: nowrap;
-  z-index: 5;
+  line-height: 1.4;
+  color: var(--ink-3);
 }
-.side.min .item:hover .tip {
-  opacity: 1;
+.snav-children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 4px 56px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
 }
-.side-foot {
-  border-top: 1px solid var(--line);
-  padding-top: 8px;
+.snav-children a {
+  color: var(--ink-2);
+}
+.snav-children a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snav-scrim,
+  .snav-panel {
+    animation: none;
+  }
 }
 
-@media (max-width: 900px) {
-  .side {
-    position: fixed;
-    left: 0;
-    z-index: 45;
-    transform: translateX(-100%);
-    background: var(--bg);
+/* ── phone and tablet menu (the same sections as a list) ── */
+.mnav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: var(--scrim);
+}
+.mnav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, 92vw);
+  background: var(--bg-2);
+  box-shadow: var(--pop-shadow);
+}
+.mnav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 20px;
+  font-size: 13px;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+}
+.mnav-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 24px;
+}
+.mnav-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 8px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+}
+.mnav-section svg {
+  transition: transform 0.2s var(--ease-apple);
+}
+.mnav-section svg[data-open="true"] {
+  transform: rotate(180deg);
+}
+.mnav-list {
+  margin: 0;
+  padding: 4px 0 10px;
+  list-style: none;
+}
+.mnav-list a {
+  display: block;
+  padding: 10px 8px;
+  font-size: 16px;
+  color: var(--ink-2);
+  border-radius: var(--radius-sm);
+}
+.mnav-list a[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 600;
+}
+.mnav-list a:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* the bar has to fit the section tabs, the cluster and namespace chips and the actions:
+   drop the least used pieces as the window narrows */
+@media (max-width: 1599px) {
+  .bar-r .btn {
+    display: none;
   }
-  .side.open {
-    transform: none;
+}
+@media (max-width: 1439px) {
+  .search {
+    min-width: 0;
+    padding: 0 11px;
   }
-  .side-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 44;
-    background: var(--scrim);
+  .search span,
+  .search kbd {
+    display: none;
+  }
+}
+
+/* wide enough for the section tabs; narrower, they become the menu button */
+@media (min-width: 1180px) {
+  .snav {
+    display: block;
+  }
+}
+@media (max-width: 1179px) {
+  .bar-menu {
+    display: grid;
   }
 }
 

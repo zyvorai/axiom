@@ -6,6 +6,7 @@
  *   AXIOM_E2E_BASE_URL=https://<host>:30590 npx playwright test tests/nikola-ux.spec.js
  */
 const { test, expect } = require("@playwright/test");
+const { gotoNav } = require("./helpers");
 
 const USERNAME = process.env.AXIOM_E2E_USERNAME || "demo";
 const PASSWORD = process.env.AXIOM_E2E_PASSWORD || "demo";
@@ -14,12 +15,12 @@ const NAME = "nikola";
 async function signIn(page) {
   await page.goto("/");
   // Already authenticated sessions land on overview
-  if (await page.getByTestId("sidebar-nav").isVisible().catch(() => false)) return;
+  if (await page.getByTestId("global-nav").isVisible().catch(() => false)) return;
   await page.getByRole("textbox", { name: "Username", exact: true }).fill(USERNAME);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: /Sign in/ }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId("global-nav")).toBeVisible({ timeout: 30000 });
 }
 
 async function openWorkloadMenu(page, name) {
@@ -35,7 +36,7 @@ test("create nikola from UX and exercise ops (keep it)", async ({ page }) => {
   await signIn(page);
   results.push("login ok");
 
-  await page.getByTestId("nav-link-workloads").click();
+  await gotoNav(page, "workloads");
   await expect(page.getByRole("heading", { name: "Workloads" })).toBeVisible();
 
   const existing = page.locator("tr").filter({ hasText: NAME }).first();
@@ -109,7 +110,7 @@ test("create nikola from UX and exercise ops (keep it)", async ({ page }) => {
   results.push("workload detail ok");
 
   // --- Pods ---
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   await expect(page.getByRole("heading", { name: /Pods/i })).toBeVisible({ timeout: 15000 });
   const search = page.getByPlaceholder(/Search/i).first();
   if (await search.isVisible().catch(() => false)) await search.fill(NAME);
@@ -173,12 +174,12 @@ test("create nikola from UX and exercise ops (keep it)", async ({ page }) => {
   }
 
   // Keep — verify still present
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   if (await search.isVisible().catch(() => false)) await search.fill(NAME);
   await expect(page.getByRole("link").filter({ hasText: new RegExp(NAME) }).first()).toBeVisible({ timeout: 60000 });
   results.push("pod kept");
 
-  await page.getByTestId("nav-link-workloads").click();
+  await gotoNav(page, "workloads");
   await expect(page.locator("tr").filter({ hasText: NAME }).first()).toBeVisible({ timeout: 30000 });
   results.push("workload kept");
 

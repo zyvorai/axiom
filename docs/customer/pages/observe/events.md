@@ -13,7 +13,7 @@ Kubernetes warning/normal events stream for triage.
 ## How to get there
 
 - Route: `/events`
-- Nav: **Sidebar → Events**
+- Nav: **Top bar → Events**
 
 ## Operate from the console (UX)
 

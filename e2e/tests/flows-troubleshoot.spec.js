@@ -10,7 +10,7 @@
 // "default/payments-api" targets a Deployment that is not in that namespace and
 // the labs/qa-scratch PVC is waiting for its first consumer.
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, waitMutation, toastText, USERNAME, PASSWORD } = require("./helpers");
+const { signIn, track, apiGet, apiSend, waitMutation, toastText, USERNAME, PASSWORD, gotoNav } = require("./helpers");
 
 test.beforeEach(async ({ page }) => {
   await signIn(page);
@@ -49,7 +49,7 @@ test("Overview shows the health check panel and links to the full page", async (
 
 test("health check page lists findings with fixes, filters by severity and namespace", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-health-check").click();
+  await gotoNav(page, "health-check");
   await expect(page.getByTestId("health-check-page")).toBeVisible();
   await expect(page.getByTestId("health-status")).toContainText("Critical");
 
@@ -165,7 +165,7 @@ test("WorkloadDetail 'What changed' tab lists the workload's rollouts and action
 
 test("workload logs merge every pod, with regex filter, timestamps, previous and download", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-logs").click();
+  await gotoNav(page, "logs");
   await expect(page.getByTestId("logs-page")).toBeVisible();
 
   await page.getByTestId("logs-mode-workload").click();

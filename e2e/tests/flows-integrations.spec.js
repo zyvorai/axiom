@@ -403,7 +403,10 @@ test.describe("plugin page (CRD-backed instances, demo data)", () => {
   test("plugin is listed, page renders manifest columns, row click opens instance detail", async ({ browser }) => {
     await withApp(browser, {}, async ({ page }) => {
       await signIn(page);
-      await expect(page.locator(`a[href="/plugins/${PLUGIN}"]`).first()).toBeAttached();
+      // plugin pages are listed under the Extensions tab of the top bar
+      await page.getByTestId("nav-section-extensions").click();
+      await expect(page.getByTestId("nav-panel").locator(`a[href="/plugins/${PLUGIN}"]`)).toBeVisible();
+      await page.keyboard.press("Escape");
       const plugins = await (await page.request.get("/api/v1/plugins", { headers: basic(USERNAME, PASSWORD) })).json();
       expect(plugins.map((p) => p.name)).toContain(PLUGIN);
 
@@ -485,7 +488,7 @@ test.describe("plugin page (CRD-backed instances, demo data)", () => {
       const created = await page.request.post("/api/v1/users", { headers: basic(USERNAME, PASSWORD), data: { username: "e2e-plug-viewer", password: "Passw0rd-plug", role: "viewer" } });
       expect(created.status()).toBe(201);
       await uiLogin(page, "e2e-plug-viewer", "Passw0rd-plug");
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
       await page.goto(`/plugins/${PLUGIN}`);
       await expect(rows(page)).toHaveCount(2);
       const del = page.waitForResponse((r) => r.request().method() === "DELETE");
@@ -605,7 +608,7 @@ test.describe("OIDC SSO (mock IdP)", () => {
         await expect(page.getByRole("link", { name: "Sign in with SAML" })).toHaveCount(0);
 
         await page.getByRole("link", { name: "Sign in with SSO" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
 
         // what Axiom sent to the IdP
         expect(idp.st.authRequests).toHaveLength(1);
@@ -666,7 +669,7 @@ test.describe("OIDC SSO (mock IdP)", () => {
           try {
             await toPasswordStep(page);
             await page.getByRole("link", { name: "Sign in with SSO" }).click();
-            await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+            await expect(page.getByTestId("global-nav")).toBeVisible();
             expect((await (await page.request.get("/api/v1/session")).json()).user).toBe(c.name);
             expect(await roleOf(page.request), `role for ${c.name}`).toBe(c.want);
             if (c.want === "viewer") {
@@ -735,7 +738,7 @@ test.describe("OIDC SSO (mock IdP)", () => {
         await recover(srv.url); // failed attempts above may have tripped the login rate limiter
         await toPasswordStep(page);
         await page.getByRole("link", { name: "Sign in with SSO" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         const cbUrl = idp.st.lastCallback;
         expect(cbUrl).toContain("code=");
         await page.request.post("/api/v1/auth/logout");
@@ -788,7 +791,7 @@ test.describe("OIDC SSO (mock IdP)", () => {
         try {
           await toPasswordStep(p2);
           await p2.getByRole("link", { name: "Sign in with SSO" }).click();
-          await expect(p2.getByTestId("sidebar-nav")).toBeVisible();
+          await expect(p2.getByTestId("global-nav")).toBeVisible();
           expect(idp.st.authRequests.at(-1).client_id).toBe("axiom-settings");
           expect((await (await p2.request.get("/api/v1/session")).json()).user).toBe("oidc-alice");
         } finally {
@@ -874,7 +877,7 @@ test.describe("SAML SSO (mock IdP)", () => {
         await expect(page.getByRole("link", { name: "Sign in with SSO" })).toHaveCount(0);
 
         await page.getByRole("link", { name: "Sign in with SAML" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         expect(idp.st.ssoRequests).toHaveLength(1);
 
         const sess = (await ctx.cookies()).find((c) => c.name === "axiom_session");
@@ -910,7 +913,7 @@ test.describe("SAML SSO (mock IdP)", () => {
         });
         await toPasswordStep(page);
         await page.getByRole("link", { name: "Sign in with SAML" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         expect(posted).toContain("SAMLResponse=");
 
         // Replaying the very same response (the request is single-use) is refused, even
@@ -950,7 +953,7 @@ test.describe("SAML SSO (mock IdP)", () => {
         idp.st.acs = `${srv.url}/api/v1/auth/saml/acs`;
         await toPasswordStep(page);
         await page.getByRole("link", { name: "Sign in with SAML" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
       });
     } finally {
       await idp.close();
@@ -978,7 +981,7 @@ test.describe("SAML SSO (mock IdP)", () => {
           try {
             await toPasswordStep(page);
             await page.getByRole("link", { name: "Sign in with SAML" }).click();
-            await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+            await expect(page.getByTestId("global-nav")).toBeVisible();
             expect((await (await page.request.get("/api/v1/session")).json()).user).toBe(c.nameId);
             expect(await roleOf(page.request), `role for ${c.nameId}`).toBe(c.want);
           } finally {
@@ -1156,14 +1159,14 @@ test.describe("LDAP login (mock directory)", () => {
         // wrong password first: visible error, no session
         await uiLogin(page, "alice", "not-the-password");
         await expect(page.getByText("Check your username and password.")).toBeVisible();
-        await expect(page.getByTestId("sidebar-nav")).toHaveCount(0);
+        await expect(page.getByTestId("global-nav")).toHaveCount(0);
         expect(ldap.binds.at(-1)).toMatchObject({ dn: dnOf("alice"), pw: "not-the-password", ok: false });
         await recover(srv.url);
 
         // correct password: signed in, identity is the LDAP username
         await page.getByRole("textbox", { name: "Password", exact: true }).fill("alice-secret"); // still on the password step after the failure
         await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         expect(ldap.binds.at(-1)).toMatchObject({ dn: dnOf("alice"), pw: "alice-secret", ok: true });
         const menu = await openUserMenu(page);
         await expect(menu).toContainText("alice");
@@ -1199,7 +1202,7 @@ test.describe("LDAP login (mock directory)", () => {
 
         // and through the login page: the viewer gets the read-only role in the UI
         await uiLogin(page, "guest", "pw-guest");
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         const menu = await openUserMenu(page);
         await expect(menu).toContainText("Viewer");
       });
@@ -1239,7 +1242,7 @@ test.describe("LDAP login (mock directory)", () => {
       expect(Date.now() - t0).toBeLessThan(10_000);
       await recover(srv.url);
       await signIn(page);
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
     });
   });
 
@@ -1250,7 +1253,7 @@ test.describe("LDAP login (mock directory)", () => {
         const mk = await page.request.post("/api/v1/users", { headers: basic(USERNAME, PASSWORD), data: { username: "localbob", password: "Passw0rd-bob", role: "viewer" } });
         expect(mk.status()).toBe(201);
         await uiLogin(page, "localbob", "Passw0rd-bob");
-        await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+        await expect(page.getByTestId("global-nav")).toBeVisible();
         expect(ldap.binds.some((b) => b.dn === dnOf("localbob"))).toBe(false); // local accounts are tried before LDAP: no bind attempt for a local user
         void srv;
       });

@@ -64,11 +64,12 @@ The layout is the same on every page:
 - **Top bar.** The cluster you are looking at, a namespace filter, search (**⌘K** or **Ctrl K**),
   **Connect** (in demo mode it reminds you that you are looking at sample data), notifications,
   the theme toggle and your account menu.
-- **Sidebar.** Grouped by what you are doing: *Core*, *Cluster*, *Network*, *Storage*,
-  *Config*, *Observe* and *Admin*. Collapse it with the button at the bottom.
+- **Section tabs.** Grouped by what you are doing: *Cluster*, *Workloads*, *Network*, *Storage*,
+  *Config*, *Observe* and *Admin*. Each tab opens a panel of its pages (hover or click it; press
+  Escape to close). On a phone the tabs become a menu button.
 - **Page header.** What this page is, then its filters and actions.
 
-Everything in the sidebar is also reachable from the **⌘K** palette: press it and start
+Every page is also reachable from the **⌘K** palette: press it and start
 typing the name of a page, a workload or a pod.
 
 ## Part 3: Five things to try
@@ -92,7 +93,7 @@ Pod template, and the row shows the rollout progressing.
 
 ### 2. Find out why something is unhealthy
 
-`otel-collector` is shown as **Degraded**. Open **Health check** from the sidebar. Axiom
+`otel-collector` is shown as **Degraded**. Open **Health check** from the **Observe** tab. Axiom
 inspects pods, services, volumes, ingresses, autoscalers and nodes and lists findings by
 severity, each with a plain-English explanation and a suggested fix. In the demo you will
 see a crash-looping container, a certificate that expires soon and an autoscaler pointing at
@@ -183,7 +184,7 @@ Next steps for a production install, in order:
 
 | I want to… | Where |
 |---|---|
-| Add teammates with roles (`admin`, `operator`, `viewer`), restrict a viewer to namespaces | **Users** in the sidebar |
+| Add teammates with roles (`admin`, `operator`, `viewer`), restrict a viewer to namespaces | **Users** under the **Admin** tab |
 | Require two-factor sign-in | `AXIOM_REQUIRE_MFA` (see [Deployment](DEPLOYMENT.md)) |
 | Sign in with Okta, Entra, Google or another IdP | OIDC or SAML through Helm values (`oidc.*`) or environment variables, with group-to-role mapping: [Quickstart](QUICKSTART.md), [Deployment](DEPLOYMENT.md) |
 | Manage more than one cluster | **Settings → Clusters**, then switch from the top bar; **Fleet** shows all of them |

@@ -12,7 +12,7 @@ Inspect what is running inside a single namespace — pods, workloads, and servi
 ## How to get there
 
 - Route: `/namespaces/{name}`
-- From: **Sidebar → Namespaces** → click a namespace card
+- From: **Top bar → Namespaces** → click a namespace card
 - Command palette: search the namespace name
 
 ## Operate from the console (UX)

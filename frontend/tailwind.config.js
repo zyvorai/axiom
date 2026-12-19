@@ -32,9 +32,9 @@ module.exports = {
       },
       fontSize: {
         // Console-scale headlines (not marketing-billboard sizes).
-        hero: ['clamp(1.75rem, 2.5vw + 0.5rem, 2.5rem)', { lineHeight: '1.08', letterSpacing: '-0.035em' }],
-        display: ['clamp(1.5rem, 2vw + 0.4rem, 2rem)', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
-        title: ['clamp(1.25rem, 1.5vw + 0.35rem, 1.6rem)', { lineHeight: '1.15', letterSpacing: '-0.025em' }],
+        hero: ['clamp(1.625rem, 1.6vw + 0.75rem, 2.25rem)', { lineHeight: '1.08', letterSpacing: '-0.035em' }],
+        display: ['clamp(1.375rem, 1.2vw + 0.75rem, 1.75rem)', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        title: ['clamp(1.125rem, 1vw + 0.7rem, 1.375rem)', { lineHeight: '1.15', letterSpacing: '-0.025em' }],
       },
       colors: {
         background: 'hsl(var(--background))',

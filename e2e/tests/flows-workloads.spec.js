@@ -17,7 +17,7 @@
 //     so the two cronjob-delete flows act on seeded data (skipped once gone —
 //     restart the demo server to restore them).
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText } = require("./helpers");
+const { signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, gotoNav } = require("./helpers");
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 const IMAGE = "ghcr.io/zyvorai/e2e:v1";
@@ -55,7 +55,7 @@ const wlRow = (page, name) => page.getByRole("row").filter({ has: page.getByRole
 const rowWith = (page, text) => page.locator("tbody tr").filter({ hasText: text });
 
 async function gotoWorkloads(page) {
-  await page.getByTestId("nav-link-workloads").click();
+  await gotoNav(page, "workloads");
   await expect(page.getByRole("heading", { name: "Workloads", level: 1 })).toBeVisible();
 }
 async function openWorkloadMenu(page, name, item) {
@@ -637,7 +637,7 @@ test("pods list: Evict is confirmed, POSTs /evict, and the pod disappears from U
   const t = track(page);
   const name = `e2e-pod-${uid()}`;
   await seedWorkload(page, name, 3);
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   const victim = `${name}-02`;
   await expect(rowWith(page, victim)).toBeVisible();
 
@@ -667,7 +667,7 @@ test("pods list negative: evicting a pod that is already gone -> 404 error toast
   t.allow(/POST \/api\/v1\/pods\/.*\/evict$/);
   const name = `e2e-podgone-${uid()}`;
   await seedWorkload(page, name, 1);
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   const pod = `${name}-01`;
   await expect(rowWith(page, pod)).toBeVisible();
   await apiSend(page, "DELETE", `/pods/default/${pod}`); // row is now stale
@@ -684,7 +684,7 @@ test("pods list: bulk Evict removes every selected pod", async ({ page }) => {
   const t = track(page);
   const name = `e2e-podbulk-${uid()}`;
   await seedWorkload(page, name, 3);
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   await expect(rowWith(page, `${name}-03`)).toBeVisible();
   await page.getByRole("checkbox", { name: `Select pod ${name}-01` }).click();
   await page.getByRole("checkbox", { name: `Select pod ${name}-03` }).click();
@@ -707,7 +707,7 @@ test("pods list: Exec dialog runs a command through POST /exec and shows the out
   const t = track(page);
   const name = `e2e-podexec-${uid()}`;
   await seedWorkload(page, name, 1);
-  await page.getByTestId("nav-link-pods").click();
+  await gotoNav(page, "pods");
   await rowWith(page, `${name}-01`).getByRole("button", { name: "Exec" }).click();
   const dlg = page.getByRole("dialog", { name: `Exec · ${name}-01` });
   await dlg.getByRole("textbox").fill("whoami");
@@ -790,7 +790,7 @@ const cronRow = (page, name) => page.locator("tbody tr").filter({ has: page.getB
 
 test("cronjob: Run now creates a Job (POST /trigger), visible in the Jobs table and API; deleting that Job works", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-jobs").click();
+  await gotoNav(page, "jobs");
   await expect(cronRow(page, "nightly-etl")).toBeVisible();
   const before = (await apiGet(page, "/jobs")).data.map((j) => j.name);
 
@@ -823,7 +823,7 @@ test("cronjob: Run now creates a Job (POST /trigger), visible in the Jobs table 
 
 test("cronjob: suspend and resume via the schedule switch (POST /suspend), UI badge and API agree", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-jobs").click();
+  await gotoNav(page, "jobs");
   await expect(cronRow(page, "nightly-etl")).toBeVisible(); // table loaded (a seeded cronjob no other test deletes)
   const row = cronRow(page, "report-export");
   test.skip(!(await row.count()), "seeded cronjob report-export was deleted earlier on this demo server");
@@ -888,7 +888,7 @@ test("cronjob negative: an unknown CronJob renders 'not found' with no actions, 
 
 test("cronjob: Delete is confirmed, sends DELETE and removes it from the list and API (acts on seeded commerce/report-export)", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-jobs").click();
+  await gotoNav(page, "jobs");
   await expect(cronRow(page, "nightly-etl")).toBeVisible(); // table loaded (a seeded cronjob no other test deletes)
   const row = cronRow(page, "report-export");
   test.skip(!(await row.count()), "seeded cronjob report-export already deleted on this demo server (restart it to re-run)");
@@ -920,7 +920,7 @@ const nodeTile = (page, name) => page.getByTestId(`node-row-${name}`);
 
 test("nodes list: cordon then uncordon (POST /cordon, /uncordon), badge, button and API agree", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-nodes").click();
+  await gotoNav(page, "nodes");
   const tile = nodeTile(page, "axiom-02");
   await expect(tile).toBeVisible();
   await expect(tile.getByRole("button", { name: "Cordon" })).toBeVisible();
@@ -948,7 +948,7 @@ test("nodes list: cordon then uncordon (POST /cordon, /uncordon), badge, button 
 
 test("nodes list: drain POSTs /drain, cordons the node (UI + API); uncordon restores it", async ({ page }) => {
   const t = track(page);
-  await page.getByTestId("nav-link-nodes").click();
+  await gotoNav(page, "nodes");
   const tile = nodeTile(page, "gpu-01");
   await expect(tile).toBeVisible();
   // Drain now opens the wizard on Node detail: preview -> typed name -> cordon + drain.
@@ -963,7 +963,7 @@ test("nodes list: drain POSTs /drain, cordons the node (UI + API); uncordon rest
   await toastText(page, /gpu-01: drain requested/);
   // The dialog also has a corner "Close" (X); the wizard's own button is the primary one.
   await page.getByTestId("node-drain-dialog").locator("button.btn-primary", { hasText: "Close" }).click();
-  await page.getByTestId("nav-link-nodes").click();
+  await gotoNav(page, "nodes");
   await expect(tile).toContainText("Cordoned");
   await expect(tile.getByRole("button", { name: "Uncordon" })).toBeVisible();
   expect(await findNode(page, "gpu-01")).toMatchObject({ unschedulable: true });

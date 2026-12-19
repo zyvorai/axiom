@@ -39,7 +39,7 @@ ${purpose}
 ## How to get there
 
 - Route / id: \`${path}\`
-- Nav: **${category} → ${title}** (sidebar, command palette, or desktop nav)
+- Nav: **${category} → ${title}** (top bar, command palette)
 
 ## What you can do
 

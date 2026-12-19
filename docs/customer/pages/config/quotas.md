@@ -13,7 +13,7 @@ ResourceQuotas, LimitRanges, PDBs, PriorityClasses.
 ## How to get there
 
 - Route: `/quotas`
-- Nav: **Sidebar → Quotas & Limits**
+- Nav: **Top bar → Quotas & Limits**
 
 ## Operate from the console (UX)
 

@@ -56,8 +56,8 @@ Tone/soft/term colours are plain `var()` colours, so they don't take a `/opacity
 | Class | Purpose |
 |-------|---------|
 | `.bar` | Sticky top bar (brand, cluster pill, breadcrumbs, search, alerts, theme toggle, user menu) |
-| `.side` / `.side.min` | Sidebar, expanded / collapsed-to-icons; `.side.open` is the mobile slide-in state |
-| `.item` | A sidebar nav link; `[aria-current="page"]` drives the active state |
+| `.snav-tab` / `.snav-panel` | A section tab of the top bar and its full-width panel of pages (`.snav-link`, `[aria-current="page"]` marks the current page, `[data-active]` the current section) |
+| `.mnav` | The menu sheet that replaces the tabs below 1180px |
 | `.card` | Bordered 28px-radius panel with a blue top hairline (`GlassCard` renders this). `.card.p-0` is an edge-to-edge table card (clipped to the radius) |
 | `.pill` | Status dot + label (`StatusBadge` renders this); `.pill.soft` is a neutral outline variant |
 | `.tbl` | A real `<table>` — hover-row highlight and column typography built in |
@@ -81,9 +81,9 @@ Buttons are pills (`--radius-pill`), 36px by default (netra's compact tier), `.b
 
 ## Navigation
 
-`frontend/src/components/Sidebar.jsx` groups `constants/navItems.js`'s routes into sections (**Core**, **Cluster**, **Network**, **Storage**, **Config**, **Observe**, **Admin**, plus an **Extensions** group for dynamically-registered plugins) using `.grp`/`.grp-h` (collapsible per group) and `.item` rows, with live workload/pod/alert counts next to the relevant items. Expanded `248px`, collapsed `64px` icon rail with hover tooltips (`.tip`); collapse choice persists in `localStorage` (`axiom:sidebar-collapsed`) and is shared with the top bar's toggle button. Below `900px` viewport width the sidebar becomes a `.side.open` fixed overlay with a backdrop, triggered by a `PanelLeft` button in the top bar.
+`frontend/src/components/SectionNav.jsx` groups `constants/navItems.js`'s routes into section tabs (**Cluster**, **Workloads**, **Network**, **Storage**, **Config**, **Observe**, **Admin**, plus **Extensions** for dynamically-registered plugins; each item's `section` field). A tab opens a full-width panel on hover or click (icon, label, one-line hint, a few sub-links, live alert count) and closes on Escape, a click outside, leaving the bar or a route change. Below `1180px` the tabs become a menu button that opens `MobileNav.jsx` (the same sections as a list). There is no sidebar.
 
-Sidebar order:
+Page order:
 
 | UI | Route | Notes |
 |----|-------|-------|
@@ -114,7 +114,7 @@ Sidebar order:
 | Users | `/users` | Local account CRUD, admin/viewer role badge |
 | Settings | `/settings` | OIDC/Atlas/Postgres/Probe/Notifications cards |
 
-Not in the sidebar but routable: `/workloads/:ns/:kind/:name` (workload detail), `/pods/:ns/:name` (pod detail), `/nodes/:name` (node detail).
+Not in the top-bar panels but routable: `/workloads/:ns/:kind/:name` (workload detail), `/pods/:ns/:name` (pod detail), `/nodes/:name` (node detail).
 
 ## Auth
 
@@ -129,16 +129,15 @@ The login screen (`frontend/src/pages/Login.jsx` + `axiom-login.css`, via the sh
 
 ## Shell
 
-`AppShell.jsx` renders `.ax` → `.frame` (`[Sidebar, main]`) under a sticky `.bar` top bar — no ambient backdrop, no glass chrome.
+`AppShell.jsx` renders `.ax` → a sticky `.bar` top bar, then `main` (breadcrumbs row, then the page).
 
-- Sidebar (`.side`): a `.cluster` pill at top (when a cluster is active), collapsible `.grp` groups of `.item` nav links with live workload/pod/alert counts, a collapse toggle at the bottom. Collapses to a `64px` icon rail (`.side.min`) with hover tooltips, or slides in as a mobile overlay (`.side.open`) below `900px`.
-- Top bar (`.bar`, `48px`, backdrop-blurred): a `PanelLeft` sidebar toggle, the Zyvor mark + **Axiom** wordmark (links to `/overview`), the cluster pill, `.crumbs` breadcrumbs, then on the right — a `.search` chip that opens the command palette (⌘K), a **Connect** pill, an alerts bell (red dot when there are unresolved alerts), an in-bar theme toggle, and the user avatar menu. Below `760px` the bar is compact (wordmark text, ⌘K hint and Connect are hidden, the cluster pill is capped) so it fits a ~360px viewport — an overflowing bar makes mobile browsers widen the layout viewport for the whole page.
-- `Breadcrumbs.jsx` now renders as `.crumbs` inside the top bar itself (not in the content area) — `Clusters / {cluster} / {page}`, with a mono resource-name segment on detail pages. **Self-hides on `/overview`** so the product home reads as a marketing first viewport.
-- Cluster switcher (`frontend/src/components/ClusterSwitcher.jsx`, state in `frontend/src/lib/cluster.js`) is **real**: it's backed by `GET /api/v1/clusters` and `POST /api/v1/clusters/{name}/activate`. Selecting a cluster switches which one every API call hits, then reloads the page. A single-cluster deployment (the normal in-cluster case) renders the switcher as a static, non-interactive `.cluster` pill instead of a dropdown — there's nothing to switch to, so it doesn't pretend otherwise. Demo mode registers three clusters, so the dropdown and switching are both fully exercisable without a live kubeconfig.
+- Top bar (`.bar`, `48px`, backdrop-blurred): the menu button (below 1180px), the Zyvor mark + **Axiom** wordmark (links to `/overview`), the section tabs, then on the right the cluster pill, a namespace select, a `.search` chip that opens the command palette (⌘K), a **Connect** pill (1600px and wider), an alerts bell, the theme toggle and the user avatar menu. Below `760px` the bar compacts to fit a ~360px viewport.
+- `Breadcrumbs.jsx` renders as a `.crumbs` row at the top of `main` — `Clusters / {cluster} / {page}`, with a mono resource-name segment on detail pages. **Self-hides on `/overview`** so the product home reads as a marketing first viewport.
+- Cluster switcher (the top-bar chip in `TopBar.jsx`, state in `frontend/src/lib/cluster.js`) is **real**: it's backed by `GET /api/v1/clusters` and `POST /api/v1/clusters/{name}/activate`. Selecting a cluster switches which one every API call hits, then reloads the page. A single-cluster deployment (the normal in-cluster case) renders the switcher as a static, non-interactive `.cluster` pill instead of a dropdown — there's nothing to switch to, so it doesn't pretend otherwise. Demo mode registers three clusters, so the dropdown and switching are both fully exercisable without a live kubeconfig.
 
 ## Command palette
 
-`frontend/src/components/CommandPalette.jsx` — ⌘K opens a `cmdk`-based dialog with a "Navigate" group listing all 26 top-level routes (from the shared `frontend/src/constants/navItems.js`, the same list `Sidebar.jsx` renders, so the two can't drift apart again), plus live-searched "Pods"/"Workloads"/"Namespaces" groups fetched once per palette session from the existing list endpoints (`/pods`, `/workloads`, `/namespaces`) and filtered by `cmdk`'s built-in fuzzy match as you type — not a static page list. Selecting a pod/workload jumps straight to its detail route; selecting a namespace jumps to the Namespaces page (there's no per-namespace detail route to link to more precisely).
+`frontend/src/components/CommandPalette.jsx` — ⌘K opens a `cmdk`-based dialog with a "Navigate" group listing all 26 top-level routes (from the shared `frontend/src/constants/navItems.js`, the same list the top-bar panels render, so the two can't drift apart again), plus live-searched "Pods"/"Workloads"/"Namespaces" groups fetched once per palette session from the existing list endpoints (`/pods`, `/workloads`, `/namespaces`) and filtered by `cmdk`'s built-in fuzzy match as you type — not a static page list. Selecting a pod/workload jumps straight to its detail route; selecting a namespace jumps to the Namespaces page (there's no per-namespace detail route to link to more precisely).
 
 ## Node detail
 
@@ -327,7 +326,7 @@ Use a fresh demo server so data is deterministic. Review the diff images Playwri
 
 ## Routing and loading
 
-Every page except the login is loaded with `React.lazy` (`App.jsx`) behind a `Suspense` boundary in `AppShell.jsx`, so the sidebar and top bar stay mounted while a page chunk loads (main bundle ≈ 168 kB gzipped). Unknown URLs render `pages/NotFound.jsx` inside the shell rather than redirecting to the Overview.
+Every page except the login is loaded with `React.lazy` (`App.jsx`) behind a `Suspense` boundary in `AppShell.jsx`, so the top bar stays mounted while a page chunk loads (main bundle ≈ 168 kB gzipped). Unknown URLs render `pages/NotFound.jsx` inside the shell rather than redirecting to the Overview.
 
 ## Page headers
 

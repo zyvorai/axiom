@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
+const { gotoNav } = require("./helpers");
 
 // Smoke tests replacing this project's previously-manual Chrome-based
 // verification with something that runs unattended in CI. Deliberately
@@ -14,7 +15,7 @@ async function signIn(page) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+  await expect(page.getByTestId("global-nav")).toBeVisible();
 }
 
 test("login page renders", async ({ page }) => {
@@ -32,9 +33,9 @@ test("local sign-in reaches the Overview page", async ({ page }) => {
   await expect(page.getByTestId("overview-page")).toBeVisible();
 });
 
-test("sidebar navigation reaches the Nodes page", async ({ page }) => {
+test("top-bar navigation reaches the Nodes page", async ({ page }) => {
   await signIn(page);
-  await page.getByTestId("nav-link-nodes").click();
+  await gotoNav(page, "nodes");
   await expect(page.getByTestId("nodes-page")).toBeVisible();
 });
 

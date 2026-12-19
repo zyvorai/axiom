@@ -1,14 +1,4 @@
 {
-  "groups": {
-    "Core": "Essentiel",
-    "Cluster": "Cluster",
-    "Network": "Réseau",
-    "Storage": "Stockage",
-    "Config": "Configuration",
-    "Observe": "Observer",
-    "Admin": "Administration",
-    "Extensions": "Extensions"
-  },
   "items": {
     "getting-started": "Premiers pas",
     "overview": "Vue d'ensemble",
@@ -41,13 +31,52 @@
     "users": "Utilisateurs",
     "settings": "Paramètres"
   },
-  "sidebar": {
-    "expand": "Déplier la barre latérale",
-    "collapse": "Replier la barre latérale",
-    "collapseShort": "Replier"
+  "sections": {
+    "cluster": "Cluster",
+    "workloads": "Charges de travail",
+    "network": "Réseau",
+    "storage": "Stockage",
+    "config": "Configuration",
+    "observe": "Observer",
+    "admin": "Administration",
+    "extensions": "Extensions"
+  },
+  "hints": {
+    "overview": "Santé du cluster et ce qui a changé",
+    "getting-started": "Le chemin court vers votre première charge",
+    "fleet": "Tous les clusters connectés en un coup d'œil",
+    "nodes": "Capacité, conditions et Pods par Node",
+    "namespaces": "Projets, quotas et leurs charges",
+    "workloads": "Deployments, StatefulSets et DaemonSets",
+    "pods": "État, redémarrages et consommation",
+    "jobs": "Exécutés une fois ou selon un calendrier",
+    "autoscaling": "Mise à l'échelle sur CPU, mémoire ou métriques perso",
+    "platform-intents": "Décrivez votre besoin, appliquez le manifeste",
+    "vms": "Machines virtuelles à côté de vos conteneurs",
+    "networking": "Flux, politiques et état de Cilium",
+    "services": "IP de cluster, ports et endpoints",
+    "ingresses": "Routes de l'extérieur vers vos Services",
+    "storage": "Volumes, claims et classes de stockage",
+    "atlas": "Volumes Ceph, NFS et ZFS",
+    "backups": "Points de restauration et planifications Velero",
+    "configmaps": "Paramètres lus par vos charges",
+    "secrets": "Identifiants, jetons et certificats",
+    "quotas": "Limites de ressources par Namespace",
+    "custom-resources": "Parcourir les CRD et leurs objets",
+    "logs": "Journaux de conteneurs en direct et récents",
+    "events": "Ce que signale le cluster",
+    "timeline": "Changements dans l'ordre, par ressource",
+    "health-check": "Trouvez le problème et comment le corriger",
+    "alerts": "Avertissements à traiter",
+    "ops": "Helm, GitOps, agents, audit et coûts",
+    "security": "Vulnérabilités et rapports de posture",
+    "users": "Comptes et leurs rôles",
+    "settings": "Clusters, apparence et intégrations"
+  },
+  "subLinks": {
+    "clusters": "Clusters"
   },
   "topbar": {
-    "toggleSidebar": "Afficher/masquer la barre latérale",
     "home": "Accueil Axiom",
     "byZyvor": "par Zyvor",
     "namespace": "Namespace",
@@ -61,7 +90,11 @@
     "toggleTheme": "Changer de thème (actuel : {{theme}})",
     "themeTitle": "Thème : {{theme}}",
     "clusterState": "{{name}} : {{state}}",
-    "clusterStateError": "{{name}} : {{state}} — {{error}}"
+    "clusterStateError": "{{name}} : {{state}} — {{error}}",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "sections": "Sections",
+    "sectionPages": "Pages : {{section}}"
   },
   "theme": {
     "light": "Clair",
@@ -130,10 +163,6 @@
   },
   "breadcrumbs": {
     "clusters": "Clusters"
-  },
-  "clusterSwitcher": {
-    "title": "Ouvrir les clusters dans les paramètres",
-    "label": "Cluster"
   },
   "dash": {
     "readyAria": "{{pct}} % des nœuds, pods et VM sont prêts",

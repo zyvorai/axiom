@@ -4,7 +4,7 @@
 // and persists across reloads (localStorage "axiom.lang"); without a saved
 // choice the browser language decides. Runs against a demo-mode server.
 const { test, expect } = require("@playwright/test");
-const { signIn } = require("./helpers");
+const { signIn, gotoNav, navLink } = require("./helpers");
 
 // A few strings per language, straight from frontend/src/locales/<lang>/*.json.
 const L = {
@@ -73,16 +73,18 @@ for (const lang of ["de", "es", "fr"]) {
     await page.keyboard.press("Escape");
 
     const s = L[lang];
-    await expect(page.getByTestId("nav-link-overview")).toContainText(s.overview);
-    await expect(page.getByTestId("nav-link-settings")).toContainText(s.settings);
+    await expect(await navLink(page, "overview")).toContainText(s.overview);
+    await page.keyboard.press("Escape");
+    await expect(await navLink(page, "settings")).toContainText(s.settings);
+    await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
 
     // list page: heading + a column heading
-    await page.getByTestId("nav-link-events").click();
+    await gotoNav(page, "events");
     await expect(page.getByRole("heading", { level: 1, name: s.events })).toBeVisible();
     await expect(page.getByRole("columnheader", { name: s.reason })).toBeVisible();
 
-    await page.getByTestId("nav-link-workloads").click();
+    await gotoNav(page, "workloads");
     await expect(page.getByRole("heading", { level: 1, name: s.workloads })).toBeVisible();
 
     // a dialog: keyboard shortcuts ("?")
@@ -94,12 +96,14 @@ for (const lang of ["de", "es", "fr"]) {
     // persists across a reload
     await page.reload();
     await expect(page.getByRole("heading", { level: 1, name: s.workloads })).toBeVisible();
-    await expect(page.getByTestId("nav-link-overview")).toContainText(s.overview);
+    await expect(await navLink(page, "overview")).toContainText(s.overview);
+    await page.keyboard.press("Escape");
 
     // back to English from Settings → Appearance
-    await page.getByTestId("nav-link-settings").click();
+    await gotoNav(page, "settings");
     await page.getByTestId("language-select").selectOption("en");
-    await expect(page.getByTestId("nav-link-overview")).toContainText("Overview");
+    await expect(await navLink(page, "overview")).toContainText("Overview");
+    await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     expect(errors).toEqual([]);
   });

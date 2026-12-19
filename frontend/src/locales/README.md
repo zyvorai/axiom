@@ -25,7 +25,7 @@ src/locales/
 | Namespace | What goes in it |
 |---|---|
 | `common` | Generic buttons (`actions.*`), states, field/column names (`fields.*`), status labels used by `StatusBadge` (`status.*`), counts |
-| `nav` | Sidebar groups and items (by `navItems.js` key), top bar, command palette, shortcuts, user menu |
+| `nav` | Top-bar sections, hints and items (by `navItems.js` key), top bar, command palette, shortcuts, user menu |
 | `auth` | Login, account security / two-factor, MFA gate, Users page |
 | `pages` | Per page, keyed by page: `pages.<page>.title`, `.description`, `.tabs.*`, `.columns.*`, and other page text |
 | `dialogs` | Dialog and form text: `dialogs.<page>.<dialog>.*` |

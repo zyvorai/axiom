@@ -14,7 +14,7 @@ ConfigMap inventory — create, edit keys, delete.
 
 - Route: `/configmaps`
 - Detail: `/configmaps/{namespace}/{name}`
-- Nav: **Sidebar → ConfigMaps**
+- Nav: **Top bar → ConfigMaps**
 
 ## Operate from the console (UX)
 

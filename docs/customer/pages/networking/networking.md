@@ -13,7 +13,7 @@ Service graph, NetworkPolicies, and live PacketWolf flows when configured.
 ## How to get there
 
 - Route: `/networking`
-- Nav: **Sidebar → Networking · Cilium**
+- Nav: **Top bar → Networking · Cilium**
 
 ## Operate from the console (UX)
 

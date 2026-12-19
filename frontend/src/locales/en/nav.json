@@ -1,14 +1,4 @@
 {
-  "groups": {
-    "Core": "Core",
-    "Cluster": "Cluster",
-    "Network": "Network",
-    "Storage": "Storage",
-    "Config": "Config",
-    "Observe": "Observe",
-    "Admin": "Admin",
-    "Extensions": "Extensions"
-  },
   "items": {
     "getting-started": "Getting Started",
     "overview": "Overview",
@@ -41,13 +31,52 @@
     "users": "Users",
     "settings": "Settings"
   },
-  "sidebar": {
-    "expand": "Expand sidebar",
-    "collapse": "Collapse sidebar",
-    "collapseShort": "Collapse"
+  "sections": {
+    "cluster": "Cluster",
+    "workloads": "Workloads",
+    "network": "Network",
+    "storage": "Storage",
+    "config": "Config",
+    "observe": "Observe",
+    "admin": "Admin",
+    "extensions": "Extensions"
+  },
+  "hints": {
+    "overview": "Cluster health and what changed",
+    "getting-started": "A short path to your first workload",
+    "fleet": "Every connected cluster at a glance",
+    "nodes": "Capacity, conditions and pods per node",
+    "namespaces": "Projects, quotas and their workloads",
+    "workloads": "Deployments, StatefulSets and DaemonSets",
+    "pods": "Status, restarts and resource use",
+    "jobs": "Run to completion or on a schedule",
+    "autoscaling": "Scale on CPU, memory or custom metrics",
+    "platform-intents": "Describe what you need, apply the manifest",
+    "vms": "Virtual machines next to your containers",
+    "networking": "Flows, policies and Cilium status",
+    "services": "Cluster IPs, ports and endpoints",
+    "ingresses": "Routes from outside into your services",
+    "storage": "Volumes, claims and storage classes",
+    "atlas": "Ceph, NFS and ZFS volumes",
+    "backups": "Restore points and Velero schedules",
+    "configmaps": "Settings your workloads read",
+    "secrets": "Credentials, tokens and certificates",
+    "quotas": "Resource limits per namespace",
+    "custom-resources": "Browse CRDs and their objects",
+    "logs": "Live and recent container logs",
+    "events": "What the cluster is reporting",
+    "timeline": "Changes in order, per resource",
+    "health-check": "Find what is wrong and how to fix it",
+    "alerts": "Warnings that need attention",
+    "ops": "Helm, GitOps, agents, audit and cost",
+    "security": "Vulnerabilities and posture reports",
+    "users": "Accounts and their roles",
+    "settings": "Clusters, appearance and integrations"
+  },
+  "subLinks": {
+    "clusters": "Clusters"
   },
   "topbar": {
-    "toggleSidebar": "Toggle sidebar",
     "home": "Axiom home",
     "byZyvor": "by Zyvor",
     "namespace": "Namespace",
@@ -61,7 +90,11 @@
     "toggleTheme": "Toggle theme (currently {{theme}})",
     "themeTitle": "Theme: {{theme}}",
     "clusterState": "{{name}}: {{state}}",
-    "clusterStateError": "{{name}}: {{state}} — {{error}}"
+    "clusterStateError": "{{name}}: {{state}} — {{error}}",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "sections": "Sections",
+    "sectionPages": "{{section}} pages"
   },
   "theme": {
     "light": "Light",
@@ -130,10 +163,6 @@
   },
   "breadcrumbs": {
     "clusters": "Clusters"
-  },
-  "clusterSwitcher": {
-    "title": "Open clusters in Settings",
-    "label": "Cluster"
   },
   "dash": {
     "readyAria": "{{pct}}% of nodes, pods and VMs are ready",

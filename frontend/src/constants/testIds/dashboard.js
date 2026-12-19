@@ -1,6 +1,10 @@
 export const NAV = {
-    sidebar: "sidebar-nav",
-    sidebarCollapseToggle: "sidebar-collapse-toggle",
+    bar: "global-nav",
+    section: (id) => `nav-section-${id}`,
+    mobileSection: (id) => `nav-mobile-section-${id}`,
+    panel: "nav-panel",
+    mobile: "nav-mobile",
+    menuButton: "nav-menu-button",
     themeToggle: "theme-toggle",
     clusterSwitcher: "cluster-switcher",
     clusterOption: (id) => `cluster-option-${id}`,

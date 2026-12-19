@@ -139,7 +139,7 @@ test.describe("two-factor sign-in", () => {
     try {
       // --- Enrol ---
       await passwordStep(page, name, pass);
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
       await page.getByTestId("user-menu-trigger").click();
       await page.getByTestId("user-menu-account-security").click();
       const dialog = page.getByTestId("account-security-dialog");
@@ -175,12 +175,12 @@ test.describe("two-factor sign-in", () => {
       // --- Sign in: password, then the code ---
       await passwordStep(page, name, pass);
       await expect(page.getByTestId("login-mfa-code")).toBeVisible();
-      await expect(page.getByTestId("sidebar-nav")).toHaveCount(0);
+      await expect(page.getByTestId("global-nav")).toHaveCount(0);
       // The step before (enrolment) used the current time step, so use the next one.
       const signInCode = totp(secret, 1); // keep the exact code: recomputing later can cross a 30 s boundary and yield a NEW valid code
       await page.getByTestId("login-mfa-code").fill(signInCode);
       await page.getByTestId("login-mfa-submit").click();
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
       const session = await (await page.request.get("/api/v1/session")).json();
       expect(session.user).toBe(name);
       expect(session.auth).toBe("local");
@@ -195,7 +195,7 @@ test.describe("two-factor sign-in", () => {
       await page.getByTestId("login-mfa-use-recovery").click();
       await page.getByTestId("login-mfa-code").fill(recovery[0]);
       await page.getByTestId("login-mfa-submit").click();
-      await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+      await expect(page.getByTestId("global-nav")).toBeVisible();
 
       // --- Admin view: the Users page shows it, and an admin can reset it ---
       await page.getByTestId("user-menu-trigger").click();

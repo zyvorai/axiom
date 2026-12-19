@@ -13,7 +13,7 @@ Stream and inspect pod/container logs from the console.
 ## How to get there
 
 - Route: `/logs`
-- Nav: **Sidebar → Pod Logs**
+- Nav: **Top bar → Pod Logs**
 
 ## Operate from the console (UX)
 

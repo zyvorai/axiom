@@ -11,7 +11,7 @@
 // what the UI shows with an independent API read.
 const http = require("http");
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, USERNAME, PASSWORD } = require("./helpers");
+const { signIn, track, apiGet, apiSend, USERNAME, PASSWORD, gotoNav } = require("./helpers");
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 const basic = (u, p) => ({ Authorization: `Basic ${Buffer.from(`${u}:${p}`).toString("base64")}` });
@@ -239,8 +239,8 @@ test.describe("Security reports", () => {
     await expect(page.getByTestId("security-count-critical")).toHaveCount(0);
   });
 
-  test("sidebar links to /security", async ({ page }) => {
-    await page.getByTestId("nav-link-security").click();
+  test("the top bar links to /security", async ({ page }) => {
+    await gotoNav(page, "security");
     await expect(page).toHaveURL(/\/security$/);
     await expect(page.getByRole("heading", { name: "Security", exact: true })).toBeVisible();
   });
