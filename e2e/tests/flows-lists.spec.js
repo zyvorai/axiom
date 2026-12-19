@@ -13,6 +13,9 @@ test.beforeEach(async ({ page }) => {
 
 const palette = (page) => page.getByTestId("command-palette");
 const openPalette = async (page) => {
+  // the shortcut is registered once the shell has mounted after a (re)load
+  await expect(page.getByTestId("global-nav")).toBeVisible();
+  await page.waitForLoadState("networkidle");
   await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
   await expect(palette(page)).toBeVisible();
 };
