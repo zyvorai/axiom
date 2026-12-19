@@ -1,8 +1,9 @@
-// Netra-style login — full-bleed hero (brand → title → lede → pill CTAs) over
-// a radial glow, second chapter for credentials. Theme-aware: colours come
+// Apple-lite login — one calm viewport: brand, headline and a single
+// credentials card over an animated gradient mesh and cluster constellation. Theme-aware: colours come
 // from styles/tokens.css via axiom-login.css.
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, Timer } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LoginBackdrop from "./LoginBackdrop";
 import "../axiom-login.css";
 
 export function PremiumLoginShell({
@@ -12,7 +13,6 @@ export function PremiumLoginShell({
     productSubtitle,
     heroTitle,
     heroSubheadline,
-    heroCta,
     accent = "sky",
     chapterNote,
     pills,
@@ -21,7 +21,6 @@ export function PremiumLoginShell({
     panelHint,
     footer,
     formClassName = "",
-    showSignInChapter = true,
     children,
     ...rest
 }) {
@@ -32,41 +31,42 @@ export function PremiumLoginShell({
     const wordmark = (productWordmark ?? productName ?? "").trim();
 
     return (
-        <div className="login-page login-store-page" {...rest}>
-            <main className="login-store-scroll" aria-label={signIn}>
-                <section className="login-chapter login-chapter-hero" data-tone={accent} aria-label={productName}>
-                    <div className="login-chapter-inner">
-                        {logo ? <div className="login-logo inline-flex mb-5">{logo}</div> : null}
+        <div className="login-page" data-tone={accent} {...rest}>
+            <LoginBackdrop />
+            <main className="login-main" aria-label={signIn}>
+                <div className="login-stack">
+                    <header className="login-brand">
+                        {logo ? <div className="login-logo">{logo}</div> : null}
                         <p className="login-wordmark" aria-label={productName}>
                             {wordmark}
                         </p>
                         <h1 className="login-hero-title">{heroTitle ?? `${signIn}.`}</h1>
                         {tagline ? <p className="login-tagline">{tagline}</p> : null}
-                        {pills?.length ? (
-                            <div className="login-pill-row">
-                                {pills.map((pill) => (
-                                    <span key={pill.label} data-tone={pill.tone ?? accent} className="login-pill">
-                                        <span className="login-pill-dot" aria-hidden="true" />
-                                        {pill.icon}
-                                        {pill.label}
-                                    </span>
-                                ))}
-                            </div>
-                        ) : null}
-                        {heroCta ? <div className="login-cta">{heroCta}</div> : null}
-                        {chapterNote ? <p className="login-chapter-note">{chapterNote}</p> : null}
-                    </div>
-                </section>
+                    </header>
 
-                {showSignInChapter && children ? (
-                    <section id="login-sign-in" className="login-chapter login-chapter-sign-in" aria-label={t("auth:login.credentials")}>
-                        <div className="login-chapter-inner login-sign-in-inner">
-                            <p className="login-form-heading">{formHeading}</p>
-                            <div className={`login-card ${formClassName}`.trim()}>{children}</div>
+                    {children ? (
+                        <section id="login-sign-in" className="login-card-wrap" aria-label={t("auth:login.credentials")}>
+                            <div className={`login-card ${formClassName}`.trim()}>
+                                <p className="login-form-heading">{formHeading}</p>
+                                {children}
+                            </div>
                             {panelHint ? <p className="login-hint">{panelHint}</p> : null}
+                        </section>
+                    ) : null}
+
+                    {pills?.length ? (
+                        <div className="login-pill-row">
+                            {pills.map((pill) => (
+                                <span key={pill.label} data-tone={pill.tone ?? accent} className="login-pill">
+                                    <span className="login-pill-dot" aria-hidden="true" />
+                                    {pill.icon}
+                                    {pill.label}
+                                </span>
+                            ))}
                         </div>
-                    </section>
-                ) : null}
+                    ) : null}
+                    {chapterNote ? <p className="login-chapter-note">{chapterNote}</p> : null}
+                </div>
             </main>
 
             {footer}
@@ -74,30 +74,42 @@ export function PremiumLoginShell({
     );
 }
 
-export function LoginError({ message }) {
+export function LoginError({ message, limited = false }) {
     const { t } = useTranslation();
+    const Icon = limited ? Timer : AlertCircle;
     return (
-        <div
-            className="flex items-start gap-2.5 bg-soft-danger border border-soft-danger-border rounded-xl p-3 mb-6 login-shake"
-            role="alert"
-            aria-live="assertive"
-        >
-            <AlertCircle className="h-4 w-4 text-tone-red shrink-0 mt-0.5" aria-hidden="true" />
+        <div className={`login-alert ${limited ? "login-alert-limit" : "login-alert-error login-shake"}`} role="alert" aria-live="assertive">
+            <Icon className="login-alert-icon" aria-hidden="true" />
             <div>
-                <p className="text-sm font-medium text-tone-red">{t("auth:login.unable")}</p>
-                <p className="text-sm text-muted-foreground mt-0.5">{message}</p>
+                <p className="login-alert-title">{limited ? t("auth:login.tooManyAttempts") : t("auth:login.unable")}</p>
+                <p className="login-alert-body">{message}</p>
             </div>
         </div>
     );
 }
 
-export function LoginField({ label, id, children }) {
+// Floating-label field: the child <input> must have placeholder=" " so CSS
+// can tell "empty" from "filled". Pass `onToggleReveal` (+ `revealed`) for a
+// password show/hide button; the caller switches the input's type.
+export function LoginField({ label, id, children, revealed = false, onToggleReveal }) {
+    const { t } = useTranslation();
     return (
-        <div className="mb-4">
-            <label htmlFor={id} className="block text-xs text-muted-foreground mb-1.5">
+        <div className="login-field">
+            {children}
+            <label htmlFor={id} className="login-field-label">
                 {label}
             </label>
-            <div className="relative group">{children}</div>
+            {onToggleReveal ? (
+                <button
+                    type="button"
+                    className="login-reveal"
+                    aria-pressed={revealed}
+                    aria-label={revealed ? t("auth:login.hidePassword") : t("auth:login.showPassword")}
+                    onClick={onToggleReveal}
+                >
+                    {revealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                </button>
+            ) : null}
         </div>
     );
 }
@@ -113,17 +125,17 @@ export function LoginSubmit({ loading, disabled, children, className = "", ...re
 export function LoginRemember({ checked, onChange, label, hint }) {
     const { t } = useTranslation();
     return (
-        <div className="mt-5">
-            <label className="flex items-center gap-2.5 cursor-pointer select-none">
+        <div className="login-remember">
+            <label>
                 <input
                     type="checkbox"
                     checked={checked}
                     onChange={(e) => onChange(e.target.checked)}
-                    className="w-4 h-4 rounded border-border accent-primary"
+                    className="login-check"
                 />
-                <span className="text-sm text-muted-foreground">{label ?? t("auth:login.rememberMe")}</span>
+                <span>{label ?? t("auth:login.rememberMe")}</span>
             </label>
-            {hint ? <p className="text-xs text-muted-foreground mt-1.5 ml-[1.625rem]">{hint}</p> : null}
+            {hint ? <p className="login-remember-hint">{hint}</p> : null}
         </div>
     );
 }
