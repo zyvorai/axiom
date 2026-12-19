@@ -2011,5 +2011,62 @@
     "degraded": "低下",
     "unreachable": "到達不可",
     "unknown": "不明"
+  },
+  "strip": {
+    "events": {
+      "aria": "イベントの概要",
+      "total": "イベント",
+      "warnings": "警告",
+      "normal": "通常",
+      "objects": "オブジェクト",
+      "chart": "時間経過ごとのイベント(古い順): 警告 {{warning}} 件、通常 {{normal}} 件",
+      "now": "現在"
+    },
+    "jobs": {
+      "aria": "ジョブの概要",
+      "cronJobs": "CronJob",
+      "suspended": "一時停止中",
+      "jobs": "ジョブ",
+      "failed": "失敗",
+      "chart": "ステータス別のジョブ"
+    },
+    "quotas": {
+      "aria": "クォータの概要",
+      "quotas": "クォータ",
+      "namespaces": "ネームスペース",
+      "near": "80% 以上",
+      "chart": "ハード制限に対する最大使用率",
+      "usage": "{{hard}} 中 {{used}}({{pct}}%)"
+    },
+    "services": {
+      "aria": "サービスの概要",
+      "total": "サービス",
+      "noEndpoints": "エンドポイントなし",
+      "exposed": "外部公開",
+      "chart": "タイプ別のサービス"
+    },
+    "ingresses": {
+      "aria": "Ingress の概要",
+      "total": "Ingress",
+      "hosts": "ホスト",
+      "tls": "TLS あり",
+      "chart": "クラス別の Ingress",
+      "noClass": "クラスなし"
+    },
+    "hpa": {
+      "aria": "オートスケーラーの概要",
+      "total": "オートスケーラー",
+      "atMax": "最大レプリカ数",
+      "scaling": "スケール中",
+      "chart": "現在の使用率と目標の比較",
+      "usage": "目標 {{target}}% 中 {{current}}%"
+    },
+    "users": {
+      "aria": "アカウントの概要",
+      "total": "アカウント",
+      "mfa": "2FA 有効",
+      "scoped": "ネームスペース限定",
+      "chart": "ロール別のアカウント"
+    }
   }
 }

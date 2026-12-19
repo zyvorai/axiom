@@ -2028,5 +2028,62 @@
     "degraded": "Degradado",
     "unreachable": "Inaccesible",
     "unknown": "Desconocido"
+  },
+  "strip": {
+    "events": {
+      "aria": "Resumen de eventos",
+      "total": "Eventos",
+      "warnings": "Advertencias",
+      "normal": "Normal",
+      "objects": "Objetos",
+      "chart": "Eventos a lo largo del tiempo, del más antiguo al más reciente: {{warning}} advertencias, {{normal}} normales",
+      "now": "ahora"
+    },
+    "jobs": {
+      "aria": "Resumen de jobs",
+      "cronJobs": "CronJobs",
+      "suspended": "Suspendidos",
+      "jobs": "Jobs",
+      "failed": "Fallidos",
+      "chart": "Jobs por estado"
+    },
+    "quotas": {
+      "aria": "Resumen de cuotas",
+      "quotas": "Cuotas",
+      "namespaces": "Namespaces",
+      "near": "Al 80 % o más",
+      "chart": "Mayor uso frente al límite duro",
+      "usage": "{{used}} de {{hard}} ({{pct}} %)"
+    },
+    "services": {
+      "aria": "Resumen de servicios",
+      "total": "Servicios",
+      "noEndpoints": "Sin endpoints",
+      "exposed": "Expuestos externamente",
+      "chart": "Servicios por tipo"
+    },
+    "ingresses": {
+      "aria": "Resumen de ingresses",
+      "total": "Ingresses",
+      "hosts": "Hosts",
+      "tls": "Con TLS",
+      "chart": "Ingresses por clase",
+      "noClass": "Sin clase"
+    },
+    "hpa": {
+      "aria": "Resumen de autoescaladores",
+      "total": "Autoescaladores",
+      "atMax": "En el máximo de réplicas",
+      "scaling": "Escalando ahora",
+      "chart": "Utilización actual frente al objetivo",
+      "usage": "{{current}} % de {{target}} % objetivo"
+    },
+    "users": {
+      "aria": "Resumen de cuentas",
+      "total": "Cuentas",
+      "mfa": "2FA activo",
+      "scoped": "Limitadas a namespaces",
+      "chart": "Cuentas por rol"
+    }
   }
 }

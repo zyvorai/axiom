@@ -11,7 +11,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, StatusBar, tallyBy } from "@/components/Viz";
 
 export default function Services() {
     const { t } = useTranslation();
@@ -69,6 +69,19 @@ export default function Services() {
                     </>
                 }
             />
+
+            {rows.length > 0 && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.services.aria")}
+                    stats={[
+                        { key: "t", label: t("pages:strip.services.total"), value: rows.length },
+                        { key: "x", label: t("pages:strip.services.exposed"), value: rows.filter((s) => s.type === "NodePort" || s.type === "LoadBalancer").length },
+                        { key: "e", label: t("pages:strip.services.noEndpoints"), value: rows.filter((s) => s.type !== "ExternalName" && (s.endpoints || []).length === 0).length },
+                    ]}
+                >
+                    <StatusBar thin ariaLabel={t("pages:strip.services.chart")} segments={tallyBy(rows, (s) => s.type || "ClusterIP")} />
+                </StatStrip>
+            )}
 
             <GlassCard className="overflow-hidden p-0">
                 <div className="max-h-[65vh] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:services.title")}>

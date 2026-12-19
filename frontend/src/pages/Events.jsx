@@ -21,7 +21,7 @@ import { History } from "lucide-react";
 import { timelineHref } from "@/lib/troubleshoot";
 import { useTranslation } from "react-i18next";
 import { dateFnsLocale } from "@/lib/i18n";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, StatusBar, BucketBars } from "@/components/Viz";
 
 function relTime(iso) {
     try {
@@ -63,6 +63,30 @@ export default function Events() {
         () => [...new Set([...knownNamespaces, ...(events || []).map((e) => e.namespace).filter(Boolean)])].sort(),
         [knownNamespaces, events]
     );
+
+    const strip = useMemo(() => {
+        if (rows.length === 0) return null;
+        const warn = rows.filter((e) => e.type === "Warning").length;
+        const times = rows.map((e) => new Date(e.time).getTime()).filter((n) => Number.isFinite(n));
+        const lo = Math.min(...times);
+        const span = Math.max(...times) - lo;
+        const N = 12;
+        const buckets = Array.from({ length: N }, (_, i) => ({ key: i, w: 0, n: 0 }));
+        for (const e of rows) {
+            const ms = new Date(e.time).getTime();
+            if (!Number.isFinite(ms)) continue;
+            const b = buckets[span > 0 ? Math.min(N - 1, Math.floor(((ms - lo) / span) * N)) : N - 1];
+            if (e.type === "Warning") b.w += 1;
+            else b.n += 1;
+        }
+        return {
+            warn,
+            normal: rows.length - warn,
+            objects: new Set(rows.map((e) => `${e.namespace}/${e.object}`)).size,
+            buckets: times.length ? buckets : null,
+            oldest: times.length ? new Date(lo).toISOString() : null,
+        };
+    }, [rows]);
 
     if (!events) {
         return (
@@ -109,6 +133,41 @@ export default function Events() {
                     </Link>
                 }
             />
+
+            {strip && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.events.aria")}
+                    stats={[
+                        { key: "t", label: t("pages:strip.events.total"), value: rows.length },
+                        { key: "w", label: t("pages:strip.events.warnings"), value: strip.warn },
+                        { key: "o", label: t("pages:strip.events.objects"), value: strip.objects },
+                    ]}
+                >
+                    {strip.buckets && (
+                        <BucketBars
+                            buckets={strip.buckets.map((b) => ({
+                                key: b.key,
+                                title: `${t("common:status.Warning")} ${b.w}, ${t("common:status.Normal")} ${b.n}`,
+                                segments: [
+                                    { key: "w", value: b.w, tone: "orange" },
+                                    { key: "n", value: b.n, tone: "green" },
+                                ],
+                            }))}
+                            startLabel={relTime(strip.oldest)}
+                            endLabel={t("pages:strip.events.now")}
+                            ariaLabel={t("pages:strip.events.chart", { warning: strip.warn, normal: strip.normal })}
+                        />
+                    )}
+                    <StatusBar
+                        thin
+                        ariaLabel={t("pages:strip.events.total")}
+                        segments={[
+                            { key: "w", label: t("common:status.Warning"), value: strip.warn, tone: "orange" },
+                            { key: "n", label: t("common:status.Normal"), value: strip.normal, tone: "green" },
+                        ]}
+                    />
+                </StatStrip>
+            )}
 
             <GlassCard className="overflow-hidden p-0">
                 <div className="max-h-[70vh] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:events.title")}>

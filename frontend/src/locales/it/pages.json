@@ -2028,5 +2028,62 @@
     "degraded": "Degradato",
     "unreachable": "Irraggiungibile",
     "unknown": "Sconosciuto"
+  },
+  "strip": {
+    "events": {
+      "aria": "Riepilogo eventi",
+      "total": "Eventi",
+      "warnings": "Avvisi",
+      "normal": "Normali",
+      "objects": "Oggetti",
+      "chart": "Eventi nel tempo, dal più vecchio al più recente: {{warning}} avvisi, {{normal}} normali",
+      "now": "ora"
+    },
+    "jobs": {
+      "aria": "Riepilogo job",
+      "cronJobs": "CronJob",
+      "suspended": "Sospesi",
+      "jobs": "Job",
+      "failed": "Falliti",
+      "chart": "Job per stato"
+    },
+    "quotas": {
+      "aria": "Riepilogo quote",
+      "quotas": "Quote",
+      "namespaces": "Namespace",
+      "near": "All'80% o più",
+      "chart": "Utilizzo più alto rispetto al limite rigido",
+      "usage": "{{used}} di {{hard}} ({{pct}}%)"
+    },
+    "services": {
+      "aria": "Riepilogo servizi",
+      "total": "Servizi",
+      "noEndpoints": "Senza endpoint",
+      "exposed": "Esposti all'esterno",
+      "chart": "Servizi per tipo"
+    },
+    "ingresses": {
+      "aria": "Riepilogo ingress",
+      "total": "Ingress",
+      "hosts": "Host",
+      "tls": "Con TLS",
+      "chart": "Ingress per classe",
+      "noClass": "Senza classe"
+    },
+    "hpa": {
+      "aria": "Riepilogo autoscaler",
+      "total": "Autoscaler",
+      "atMax": "Al massimo di repliche",
+      "scaling": "In scalatura",
+      "chart": "Utilizzo attuale rispetto all'obiettivo",
+      "usage": "{{current}}% su {{target}}% obiettivo"
+    },
+    "users": {
+      "aria": "Riepilogo account",
+      "total": "Account",
+      "mfa": "2FA attiva",
+      "scoped": "Limitati a namespace",
+      "chart": "Account per ruolo"
+    }
   }
 }

@@ -2028,5 +2028,62 @@
     "degraded": "Degraded",
     "unreachable": "Unreachable",
     "unknown": "Unknown"
+  },
+  "strip": {
+    "events": {
+      "aria": "Events summary",
+      "total": "Events",
+      "warnings": "Warnings",
+      "normal": "Normal",
+      "objects": "Objects",
+      "chart": "Events over time, oldest to newest: {{warning}} warnings, {{normal}} normal",
+      "now": "now"
+    },
+    "jobs": {
+      "aria": "Jobs summary",
+      "cronJobs": "CronJobs",
+      "suspended": "Suspended",
+      "jobs": "Jobs",
+      "failed": "Failed",
+      "chart": "Jobs by status"
+    },
+    "quotas": {
+      "aria": "Quota summary",
+      "quotas": "Quotas",
+      "namespaces": "Namespaces",
+      "near": "At 80% or more",
+      "chart": "Highest usage against hard limit",
+      "usage": "{{used}} of {{hard}} ({{pct}}%)"
+    },
+    "services": {
+      "aria": "Services summary",
+      "total": "Services",
+      "noEndpoints": "No endpoints",
+      "exposed": "Externally exposed",
+      "chart": "Services by type"
+    },
+    "ingresses": {
+      "aria": "Ingresses summary",
+      "total": "Ingresses",
+      "hosts": "Hosts",
+      "tls": "With TLS",
+      "chart": "Ingresses by class",
+      "noClass": "No class"
+    },
+    "hpa": {
+      "aria": "Autoscaler summary",
+      "total": "Autoscalers",
+      "atMax": "At max replicas",
+      "scaling": "Scaling now",
+      "chart": "Current against target utilisation",
+      "usage": "{{current}}% of {{target}}% target"
+    },
+    "users": {
+      "aria": "Account summary",
+      "total": "Accounts",
+      "mfa": "2FA on",
+      "scoped": "Namespace-scoped",
+      "chart": "Accounts by role"
+    }
   }
 }

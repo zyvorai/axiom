@@ -2011,5 +2011,62 @@
     "degraded": "降级",
     "unreachable": "无法访问",
     "unknown": "未知"
+  },
+  "strip": {
+    "events": {
+      "aria": "事件概览",
+      "total": "事件",
+      "warnings": "警告",
+      "normal": "正常",
+      "objects": "对象",
+      "chart": "事件随时间变化(从旧到新):{{warning}} 个警告,{{normal}} 个正常",
+      "now": "现在"
+    },
+    "jobs": {
+      "aria": "作业概览",
+      "cronJobs": "CronJob",
+      "suspended": "已暂停",
+      "jobs": "作业",
+      "failed": "失败",
+      "chart": "按状态统计的作业"
+    },
+    "quotas": {
+      "aria": "配额概览",
+      "quotas": "配额",
+      "namespaces": "命名空间",
+      "near": "达到 80% 或以上",
+      "chart": "相对硬限制的最高用量",
+      "usage": "{{used}} / {{hard}}({{pct}}%)"
+    },
+    "services": {
+      "aria": "服务概览",
+      "total": "服务",
+      "noEndpoints": "无端点",
+      "exposed": "对外暴露",
+      "chart": "按类型统计的服务"
+    },
+    "ingresses": {
+      "aria": "Ingress 概览",
+      "total": "Ingress",
+      "hosts": "主机",
+      "tls": "启用 TLS",
+      "chart": "按类统计的 Ingress",
+      "noClass": "无类"
+    },
+    "hpa": {
+      "aria": "自动伸缩概览",
+      "total": "自动伸缩器",
+      "atMax": "已达最大副本数",
+      "scaling": "正在伸缩",
+      "chart": "当前利用率与目标对比",
+      "usage": "目标 {{target}}% 中的 {{current}}%"
+    },
+    "users": {
+      "aria": "账户概览",
+      "total": "账户",
+      "mfa": "已启用 2FA",
+      "scoped": "限定命名空间",
+      "chart": "按角色统计的账户"
+    }
   }
 }

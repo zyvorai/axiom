@@ -27,7 +27,7 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { VpaPanel, KedaPanel, KarpenterPanel } from "@/components/AutoscalingPanels";
 import { AUTOSCALE } from "@/constants/testIds";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, StatStrip, BarList } from "@/components/Viz";
 
 function CreateHPADialog({ open, onOpenChange, workloads, onCreated }) {
     const { t } = useTranslation();
@@ -133,6 +133,35 @@ function hpaState(h) {
     return { tone: "var(--green)", labelKey: "pages:autoscaling.state.stable", detail: "" };
 }
 
+const pctOf = (v) => {
+    const n = parseFloat(String(v ?? "").replace("%", ""));
+    return Number.isFinite(n) ? n : null;
+};
+
+/** The most-stretched utilisation metric per autoscaler (current against target), top five. */
+function utilisationRows(hpas, t) {
+    const out = [];
+    for (const h of hpas) {
+        const pairs = (h.metrics || [])
+            .filter((m) => m.targetType === "Utilization")
+            .map((m) => ({ cur: pctOf(m.current), tgt: pctOf(m.target), name: m.name }));
+        if (pairs.length === 0) pairs.push({ cur: h.currentCpuPercent ?? null, tgt: h.targetCpuPercent ?? null, name: "cpu" });
+        const worst = pairs.filter((p) => p.cur != null && p.tgt > 0).sort((a, b) => b.cur / b.tgt - a.cur / a.tgt)[0];
+        if (!worst) continue;
+        out.push({
+            key: `${h.namespace}/${h.name}`,
+            label: h.name,
+            sub: worst.name,
+            value: worst.cur,
+            max: Math.max(worst.tgt * 1.5, worst.cur),
+            tone: worst.cur > worst.tgt ? "orange" : "green",
+            text: t("pages:strip.hpa.usage", { current: Math.round(worst.cur), target: Math.round(worst.tgt) }),
+            ratio: worst.cur / worst.tgt,
+        });
+    }
+    return out.sort((a, b) => b.ratio - a.ratio).slice(0, 5);
+}
+
 function HpaTab() {
     const { t } = useTranslation();
     const confirm = useConfirm();
@@ -186,6 +215,19 @@ function HpaTab() {
                     <Plus size={15} /> {t("pages:autoscaling.createAutoscaler")}
                 </button>
             </div>
+
+            {hpas.length > 0 && (
+                <StatStrip
+                    ariaLabel={t("pages:strip.hpa.aria")}
+                    stats={[
+                        { key: "t", label: t("pages:strip.hpa.total"), value: hpas.length },
+                        { key: "m", label: t("pages:strip.hpa.atMax"), value: hpas.filter((h) => h.maxReplicas > 0 && h.currentReplicas >= h.maxReplicas).length },
+                        { key: "s", label: t("pages:strip.hpa.scaling"), value: hpas.filter((h) => h.desiredReplicas != null && h.desiredReplicas !== h.currentReplicas).length },
+                    ]}
+                >
+                    <BarList ariaLabel={t("pages:strip.hpa.chart")} rows={utilisationRows(hpas, t)} />
+                </StatStrip>
+            )}
 
             <GlassCard className="overflow-hidden">
                 <div className="card-h">
