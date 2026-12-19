@@ -57,6 +57,7 @@ export default function LoginBackdrop() {
             <span className="login-blob login-blob-a" />
             <span className="login-blob login-blob-b" />
             <span className="login-blob login-blob-c" />
+            <span className="login-blob login-blob-d" />
             <Constellation className="login-constellation login-constellation-left" />
             <Constellation className="login-constellation login-constellation-right" />
             <span className="login-grain" />
