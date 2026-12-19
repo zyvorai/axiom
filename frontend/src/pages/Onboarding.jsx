@@ -1,5 +1,6 @@
 import { LoadingRows } from "@/components/Viz";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { SceneLaunch } from "@/components/charts/Illustrations";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -7,6 +8,8 @@ import PageHeader from "@/components/PageHeader";
 import { usePageTitle } from "@/lib/pageTitle";
 import { useTranslation, Trans } from "react-i18next";
 import { Check, ShieldCheck, Cloudy, Radar, KeyRound, Database, Activity, ArrowRight } from "lucide-react";
+
+const Integrations = lazy(() => import("@/components/Integrations"));
 
 function useSetupStatus() {
     const [data, setData] = useState(null);
@@ -113,6 +116,9 @@ export default function Onboarding() {
     return (
         <div className="page rhythm">
             <section className="hero hero-media">
+                <div className="mx-auto mb-4 w-[min(240px,70%)]" data-testid="scene-launch">
+                    <SceneLaunch />
+                </div>
                 <h1>{t("pages:onboarding.title")}</h1>
                 <p>{user ? t("pages:onboarding.introWelcome", { name: user.name }) : t("pages:onboarding.intro")}</p>
                 <div className="progress-row mx-auto mt-8 max-w-[420px]" role="group" aria-label={t("pages:onboarding.progressLabel")}>
@@ -158,6 +164,11 @@ export default function Onboarding() {
             <p className="text-[13px] text-ink-3 mt-[18px]">
                 <Trans i18nKey="pages:onboarding.statusSource" components={{ code: <span className="mono" /> }} />
             </p>
+            <div className="mt-8">
+                <Suspense fallback={null}>
+                    <Integrations />
+                </Suspense>
+            </div>
         </div>
     );
 }

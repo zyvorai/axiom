@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"sort"
 	"strings"
@@ -973,16 +974,34 @@ func (d *DemoProvider) GetPodMetrics(ctx context.Context, ns, name string) (PodM
 }
 
 func (d *DemoProvider) GetNodeMetrics(ctx context.Context, name string) (NodeMetricSeries, error) {
-	points := make([]NodeMetricPoint, 0, 8)
-	now := time.Now().UTC()
-	for i := 7; i >= 0; i-- {
+	return NodeMetricSeries{Name: name, CPUMillicores: 3200, MemoryBytes: 24_000_000_000, Points: demoNodeSeries(name, time.Now().UTC()), Source: "demo"}, nil
+}
+
+// demoNodeSeries is a deterministic 24-point (two-minute step) CPU / memory history for a node.
+// The shape depends only on the node name, and the newest point equals the headline values
+// (3200 m, 24 GB) so the sparkline ends where the number says it does.
+func demoNodeSeries(name string, now time.Time) []NodeMetricPoint {
+	var seed int64
+	for _, c := range name {
+		seed = seed*31 + int64(c)
+	}
+	phase := float64(seed%628) / 100
+	const n = 24
+	wave := func(k int) float64 {
+		x := float64(k)
+		return math.Sin(phase+x/3.2) + 0.5*math.Sin(phase*2+x/1.3)
+	}
+	last := wave(n - 1)
+	points := make([]NodeMetricPoint, 0, n)
+	for k := 0; k < n; k++ {
+		d := wave(k) - last
 		points = append(points, NodeMetricPoint{
-			At:     now.Add(-time.Duration(i) * time.Minute).Format("15:04:05"),
-			CPU:    3200 + int64(i*130%900),
-			Memory: 24_000_000_000 + int64(i*900_000_000%4_000_000_000),
+			At:     now.Add(-time.Duration(n-1-k) * 2 * time.Minute).Format("15:04:05"),
+			CPU:    3200 + int64(math.Round(d*420)),
+			Memory: 24_000_000_000 + int64(math.Round(d*1_300_000_000)),
 		})
 	}
-	return NodeMetricSeries{Name: name, CPUMillicores: 3200, MemoryBytes: 24_000_000_000, Points: points, Source: "demo"}, nil
+	return points
 }
 
 func (d *DemoProvider) ListCRDs(ctx context.Context) ([]CRDSummary, error) {

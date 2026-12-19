@@ -14,6 +14,8 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { EmptyState } from "@/components/Viz";
+import HBars from "@/components/charts/HBars";
+import { capacityByClass, formatBytes } from "@/lib/chartData.mjs";
 
 export default function Storage() {
     const { t } = useTranslation();
@@ -100,6 +102,26 @@ export default function Storage() {
                         lead={t("pages:viz.claimsLead", { count: claims.length })}
                     >
                         <StatusBar thin segments={tallyStatus(claims, (p) => p.status, t)} />
+                        {(() => {
+                            const caps = capacityByClass(claims).filter((c) => c.bytes > 0).slice(0, 4);
+                            if (caps.length === 0) return null;
+                            const summary = caps.map((c) => `${c.name} ${formatBytes(c.bytes)}`).join(", ");
+                            return (
+                                <div className="mt-3" data-testid="storage-capacity-bars">
+                                    <p className="cg-sub">{t("pages:charts.storage.title")}</p>
+                                    <HBars
+                                        ariaLabel={t("pages:charts.storage.aria", { summary })}
+                                        rows={caps.map((c) => ({
+                                            key: c.name,
+                                            label: c.name,
+                                            value: c.bytes,
+                                            text: formatBytes(c.bytes),
+                                            sub: t("pages:charts.storage.text", { count: claims.filter((v) => (v.storageClass || "-") === c.name).length }),
+                                        }))}
+                                    />
+                                </div>
+                            );
+                        })()}
                     </SummaryCard>
                 );
             })()}

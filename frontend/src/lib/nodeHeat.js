@@ -76,3 +76,33 @@ export function useNodeHeat(nodes) {
         [nodes, usage]
     );
 }
+
+/**
+ * Recent CPU history per node (GET /nodes/{name}/metrics `points`, millicores), for sparklines.
+ * Returns { [name]: number[] }; a node with no series (metrics-server absent) is missing, and the
+ * sparkline then draws a dash instead of a line. Refreshed every 60 s.
+ */
+export function useNodeSeries(nodes) {
+    const [series, setSeries] = useState({});
+    const names = useMemo(() => (Array.isArray(nodes) ? nodes.map((n) => n.name).join("\n") : ""), [nodes]);
+    useEffect(() => {
+        if (!names) return undefined;
+        let alive = true;
+        const load = () =>
+            Promise.all(
+                names.split("\n").map((name) =>
+                    api
+                        .get(`/nodes/${encodeURIComponent(name)}/metrics`)
+                        .then((r) => [name, (r.data?.points || []).map((p) => Number(p.cpuMillicores)).filter(Number.isFinite)])
+                        .catch(() => [name, []])
+                )
+            ).then((rows) => alive && setSeries(Object.fromEntries(rows.filter(([, v]) => v.length > 1))));
+        load();
+        const timer = setInterval(load, 60000);
+        return () => {
+            alive = false;
+            clearInterval(timer);
+        };
+    }, [names]);
+    return series;
+}

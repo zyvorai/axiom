@@ -13,6 +13,8 @@ import { resourceHref } from "@/lib/resourceHref";
 import { RunAgentButton } from "@/components/RunAgentButton";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/Viz";
+import EventLane from "@/components/charts/EventLane";
+import { SceneAllClear } from "@/components/charts/Illustrations";
 
 function relTime(iso) {
     try {
@@ -130,6 +132,22 @@ export default function Alerts() {
                 title={t("pages:alerts.title")}
                 description={t("pages:alerts.description")}
             />
+
+            <GlassCard data-testid="alerts-lane">
+                <div className="dash-card-h">
+                    <h2 className="text-[15px] font-semibold">{t("pages:charts.alerts.title")}</h2>
+                </div>
+                {warnings.length === 0 && firing.length === 0 ? (
+                    <div className="flex flex-wrap items-center gap-4">
+                        <div className="w-[140px] max-w-full">
+                            <SceneAllClear />
+                        </div>
+                        <p className="text-ink-2">{t("pages:charts.alerts.allClear")}</p>
+                    </div>
+                ) : (
+                    <EventLane events={warnings} lanes={["Warning"]} />
+                )}
+            </GlassCard>
 
             {am && (
                 <GlassCard className="overflow-hidden p-0">

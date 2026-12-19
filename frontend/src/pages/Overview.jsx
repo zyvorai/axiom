@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { usePageTitle } from "@/lib/pageTitle";
@@ -16,8 +16,11 @@ import StatusDonut from "@/components/charts/StatusDonut";
 import StatusBar from "@/components/charts/StatusBar";
 import CountUp from "@/components/charts/CountUp";
 import NodeHeatmap from "@/components/NodeHeatmap";
+import OverviewGlance from "@/components/OverviewGlance";
 import { relTime } from "@/lib/troubleshoot";
 import "@/styles/dashboard.css";
+
+const Integrations = lazy(() => import("@/components/Integrations"));
 
 function SetupBanner() {
     const { t } = useTranslation();
@@ -119,6 +122,8 @@ export default function Overview() {
     const workloads = usePolled("/workloads", null, 15000);
     const changes = usePolled("/changes", { window: "24h" }, 30000);
     const nodeList = usePolled("/nodes", null, 30000);
+    const podList = usePolled("/pods", null, 15000);
+    const eventList = usePolled("/events", null, 30000);
     const reduced = useReducedMotion();
     const { scrollY } = useScroll();
     const ringY = useTransform(scrollY, [0, 420], [0, -34]);
@@ -398,6 +403,8 @@ export default function Overview() {
                 </Reveal>
             </div>
 
+            <OverviewGlance overview={data} pods={podList} events={eventList} nodes={nodeList} />
+
             {Array.isArray(nodeList) && nodeList.length > 0 && (
                 <Reveal className="dash-sec" data-testid="overview-node-heatmap">
                     <div className="dash-sec-h">
@@ -412,6 +419,12 @@ export default function Overview() {
 
             <Reveal className="dash-sec">
                 <OverviewHealth />
+            </Reveal>
+
+            <Reveal className="dash-sec">
+                <Suspense fallback={null}>
+                    <Integrations />
+                </Suspense>
             </Reveal>
 
             <Reveal className="dash-sec">

@@ -21,6 +21,21 @@ One Go binary. One console. Applications first, Pods one click away.
 
 ---
 
+## Works with
+
+Kubernetes and k3s are the targets. Axiom reads from or connects to
+[Helm](docs/ARCHITECTURE.md), [Prometheus](docs/DEPLOYMENT.md), [Argo CD](docs/ARCHITECTURE.md),
+[Flux](docs/ARCHITECTURE.md), [Cilium](docs/ARCHITECTURE.md), [Gateway API](docs/ARCHITECTURE.md),
+[KubeVirt](docs/DEPLOYMENT.md), [Velero](docs/BACKUP-RESTORE.md), [KEDA](docs/ARCHITECTURE.md),
+[Karpenter](docs/API.md), [OpenCost](docs/DEPLOYMENT.md), [Trivy Operator](docs/ARCHITECTURE.md),
+[Kyverno](docs/DEPLOYMENT.md), [cert-manager](docs/API.md), [Keycloak](docs/ARCHITECTURE.md),
+NVIDIA GPUs, [PostgreSQL](docs/ARCHITECTURE.md), [Slack](docs/ARCHITECTURE.md),
+[Ollama](docs/DEPLOYMENT.md), Anthropic and OpenAI-compatible APIs, and Google Cloud, AWS and Azure
+billing (experimental, for the actual-cost view). The same list, with logos, is on the
+[website](https://zyvorai.github.io/axiom/#works-with) and in the app under Getting Started.
+
+<sub>Product names and logos belong to their owners; shown to indicate compatibility, no endorsement implied.</sub>
+
 ## Try it in two minutes
 
 Axiom has a demo mode with realistic fake data, so you can look around without a cluster.
