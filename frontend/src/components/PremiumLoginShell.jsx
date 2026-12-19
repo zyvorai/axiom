@@ -2,8 +2,10 @@
 // credentials card over an animated gradient mesh and cluster constellation. Theme-aware: colours come
 // from styles/tokens.css via axiom-login.css.
 import { AlertCircle, Eye, EyeOff, Timer } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LoginBackdrop from "./LoginBackdrop";
+import LoginPreview from "./LoginPreview";
 import "../axiom-login.css";
 
 export function PremiumLoginShell({
@@ -29,30 +31,44 @@ export function PremiumLoginShell({
     const tagline = heroSubheadline ?? productSubtitle ?? "";
     const formHeading = panelSubtitle ?? (panelTitle && panelTitle !== signIn ? panelTitle : signIn);
     const wordmark = (productWordmark ?? productName ?? "").trim();
+    const reduce = useReducedMotion();
+    // Spring entrance; under prefers-reduced-motion the content simply appears.
+    const enter = (delay) =>
+        reduce
+            ? {}
+            : {
+                  initial: { opacity: 0, y: 24, scale: 0.985 },
+                  animate: { opacity: 1, y: 0, scale: 1 },
+                  transition: { type: "spring", stiffness: 120, damping: 20, mass: 0.9, delay },
+              };
 
     return (
         <div className="login-page" data-tone={accent} {...rest}>
             <LoginBackdrop />
             <main className="login-main" aria-label={signIn}>
                 <div className="login-stack">
-                    <header className="login-brand">
+                    <motion.header className="login-brand" {...enter(0)}>
                         {logo ? <div className="login-logo">{logo}</div> : null}
                         <p className="login-wordmark" aria-label={productName}>
                             {wordmark}
                         </p>
                         <h1 className="login-hero-title">{heroTitle ?? `${signIn}.`}</h1>
                         {tagline ? <p className="login-tagline">{tagline}</p> : null}
-                    </header>
+                    </motion.header>
 
                     {children ? (
-                        <section id="login-sign-in" className="login-card-wrap" aria-label={t("auth:login.credentials")}>
+                        <motion.section id="login-sign-in" className="login-card-wrap" aria-label={t("auth:login.credentials")} {...enter(0.12)}>
                             <div className={`login-card ${formClassName}`.trim()}>
                                 <p className="login-form-heading">{formHeading}</p>
                                 {children}
                             </div>
                             {panelHint ? <p className="login-hint">{panelHint}</p> : null}
-                        </section>
+                        </motion.section>
                     ) : null}
+
+                    <motion.div className="login-preview-wrap" {...enter(0.24)}>
+                        <LoginPreview />
+                    </motion.div>
 
                     {pills?.length ? (
                         <div className="login-pill-row">

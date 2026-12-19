@@ -5,6 +5,7 @@ All notable changes to Zyvor Axiom are documented here.
 ## [Unreleased]
 
 ### Changed
+- **Hero sign-in screen.** On wide screens the login is two columns: a large display headline and a non-interactive cluster-overview preview beside the credentials card, over a slow aurora and constellation backdrop; spring entrance via framer-motion (off under reduced motion). Two-step flow, rate-limit handling and field names are unchanged.
 - **Axiom has its own mark.** The top bar and the sign-in screen show an Axiom tile (blue gradient, white A) instead of the Zyvor Z, and the app now ships `favicon.svg` (it had no icon before). "by Zyvor" stays in the wordmark.
 
 ### Changed
