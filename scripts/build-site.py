@@ -12,6 +12,7 @@ REPO = "https://github.com/zyvorai/axiom/blob/main/"
 
 # (markdown file, slug, nav title, blurb, group)
 PAGES = [
+    ("TUTORIAL.md", "tutorial", "Get started", "A fifteen-minute hands-on tour: run the demo, find your way around, then install on a real cluster.", "Start"),
     ("QUICKSTART.md", "quickstart", "Quickstart", "Install with Helm and sign in within minutes.", "Start"),
     ("DEPLOYMENT.md", "deployment", "Deployment", "Manifests, TLS, the k3s lab flow and the production checklist.", "Start"),
     ("ARCHITECTURE.md", "architecture", "Architecture", "How the binary, providers and auth fit together.", "Understand"),
@@ -87,13 +88,14 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "site", OUT)
     (OUT / "docs").mkdir(exist_ok=True)
+    shutil.copytree(ROOT / "docs" / "ux", OUT / "docs" / "ux")  # screenshots used by the guides
     for i, (fn, slug, title, blurb, _) in enumerate(PAGES):
         md = markdown.Markdown(extensions=["fenced_code", "tables", "toc", "sane_lists"],
                                extension_configs={"toc": {"slugify": lambda v, s: slugify(v)}})
         text = (ROOT / "docs" / fn).read_text()
         text = re.sub(r"^# .*\n", "", text, count=1)  # title rendered by the layout
         raw = md.convert(text)
-        body = fix_links(raw)
+        body = fix_links(raw).replace("ux/light-", "ux/dark-")  # the site is dark: always use the dark screenshots
         group = PAGES[i][4]
         body = f'<p class="crumb">{group}</p><h1>{html.escape(title)}</h1>' + body
         pn = '<div class="pn">'
