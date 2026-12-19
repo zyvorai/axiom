@@ -523,7 +523,8 @@
     "system": "System",
     "osImage": "OS image",
     "containerRuntime": "Container runtime",
-    "conditions": "Conditions"
+    "conditions": "Conditions",
+    "keyRequired": "A taint needs a key before it can be added."
   },
   "onboarding": {
     "title": "Getting started",

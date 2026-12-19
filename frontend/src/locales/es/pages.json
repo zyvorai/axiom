@@ -523,7 +523,8 @@
     "system": "Sistema",
     "osImage": "Imagen del SO",
     "containerRuntime": "Runtime de contenedores",
-    "conditions": "Condiciones"
+    "conditions": "Condiciones",
+    "keyRequired": "Un taint necesita una clave antes de poder añadirse."
   },
   "onboarding": {
     "title": "Primeros pasos",

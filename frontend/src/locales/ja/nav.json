@@ -133,7 +133,22 @@
     "quickActions": "クイックアクション",
     "cordonNode": "ノード {{name}} を cordon",
     "uncordonNode": "ノード {{name}} を uncordon",
-    "restartWorkload": "{{name}} を再起動"
+    "restartWorkload": "{{name}} を再起動",
+    "scaleWorkload": "{{name}} をスケール…",
+    "deleteWorkload": "{{name}} を削除…",
+    "copyKubectl": "{{target}} の kubectl コマンドをコピー",
+    "copiedKubectl": "kubectl コマンドをコピーしました",
+    "switchNamespace": "名前空間を切り替え",
+    "allNamespaces": "すべての名前空間",
+    "pinPage": "このページをピン留め",
+    "unpinPage": "このページのピン留めを解除",
+    "densityCompact": "表の行をコンパクトにする",
+    "densityComfortable": "表の行をゆったりにする",
+    "hints": {
+      "move": "移動",
+      "select": "選択",
+      "close": "閉じる"
+    }
   },
   "shortcuts": {
     "title": "キーボードショートカット",
@@ -154,7 +169,14 @@
       "workloads": "ワークロードへ移動",
       "namespaces": "Namespaces へ移動",
       "events": "イベントへ移動",
-      "logs": "ログへ移動"
+      "logs": "ログへ移動",
+      "nodes": "ノードへ移動",
+      "jobs": "ジョブと CronJob へ移動",
+      "services": "サービスへ移動",
+      "configmaps": "ConfigMap へ移動",
+      "secrets": "Secret へ移動",
+      "alerts": "アラートへ移動",
+      "settings": "設定へ移動"
     }
   },
   "userMenu": {
@@ -208,5 +230,11 @@
       "mem": "メモリ",
       "tileAria": "{{name}}、{{metric}} {{value}}、{{level}}"
     }
+  },
+  "pins": {
+    "pin": "{{name}} をナビゲーションにピン留め",
+    "unpin": "{{name}} のピン留めを解除",
+    "pinned": "ピン留め",
+    "recent": "最近"
   }
 }

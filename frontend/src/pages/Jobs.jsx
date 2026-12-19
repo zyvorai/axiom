@@ -113,7 +113,7 @@ export default function Jobs() {
     const deleteCronJob = async (c) => {
         const ok = await confirm({
             title: t("dialogs:jobs.deleteCronJob.title", { name: c.name }),
-            description: t("dialogs:jobs.deleteCronJob.description"),
+            description: t("dialogs:jobs.deleteCronJob.description", { name: c.name, namespace: c.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;
@@ -129,7 +129,7 @@ export default function Jobs() {
     const deleteJob = async (j) => {
         const ok = await confirm({
             title: t("dialogs:jobs.deleteJob.title", { name: j.name }),
-            description: t("dialogs:jobs.deleteJob.description"),
+            description: t("dialogs:jobs.deleteJob.description", { name: j.name, namespace: j.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;

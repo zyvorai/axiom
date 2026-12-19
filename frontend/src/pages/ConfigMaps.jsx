@@ -58,7 +58,7 @@ function CreateConfigMapDialog({ open, onOpenChange, onCreated }) {
                     <DialogTitle>{t("dialogs:configMaps.create.title")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="config-maps-namespace" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                             <Input id="config-maps-namespace" value={namespace} onChange={(e) => setNamespace(e.target.value)} className="bg-muted/30" />
@@ -121,7 +121,7 @@ export default function ConfigMaps() {
     const remove = async (c) => {
         const ok = await confirm({
             title: t("dialogs:configMaps.delete.title", { name: c.name }),
-            description: t("dialogs:configMaps.delete.description"),
+            description: t("dialogs:configMaps.delete.description", { name: c.name, namespace: c.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;

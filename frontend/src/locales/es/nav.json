@@ -134,7 +134,22 @@
     "quickActions": "Acciones rápidas",
     "cordonNode": "Acordonar nodo {{name}}",
     "uncordonNode": "Reactivar nodo {{name}}",
-    "restartWorkload": "Reiniciar {{name}}"
+    "restartWorkload": "Reiniciar {{name}}",
+    "scaleWorkload": "Escalar {{name}}…",
+    "deleteWorkload": "Eliminar {{name}}…",
+    "copyKubectl": "Copiar comando kubectl de {{target}}",
+    "copiedKubectl": "Comando kubectl copiado",
+    "switchNamespace": "Cambiar de namespace",
+    "allNamespaces": "Todos los namespaces",
+    "pinPage": "Fijar esta página",
+    "unpinPage": "Dejar de fijar esta página",
+    "densityCompact": "Usar filas de tabla compactas",
+    "densityComfortable": "Usar filas de tabla cómodas",
+    "hints": {
+      "move": "mover",
+      "select": "elegir",
+      "close": "cerrar"
+    }
   },
   "shortcuts": {
     "title": "Atajos de teclado",
@@ -155,7 +170,14 @@
       "workloads": "Ir a cargas de trabajo",
       "namespaces": "Ir a Namespaces",
       "events": "Ir a eventos",
-      "logs": "Ir a registros"
+      "logs": "Ir a registros",
+      "nodes": "Ir a Nodos",
+      "jobs": "Ir a Jobs y CronJobs",
+      "services": "Ir a Servicios",
+      "configmaps": "Ir a ConfigMaps",
+      "secrets": "Ir a Secretos",
+      "alerts": "Ir a Alertas",
+      "settings": "Ir a Ajustes"
     }
   },
   "userMenu": {
@@ -209,5 +231,11 @@
       "mem": "Mem",
       "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
     }
+  },
+  "pins": {
+    "pin": "Fijar {{name}} en la navegación",
+    "unpin": "Dejar de fijar {{name}} en la navegación",
+    "pinned": "Fijadas",
+    "recent": "Recientes"
   }
 }

@@ -134,7 +134,22 @@
     "quickActions": "Quick actions",
     "cordonNode": "Cordon node {{name}}",
     "uncordonNode": "Uncordon node {{name}}",
-    "restartWorkload": "Restart {{name}}"
+    "restartWorkload": "Restart {{name}}",
+    "scaleWorkload": "Scale {{name}}…",
+    "deleteWorkload": "Delete {{name}}…",
+    "copyKubectl": "Copy kubectl command for {{target}}",
+    "copiedKubectl": "Copied kubectl command",
+    "switchNamespace": "Switch namespace",
+    "allNamespaces": "All namespaces",
+    "pinPage": "Pin this page",
+    "unpinPage": "Unpin this page",
+    "densityCompact": "Use compact table rows",
+    "densityComfortable": "Use comfortable table rows",
+    "hints": {
+      "move": "move",
+      "select": "select",
+      "close": "close"
+    }
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -155,7 +170,14 @@
       "workloads": "Go to Workloads",
       "namespaces": "Go to Namespaces",
       "events": "Go to Events",
-      "logs": "Go to Logs"
+      "logs": "Go to Logs",
+      "nodes": "Go to Nodes",
+      "jobs": "Go to Jobs & CronJobs",
+      "services": "Go to Services",
+      "configmaps": "Go to ConfigMaps",
+      "secrets": "Go to Secrets",
+      "alerts": "Go to Alerts",
+      "settings": "Go to Settings"
     }
   },
   "userMenu": {
@@ -209,5 +231,11 @@
       "mem": "Mem",
       "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
     }
+  },
+  "pins": {
+    "pin": "Pin {{name}} to the navigation",
+    "unpin": "Unpin {{name}} from the navigation",
+    "pinned": "Pinned",
+    "recent": "Recent"
   }
 }

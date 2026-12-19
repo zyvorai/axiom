@@ -55,7 +55,7 @@ export default function Namespaces() {
     const remove = async (n) => {
         const ok = await confirm({
             title: t("dialogs:namespaces.delete.title", { name: n.name }),
-            description: t("dialogs:namespaces.delete.description"),
+            description: t("dialogs:namespaces.delete.description", { name: n.name }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;

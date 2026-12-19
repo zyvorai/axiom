@@ -36,7 +36,7 @@
     },
     "delete": {
       "title": "ConfigMap {{name}} löschen?",
-      "description": "Dies kann nicht rückgängig gemacht werden."
+      "description": "{{name}} in {{namespace}} wird entfernt. Pods, die es einbinden, behalten ihre Kopie bis zum Neustart. Das kann nicht rückgängig gemacht werden."
     }
   },
   "secrets": {
@@ -53,7 +53,7 @@
     },
     "delete": {
       "title": "Secret {{name}} löschen?",
-      "description": "Dabei werden auch alle zugehörigen Schlüssel entfernt. Dies kann nicht rückgängig gemacht werden."
+      "description": "{{name}} in {{namespace}} und alle Schlüssel werden entfernt. Pods, die es nutzen, starten eventuell nicht mehr. Das kann nicht rückgängig gemacht werden."
     }
   },
   "pluginView": {
@@ -65,7 +65,7 @@
   "namespaces": {
     "delete": {
       "title": "Namespace {{name}} löschen?",
-      "description": "Dadurch werden alle Ressourcen in diesem Namespace gelöscht. Dies kann nicht rückgängig gemacht werden."
+      "description": "Der Namespace {{name}} und alle Ressourcen darin werden entfernt. Das kann nicht rückgängig gemacht werden."
     },
     "create": {
       "title": "Namespace erstellen",
@@ -156,7 +156,7 @@
     },
     "delete": {
       "title": "Autoscaler {{name}} löschen?",
-      "description": "Dies kann nicht rückgängig gemacht werden."
+      "description": "{{name}} in {{namespace}} wird entfernt. Das Ziel behält die aktuelle Replikazahl und skaliert nicht mehr automatisch. Das kann nicht rückgängig gemacht werden."
     }
   },
   "backups": {
@@ -348,11 +348,11 @@
   "jobs": {
     "deleteCronJob": {
       "title": "CronJob {{name}} löschen?",
-      "description": "Dies kann nicht rückgängig gemacht werden."
+      "description": "{{name}} in {{namespace}} plant nichts mehr ein und der Jobverlauf wird entfernt. Das kann nicht rückgängig gemacht werden."
     },
     "deleteJob": {
       "title": "Job {{name}} löschen?",
-      "description": "Dies kann nicht rückgängig gemacht werden."
+      "description": "{{name}} in {{namespace}} und seine Pods werden entfernt. Das kann nicht rückgängig gemacht werden."
     }
   },
   "podDetail": {
@@ -399,11 +399,13 @@
     "scale": {
       "title": "Skalieren · {{name}}",
       "scaling": "Wird skaliert…",
-      "submit": "Skalieren"
+      "submit": "Skalieren",
+      "help": "Aktuell {{current}}. Mit 0 wird es angehalten.",
+      "invalid": "Geben Sie eine ganze Zahl ab 0 ein."
     },
     "delete": {
       "title": "{{kind}} {{name}} löschen?",
-      "description": "Dies kann nicht rückgängig gemacht werden. Die zugehörigen Pods werden ebenfalls entfernt."
+      "description": "{{name}} und seine Pods in {{namespace}} werden entfernt. Das kann nicht rückgängig gemacht werden."
     },
     "bulkDelete": {
       "title_one": "{{count}} Workload löschen?",

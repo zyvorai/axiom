@@ -430,7 +430,7 @@ export default function VirtualMachines() {
                             <Label htmlFor="virtual-machines-name" className="text-xs text-muted-foreground">{t("common:fields.name")}</Label>
                             <Input id="virtual-machines-name" className="bg-muted/30" value={createForm.name} onChange={(e) => setCreateForm((f) => ({ ...f, name: e.target.value }))} placeholder="web-vm" />
                         </div>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div className="space-y-1.5">
                                 <Label htmlFor="virtual-machines-cpu-cores" className="text-xs text-muted-foreground">{t("dialogs:vms.create.cpuCores")}</Label>
                                 <Input id="virtual-machines-cpu-cores" className="bg-muted/30" value={createForm.cpu} onChange={(e) => setCreateForm((f) => ({ ...f, cpu: e.target.value }))} />

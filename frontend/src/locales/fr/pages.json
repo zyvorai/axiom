@@ -523,7 +523,8 @@
     "system": "Système",
     "osImage": "Image de l'OS",
     "containerRuntime": "Runtime de conteneurs",
-    "conditions": "Conditions"
+    "conditions": "Conditions",
+    "keyRequired": "Un taint nécessite une clé avant de pouvoir être ajouté."
   },
   "onboarding": {
     "title": "Prise en main",

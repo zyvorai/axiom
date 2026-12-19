@@ -70,7 +70,7 @@ function CreateSecretDialog({ open, onOpenChange, onCreated }) {
                     <DialogTitle>{t("dialogs:secrets.create.title")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="secrets-namespace" className="text-xs text-muted-foreground">{t("common:fields.namespace")}</Label>
                             <Input id="secrets-namespace" value={namespace} onChange={(e) => setNamespace(e.target.value)} className="bg-muted/30" />
@@ -437,7 +437,7 @@ export default function Secrets() {
     const remove = async (s) => {
         const ok = await confirm({
             title: t("dialogs:secrets.delete.title", { name: s.name }),
-            description: t("dialogs:secrets.delete.description"),
+            description: t("dialogs:secrets.delete.description", { name: s.name, namespace: s.namespace }),
             confirmLabel: t("common:actions.delete"),
         });
         if (!ok) return;

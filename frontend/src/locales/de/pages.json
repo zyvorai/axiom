@@ -523,7 +523,8 @@
     "system": "System",
     "osImage": "Betriebssystem-Image",
     "containerRuntime": "Container-Runtime",
-    "conditions": "Bedingungen"
+    "conditions": "Bedingungen",
+    "keyRequired": "Ein Taint braucht einen Schlüssel, bevor er hinzugefügt werden kann."
   },
   "onboarding": {
     "title": "Erste Schritte",

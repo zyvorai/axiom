@@ -134,7 +134,22 @@
     "quickActions": "Schnellaktionen",
     "cordonNode": "Knoten {{name}} sperren",
     "uncordonNode": "Knoten {{name}} freigeben",
-    "restartWorkload": "{{name}} neu starten"
+    "restartWorkload": "{{name}} neu starten",
+    "scaleWorkload": "{{name}} skalieren…",
+    "deleteWorkload": "{{name}} löschen…",
+    "copyKubectl": "kubectl-Befehl für {{target}} kopieren",
+    "copiedKubectl": "kubectl-Befehl kopiert",
+    "switchNamespace": "Namespace wechseln",
+    "allNamespaces": "Alle Namespaces",
+    "pinPage": "Diese Seite anheften",
+    "unpinPage": "Seite lösen",
+    "densityCompact": "Kompakte Tabellenzeilen verwenden",
+    "densityComfortable": "Großzügige Tabellenzeilen verwenden",
+    "hints": {
+      "move": "bewegen",
+      "select": "auswählen",
+      "close": "schließen"
+    }
   },
   "shortcuts": {
     "title": "Tastenkürzel",
@@ -155,7 +170,14 @@
       "workloads": "Zu den Workloads",
       "namespaces": "Zu den Namespaces",
       "events": "Zu den Ereignissen",
-      "logs": "Zu den Logs"
+      "logs": "Zu den Logs",
+      "nodes": "Zu Nodes",
+      "jobs": "Zu Jobs & CronJobs",
+      "services": "Zu Services",
+      "configmaps": "Zu ConfigMaps",
+      "secrets": "Zu Secrets",
+      "alerts": "Zu Warnungen",
+      "settings": "Zu Einstellungen"
     }
   },
   "userMenu": {
@@ -209,5 +231,11 @@
       "mem": "Spei.",
       "tileAria": "{{name}}, {{metric}} {{value}}, {{level}}"
     }
+  },
+  "pins": {
+    "pin": "{{name}} an die Navigation anheften",
+    "unpin": "{{name}} von der Navigation lösen",
+    "pinned": "Angeheftet",
+    "recent": "Zuletzt"
   }
 }

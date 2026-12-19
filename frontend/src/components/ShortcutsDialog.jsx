@@ -23,7 +23,7 @@ export default function ShortcutsDialog() {
                     <DialogTitle>{t("nav:shortcuts.title")}</DialogTitle>
                     <DialogDescription>{t("nav:shortcuts.description")}</DialogDescription>
                 </DialogHeader>
-                <div className="space-y-4">
+                <div className="max-h-[60vh] space-y-4 overflow-y-auto pr-1" tabIndex={0} role="region" aria-label={t("nav:shortcuts.title")}>
                     {groups.map((g) => (
                         <section key={g} aria-label={t(`nav:shortcuts.groups.${g}`)}>
                             <h3 className="mb-1.5 text-[11.5px] font-medium uppercase tracking-wide text-ink-3">{t(`nav:shortcuts.groups.${g}`)}</h3>

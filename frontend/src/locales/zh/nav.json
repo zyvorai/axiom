@@ -133,7 +133,22 @@
     "quickActions": "快捷操作",
     "cordonNode": "隔离节点 {{name}}",
     "uncordonNode": "恢复节点 {{name}}",
-    "restartWorkload": "重启 {{name}}"
+    "restartWorkload": "重启 {{name}}",
+    "scaleWorkload": "缩放 {{name}}…",
+    "deleteWorkload": "删除 {{name}}…",
+    "copyKubectl": "复制 {{target}} 的 kubectl 命令",
+    "copiedKubectl": "已复制 kubectl 命令",
+    "switchNamespace": "切换命名空间",
+    "allNamespaces": "所有命名空间",
+    "pinPage": "固定此页面",
+    "unpinPage": "取消固定此页面",
+    "densityCompact": "使用紧凑的表格行",
+    "densityComfortable": "使用宽松的表格行",
+    "hints": {
+      "move": "移动",
+      "select": "选择",
+      "close": "关闭"
+    }
   },
   "shortcuts": {
     "title": "键盘快捷键",
@@ -154,7 +169,14 @@
       "workloads": "转到工作负载",
       "namespaces": "转到 Namespaces",
       "events": "转到事件",
-      "logs": "转到日志"
+      "logs": "转到日志",
+      "nodes": "前往节点",
+      "jobs": "前往作业与定时作业",
+      "services": "前往服务",
+      "configmaps": "前往 ConfigMap",
+      "secrets": "前往 Secret",
+      "alerts": "前往告警",
+      "settings": "前往设置"
     }
   },
   "userMenu": {
@@ -208,5 +230,11 @@
       "mem": "内存",
       "tileAria": "{{name}}，{{metric}} {{value}}，{{level}}"
     }
+  },
+  "pins": {
+    "pin": "将 {{name}} 固定到导航",
+    "unpin": "从导航取消固定 {{name}}",
+    "pinned": "已固定",
+    "recent": "最近"
   }
 }
