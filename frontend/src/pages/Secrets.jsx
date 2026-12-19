@@ -487,7 +487,7 @@ export default function Secrets() {
             />
 
             <GlassCard className="overflow-hidden p-0">
-                <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:secrets.tableAria")}>
+                <div className="tbl-scroll scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:secrets.tableAria")}>
                     <table className="tbl">
                         <thead>
                             <tr>
@@ -536,7 +536,18 @@ export default function Secrets() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={6}>
-                                        <div className="empty"><EmptyState art="key">{t("pages:secrets.empty")}</EmptyState></div>
+                                        <div className="empty"><EmptyState
+                                            art="key"
+                                            action={
+                                                q ? (
+                                                    <button type="button" className="btn btn-line btn-sm" onClick={() => setQ("")}>{t("common:ui.empty.clearSearch")}</button>
+                                                ) : (
+                                                    <button type="button" className="btn btn-fill btn-sm" onClick={() => setCreateOpen(true)}>{t("pages:secrets.create")}</button>
+                                                )
+                                            }
+                                        >
+                                            {t("pages:secrets.empty")}
+                                        </EmptyState></div>
                                     </td>
                                 </tr>
                             )}

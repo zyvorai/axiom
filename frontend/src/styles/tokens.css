@@ -28,6 +28,7 @@
      netra's #6e6e73/#86868b were 3.3-4.7:1 */
   --text-secondary: #515154;
   --text-tertiary: #636366;
+  /* decorative only (dividers, icons, disabled): never body text, it is 1.5:1 on white */
   --text-quaternary: #d2d2d7;
 
   /* lines + fills */

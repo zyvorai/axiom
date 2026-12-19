@@ -22,12 +22,20 @@ const MAP = {
     audit:    { tone: "var(--blue)", label: "audit" },
 };
 
+// Kubernetes reasons that have no translated label: shown as-is, but not in the neutral blue
+const REASON_TONE = {
+    CrashLoopBackOff: "var(--red)", ImagePullBackOff: "var(--red)", ErrImagePull: "var(--red)", OOMKilled: "var(--red)",
+    Evicted: "var(--red)", Error: "var(--red)", CreateContainerConfigError: "var(--red)",
+    Terminating: "var(--orange)", ContainerCreating: "var(--amber)", PodInitializing: "var(--amber)",
+    Succeeded: "var(--green)", Completed: "var(--green)", Active: "var(--green)", Available: "var(--green)",
+};
+
 /** Flat tone-dot pill — see .pill in axiom-shell.css. Known statuses are translated
  * (common:status.<status>); anything else (e.g. a Kubernetes reason) is shown as-is. */
 export default function StatusBadge({ status, className }) {
     const { t } = useTranslation();
     const known = Object.prototype.hasOwnProperty.call(MAP, status) ? MAP[status] : null;
-    const s = known ? { ...known, label: t(`common:status.${status}`) } : { tone: "var(--blue)", label: status };
+    const s = known ? { ...known, label: t(`common:status.${status}`) } : { tone: REASON_TONE[status] || "var(--blue)", label: status };
     return (
         <span className={cn("pill", className)} style={{ "--c": s.tone }}>
             <i aria-hidden="true" />

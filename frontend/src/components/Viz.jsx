@@ -185,10 +185,10 @@ const ART = {
 /**
  * Empty state with a small line illustration. `art`: list | search | shield | backup | cluster |
  * box | network | key | bell | clock | check. Without `title` a short default for the art is used
- * (`common:empty.art.*`); `children` is the specific hint. `compact` shrinks it for table cells and panels.
+ * (`common:empty.art.*`); `children` is the specific hint; `action` is the next step (a button or link). `compact` shrinks it for table cells and panels.
  * The illustration is decorative (aria-hidden); the text carries the meaning.
  */
-export function EmptyState({ art = "list", title, children, className, compact }) {
+export function EmptyState({ art = "list", title, children, className, compact, action }) {
     const id = useId();
     const { t } = useTranslation();
     if (title === undefined) title = t(`common:empty.art.${ART[art] ? art : "list"}`);
@@ -199,6 +199,7 @@ export function EmptyState({ art = "list", title, children, className, compact }
             </svg>
             {title ? <b id={id}>{title}</b> : null}
             {children ? <p>{children}</p> : null}
+            {action ? <div className="ui-empty-action">{action}</div> : null}
         </div>
     );
 }
@@ -332,4 +333,19 @@ export function tallyBy(items, pick) {
     return [...counts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([label, value], i) => ({ key: label, label, value, tone: CATEGORY_TONES[i % CATEGORY_TONES.length] }));
+}
+
+/**
+ * Placeholder rows shown while a list or panel loads (instead of a "Loading…" line or a spinner).
+ * Announced once to assistive technology as a busy region.
+ */
+export function LoadingRows({ rows = 4, className }) {
+    const { t } = useTranslation();
+    return (
+        <div className={cn("ui-loading-rows", className)} role="status" aria-busy="true" aria-label={t("common:states.loading")}>
+            {Array.from({ length: rows }, (_, i) => (
+                <div key={i} className="shimmer" style={{ width: `${92 - ((i * 13) % 35)}%` }} />
+            ))}
+        </div>
+    );
 }

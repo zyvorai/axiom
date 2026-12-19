@@ -591,6 +591,50 @@
   }
 }
 
+/* the cluster chip and the namespace scope live in the menu sheet once the tabs collapse */
+@media (max-width: 1179px) {
+  .bar-r .cluster,
+  .bar-r .ns-switch {
+    display: none;
+  }
+}
+.mnav-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.mnav-scope .ns-switch {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+.mnav-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: var(--hover);
+  white-space: nowrap;
+}
+.mnav-cluster i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.mnav-cluster[data-state="degraded"] i {
+  background: var(--orange);
+}
+.mnav-cluster[data-state="unreachable"] i {
+  background: var(--red);
+}
+
 /* wide enough for the section tabs; narrower, they become the menu button */
 @media (min-width: 1180px) {
   .snav {

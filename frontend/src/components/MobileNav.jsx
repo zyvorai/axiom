@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { NAV } from "@/constants/testIds";
 import { sectionForPath } from "@/constants/navItems";
 import { useNavItems } from "@/lib/useNavItems";
+import { useCluster } from "@/lib/cluster";
+import { ALL_NAMESPACES, useNamespace } from "@/lib/namespace";
 
 /** The phone and tablet navigation: the same sections as the top bar, as a list in a sheet. */
 export default function MobileNav({ onClose }) {
@@ -13,6 +15,9 @@ export default function MobileNav({ onClose }) {
     const { pathname } = useLocation();
     const [openId, setOpenId] = useState(() => sectionForPath(sections.flatMap((s) => s.items.map((i) => ({ ...i, section: s.id }))), pathname));
     const closeRef = useRef(null);
+    const { active } = useCluster();
+    const { namespace, namespaces, setNamespace } = useNamespace();
+    const nsOptions = [...new Set([...namespaces, ...(namespace !== ALL_NAMESPACES ? [namespace] : [])])].sort();
 
     useEffect(() => {
         closeRef.current?.focus();
@@ -23,15 +28,18 @@ export default function MobileNav({ onClose }) {
         return () => document.removeEventListener("keydown", onKey);
     }, [onClose]);
 
-    // picking a page changes the route, which closes the sheet
+    // picking a page changes the route, which closes the sheet (a ref, so changing the namespace
+    // in the sheet re-rendering the top bar with a new onClose does not close it)
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
     const first = useRef(true);
     useEffect(() => {
         if (first.current) {
             first.current = false;
             return;
         }
-        onClose();
-    }, [pathname, onClose]);
+        onCloseRef.current();
+    }, [pathname]);
 
     return (
         <>
@@ -42,6 +50,25 @@ export default function MobileNav({ onClose }) {
                     <button ref={closeRef} type="button" className="ic" aria-label={t("nav:topbar.closeMenu")} onClick={onClose}>
                         <X size={18} aria-hidden="true" />
                     </button>
+                </div>
+                <div className="mnav-scope" data-testid="nav-mobile-scope">
+                    {active && (
+                        <Link to="/fleet" className="mnav-cluster" data-state={active.state || "unknown"}>
+                            <i aria-hidden="true" />
+                            {active.label || active.name}
+                        </Link>
+                    )}
+                    <label className="sr-only" htmlFor="mnav-namespace-select">
+                        {t("nav:topbar.namespace")}
+                    </label>
+                    <select id="mnav-namespace-select" className="ns-switch" value={namespace} onChange={(e) => setNamespace(e.target.value)} title={t("nav:topbar.namespaceScope")}>
+                        <option value={ALL_NAMESPACES}>{t("nav:topbar.allNamespaces")}</option>
+                        {nsOptions.map((n) => (
+                            <option key={n} value={n}>
+                                {n}
+                            </option>
+                        ))}
+                    </select>
                 </div>
                 <nav aria-label={t("nav:topbar.sections")} className="mnav-body">
                     {sections.map((s) => (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import {
     SunMoon,
@@ -14,6 +15,10 @@ import {
     Network,
     Monitor,
     CalendarClock,
+    History,
+    Ban,
+    CheckCircle2,
+    RotateCw,
 } from "lucide-react";
 import {
     CommandDialog,
@@ -31,6 +36,8 @@ import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
 import { NAV_ITEMS, resolveIcon, navLabel } from "@/constants/navItems";
 import { PALETTE } from "@/constants/testIds";
+import { getRecent } from "@/lib/recent";
+import { toastUndo } from "@/lib/undo";
 
 export default function CommandPalette() {
     const [open, setOpen] = useState(false);
@@ -44,12 +51,15 @@ export default function CommandPalette() {
     const [jobs, setJobs] = useState([]);
     const [cronJobs, setCronJobs] = useState([]);
     const [plugins, setPlugins] = useState([]);
+    const [nodes, setNodes] = useState([]);
+    const [recent, setRecent] = useState([]);
+    const { pathname } = useLocation();
     const [loadedResources, setLoadedResources] = useState(false);
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { clusters, activate } = useCluster();
     const { preference, setTheme } = useTheme();
-    const { signOut } = useAuth();
+    const { signOut, isViewer } = useAuth();
 
     useEffect(() => {
         const onKey = (e) => {
@@ -68,6 +78,10 @@ export default function CommandPalette() {
     }, []);
 
     useEffect(() => {
+        if (open) setRecent(getRecent().filter((r) => r.to !== pathname));
+    }, [open, pathname]);
+
+    useEffect(() => {
         if (!open || loadedResources) return;
         setLoadedResources(true);
         Promise.all([
@@ -81,7 +95,9 @@ export default function CommandPalette() {
             api.get("/jobs").catch(() => ({ data: [] })),
             api.get("/cronjobs").catch(() => ({ data: [] })),
             api.get("/plugins").catch(() => ({ data: [] })),
-        ]).then(([p, w, n, cm, sec, svc, vm, j, cj, pl]) => {
+            api.get("/nodes").catch(() => ({ data: [] })),
+        ]).then(([p, w, n, cm, sec, svc, vm, j, cj, pl, nd]) => {
+            setNodes(Array.isArray(nd.data) ? nd.data : []);
             setPods(p.data || []);
             setWorkloads(w.data || []);
             setNamespaces(n.data || []);
@@ -100,6 +116,26 @@ export default function CommandPalette() {
         ...plugins.map((p) => ({ to: `/plugins/${p.name}`, label: p.displayName, icon: resolveIcon(p.icon) })),
     ];
 
+    // The same calls and toasts as the page buttons. Cordon/uncordon and stop/start are cheap to
+    // reverse, so they run at once with an Undo toast; nothing destructive is offered here.
+    const nodeAction = async (name, action) => {
+        const back = action === "cordon" ? "uncordon" : "cordon";
+        try {
+            await api.post(`/nodes/${encodeURIComponent(name)}/${action}`);
+            toastUndo(t(`toasts:nodes.${action}Requested`, { name }), () => api.post(`/nodes/${encodeURIComponent(name)}/${back}`));
+        } catch (e) {
+            toast.error(t(`toasts:nodes.${action}Failed`), { description: e?.response?.data?.error || e.message });
+        }
+    };
+    const restartWorkload = async (w) => {
+        try {
+            await api.post(`/workloads/${w.namespace}/${w.kind}/${encodeURIComponent(w.name)}/restart`);
+            toast.success(t("toasts:workloads.workloadActionRequested", { name: w.name, action: "restart" }));
+        } catch (e) {
+            toast.error(t("toasts:workloads.actionFailed", { action: "restart" }), { description: e?.response?.data?.error || e.message });
+        }
+    };
+
     const run = (fn) => {
         setOpen(false);
         fn();
@@ -110,6 +146,17 @@ export default function CommandPalette() {
             <CommandInput data-testid={PALETTE.input} placeholder={t("nav:palette.placeholder")} />
             <CommandList className="scrollbar-thin">
                 <CommandEmpty>{t("nav:palette.empty")}</CommandEmpty>
+                {recent.length > 0 && (
+                    <CommandGroup heading={t("nav:palette.recent")}>
+                        {recent.map(({ to, label }) => (
+                            <CommandItem key={to} value={`recent ${label} ${to}`} data-testid={PALETTE.item(`recent-${to.slice(1).replace(/\//g, "-")}`)} onSelect={() => run(() => navigate(to))}>
+                                <History className="mr-2 h-4 w-4 text-tone-link" />
+                                {label}
+                                <span className="ml-auto text-xs text-muted-foreground mono">{to}</span>
+                            </CommandItem>
+                        ))}
+                    </CommandGroup>
+                )}
                 <CommandGroup heading={t("nav:palette.navigate")}>
                     {navItems.map(({ to, label, english, icon: Icon }) => (
                         <CommandItem
@@ -278,6 +325,43 @@ export default function CommandPalette() {
                                     <span className="ml-auto text-xs text-muted-foreground">{j.namespace}</span>
                                 </CommandItem>
                             ))}
+                        </CommandGroup>
+                    </>
+                )}
+                {!isViewer && (nodes.length > 0 || workloads.length > 0) && (
+                    <>
+                        <CommandSeparator />
+                        <CommandGroup heading={t("nav:palette.quickActions")}>
+                            {nodes.map((n) => {
+                                const cordoned = n.status === "SchedulingDisabled";
+                                const action = cordoned ? "uncordon" : "cordon";
+                                const Icon = cordoned ? CheckCircle2 : Ban;
+                                return (
+                                    <CommandItem
+                                        key={`node-${n.name}`}
+                                        value={`${action} node ${n.name}`}
+                                        data-testid={PALETTE.item(`${action}-${n.name}`)}
+                                        onSelect={() => run(() => nodeAction(n.name, action))}
+                                    >
+                                        <Icon className="mr-2 h-4 w-4 text-tone-amber" />
+                                        {t(`nav:palette.${action}Node`, { name: n.name })}
+                                    </CommandItem>
+                                );
+                            })}
+                            {workloads
+                                .filter((w) => w.kind !== "CronJob")
+                                .map((w) => (
+                                    <CommandItem
+                                        key={`restart-${w.namespace}/${w.kind}/${w.name}`}
+                                        value={`restart workload ${w.name} ${w.namespace}`}
+                                        data-testid={PALETTE.item(`restart-${w.name}`)}
+                                        onSelect={() => run(() => restartWorkload(w))}
+                                    >
+                                        <RotateCw className="mr-2 h-4 w-4 text-tone-amber" />
+                                        {t("nav:palette.restartWorkload", { name: w.name })}
+                                        <span className="ml-auto text-xs text-muted-foreground">{w.namespace}</span>
+                                    </CommandItem>
+                                ))}
                         </CommandGroup>
                     </>
                 )}

@@ -116,7 +116,7 @@
 }
 .dash-ring-c b {
   font-family: var(--font-hero);
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -196,7 +196,7 @@
 }
 .dash-tile b {
   font-family: var(--font-hero);
-  font-size: clamp(34px, 3.4vw, 46px);
+  font-size: clamp(26px, 1.6vw + 10px, 32px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -250,7 +250,7 @@
 }
 .dash-trend-now b {
   font-family: var(--font-hero);
-  font-size: clamp(34px, 3.4vw, 46px);
+  font-size: clamp(26px, 1.6vw + 10px, 32px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -642,7 +642,7 @@
 }
 .dash-heat-tile small {
   font-size: 11px;
-  color: var(--ink-3);
+  color: var(--ink-2); /* sits on a tinted fill: --ink-3 is 3.8:1 there */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

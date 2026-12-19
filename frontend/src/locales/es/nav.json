@@ -129,7 +129,12 @@
       "system": "Cambiar al tema del sistema"
     },
     "shortcuts": "Atajos de teclado",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "recent": "Recientes",
+    "quickActions": "Acciones rápidas",
+    "cordonNode": "Acordonar nodo {{name}}",
+    "uncordonNode": "Reactivar nodo {{name}}",
+    "restartWorkload": "Reiniciar {{name}}"
   },
   "shortcuts": {
     "title": "Atajos de teclado",

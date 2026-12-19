@@ -3,8 +3,10 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "@/axiom-shell.css";
 import "@/styles/type-scale.css";
+import "@/styles/tables.css";
 import TopBar from "@/components/TopBar";
 import CommandPalette from "@/components/CommandPalette";
+import TableTools from "@/components/TableTools";
 import ShortcutsDialog from "@/components/ShortcutsDialog";
 import { NamespaceProvider } from "@/lib/namespace";
 import { useShortcuts } from "@/lib/shortcuts";
@@ -19,6 +21,7 @@ import { useAuth } from "@/lib/auth";
 import LoadErrorBanner from "@/components/LoadErrorBanner";
 import { clearApiFailures } from "@/lib/apiHealth";
 import { defaultTitle } from "@/lib/pageTitle";
+import { recordPage } from "@/lib/recent";
 import { NAV_ITEMS, navLabel } from "@/constants/navItems";
 
 export default function AppShell() {
@@ -50,6 +53,11 @@ function Shell() {
     useLayoutEffect(() => {
         document.title = defaultTitle(pathname, NAV_ITEMS.map((n) => ({ ...n, label: navLabel(t, n) })));
     }, [pathname, t, i18n.language]);
+    // remember the page for the command palette's Recent group, once its own title has been set
+    useEffect(() => {
+        const id = setTimeout(() => recordPage(pathname, document.title.replace(/ · Axiom$/, "")), 700);
+        return () => clearTimeout(id);
+    }, [pathname]);
     // failures belong to the page that caused them
     useEffect(() => clearApiFailures(), [pathname]);
 
@@ -80,6 +88,7 @@ function Shell() {
                     {t("nav:shell.skipToContent")}
                 </a>
                 <CommandPalette />
+                <TableTools />
                 <ShortcutsDialog />
                 <TopBar />
                     <main className="main" id="main-content" tabIndex={-1} ref={mainRef}>

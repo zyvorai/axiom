@@ -135,9 +135,9 @@ export default function CustomResources() {
                 }
             />
 
-            <div className="grid gap-4 lg:grid-cols-[minmax(360px,36%)_minmax(0,1fr)]">
+            <div className="grid gap-4 xl:grid-cols-[minmax(360px,36%)_minmax(0,1fr)]">
                 <GlassCard className="overflow-hidden p-0">
-                    <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:customResources.tableAria")}>
+                    <div className="tbl-scroll" tabIndex={0} role="region" aria-label={t("pages:customResources.tableAria")}>
                         <table className="tbl">
                             <thead>
                                 <tr>

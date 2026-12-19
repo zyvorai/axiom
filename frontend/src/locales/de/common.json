@@ -139,5 +139,30 @@
   "terminal": {
     "title": "Terminal",
     "output": "Terminalausgabe"
+  },
+  "ui": {
+    "table": {
+      "tools": "Tabellenwerkzeuge",
+      "filter": "Zeilen filtern",
+      "filterPlaceholder": "Filtern…",
+      "count": "{{shown}} von {{total}} Zeilen",
+      "none": "Keine passenden Zeilen",
+      "density": "Zeilendichte",
+      "comfortable": "Komfortabel",
+      "compact": "Kompakt",
+      "rows": "{{total}} Zeilen"
+    },
+    "empty": {
+      "clearSearch": "Suche leeren"
+    },
+    "copy": {
+      "label": "{{what}} kopieren",
+      "done": "{{what}} kopiert"
+    },
+    "undo": {
+      "label": "Rückgängig",
+      "done": "Rückgängig gemacht",
+      "failed": "Rückgängig nicht möglich"
+    }
   }
 }

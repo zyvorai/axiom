@@ -128,7 +128,12 @@
       "system": "切换到跟随系统主题"
     },
     "shortcuts": "键盘快捷键",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "recent": "最近访问",
+    "quickActions": "快捷操作",
+    "cordonNode": "隔离节点 {{name}}",
+    "uncordonNode": "恢复节点 {{name}}",
+    "restartWorkload": "重启 {{name}}"
   },
   "shortcuts": {
     "title": "键盘快捷键",

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "@/lib/api";
+import CopyButton from "@/components/CopyButton";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -115,7 +116,7 @@ export default function Services() {
                                     </td>
                                     <td className="mono">{s.namespace}</td>
                                     <td>{s.type}</td>
-                                    <td className="mono">{s.clusterIP}</td>
+                                    <td className="mono">{s.clusterIP}<CopyButton value={s.clusterIP} what={s.name} /></td>
                                     <td>
                                         <div className="flex flex-wrap gap-1">
                                             {(s.ports || []).map((p, i) => (

@@ -9,7 +9,7 @@
   --fs-table: 13px;
   --fs-small: 12px;
   --fs-title: clamp(22px, 1.4vw + 12px, 28px); /* page title (h1) */
-  --fs-hero: clamp(26px, 2.2vw + 10px, 36px); /* the Overview hero only */
+  --fs-hero: clamp(26px, 0.8vw + 18px, 30px); /* the Overview hero only */
   --fs-section: 18px; /* section heading (h2 outside cards) */
   --fs-card: 15px; /* card heading */
   --fs-metric: clamp(22px, 1.6vw + 8px, 30px); /* big numbers in tiles */
@@ -125,4 +125,9 @@
 .ax .page .tbl thead th {
   padding: 9px 14px;
   font-size: 11px;
+}
+
+/* the six-up metric strips (Fleet, Overview) use the same metric size as every other tile */
+.ax .stats.c6 .stat.media b {
+  font-size: var(--fs-metric);
 }

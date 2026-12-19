@@ -49,7 +49,7 @@ function sevTone(sev) {
 function SevCounts({ c, label }) {
     const { t } = useTranslation();
     const total = SEV.reduce((n, [k]) => n + (c?.[k] || 0), 0);
-    if (!total) return <span className="text-ink-4" aria-label={t("pages:security.countsNone", { label })}>—</span>;
+    if (!total) return <span className="text-ink-3" aria-label={t("pages:security.countsNone", { label })}>—</span>;
     return (
         <span className="flex flex-wrap gap-1" aria-label={t("pages:security.countsList", { label, list: SEV.filter(([k]) => c[k]).map(([k, , countKey]) => t(countKey, { n: c[k] })).join(", ") })}>
             {SEV.filter(([k]) => c[k] > 0).map(([k, tone, , pillKey]) => (
@@ -64,7 +64,7 @@ function SevCounts({ c, label }) {
 function PolicyCounts({ c }) {
     const { t } = useTranslation();
     const interesting = POLICY.filter(([k]) => k !== "pass" && c?.[k] > 0);
-    if (interesting.length === 0) return c?.pass ? <SevPill tone="green">{t("pages:security.policyCount.pass", { n: c.pass })}</SevPill> : <span className="text-ink-4">—</span>;
+    if (interesting.length === 0) return c?.pass ? <SevPill tone="green">{t("pages:security.policyCount.pass", { n: c.pass })}</SevPill> : <span className="text-ink-3">—</span>;
     return (
         <span className="flex flex-wrap gap-1">
             {interesting.map(([k, tone, countKey]) => (

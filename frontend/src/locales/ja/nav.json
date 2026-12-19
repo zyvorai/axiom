@@ -128,7 +128,12 @@
       "system": "テーマをシステムに切り替え"
     },
     "shortcuts": "キーボードショートカット",
-    "signOut": "サインアウト"
+    "signOut": "サインアウト",
+    "recent": "最近",
+    "quickActions": "クイックアクション",
+    "cordonNode": "ノード {{name}} を cordon",
+    "uncordonNode": "ノード {{name}} を uncordon",
+    "restartWorkload": "{{name}} を再起動"
   },
   "shortcuts": {
     "title": "キーボードショートカット",

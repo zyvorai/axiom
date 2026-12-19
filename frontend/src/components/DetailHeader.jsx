@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import CopyButton from "@/components/CopyButton";
 import { usePageTitle } from "@/lib/pageTitle";
 
 // Flat detail-page header — see .detail-head in axiom-shell.css. Bigger
@@ -15,6 +16,7 @@ export default function DetailHeader({ eyebrow, name, meta, action, className })
                     {eyebrow && <div className="eyebrow">{eyebrow}</div>}
                     <h1 className="name" title={name}>
                         {name}
+                        {typeof name === "string" && <CopyButton value={name} what={name} />}
                     </h1>
                     {meta && <div className="meta">{meta}</div>}
                 </div>

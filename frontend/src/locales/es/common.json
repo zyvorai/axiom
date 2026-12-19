@@ -139,5 +139,30 @@
   "terminal": {
     "title": "Terminal",
     "output": "Salida del terminal"
+  },
+  "ui": {
+    "table": {
+      "tools": "Herramientas de tabla",
+      "filter": "Filtrar filas",
+      "filterPlaceholder": "Filtrar…",
+      "count": "{{shown}} de {{total}} filas",
+      "none": "Ninguna fila coincide",
+      "density": "Densidad de filas",
+      "comfortable": "Cómoda",
+      "compact": "Compacta",
+      "rows": "{{total}} filas"
+    },
+    "empty": {
+      "clearSearch": "Borrar búsqueda"
+    },
+    "copy": {
+      "label": "Copiar {{what}}",
+      "done": "{{what}} copiado"
+    },
+    "undo": {
+      "label": "Deshacer",
+      "done": "Deshecho",
+      "failed": "No se pudo deshacer"
+    }
   }
 }

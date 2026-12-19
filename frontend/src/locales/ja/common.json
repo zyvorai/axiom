@@ -136,5 +136,30 @@
   "terminal": {
     "title": "ターミナル",
     "output": "ターミナル出力"
+  },
+  "ui": {
+    "table": {
+      "tools": "テーブルツール",
+      "filter": "行を絞り込む",
+      "filterPlaceholder": "絞り込み…",
+      "count": "{{total}} 行中 {{shown}} 行",
+      "none": "一致する行はありません",
+      "density": "行の密度",
+      "comfortable": "標準",
+      "compact": "コンパクト",
+      "rows": "{{total}} 行"
+    },
+    "empty": {
+      "clearSearch": "検索をクリア"
+    },
+    "copy": {
+      "label": "{{what}} をコピー",
+      "done": "{{what}} をコピーしました"
+    },
+    "undo": {
+      "label": "元に戻す",
+      "done": "元に戻しました",
+      "failed": "元に戻せませんでした"
+    }
   }
 }

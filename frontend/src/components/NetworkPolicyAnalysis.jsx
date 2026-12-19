@@ -49,7 +49,7 @@ function AllowList({ title, isolated, allows }) {
                                 <span className="text-ink-3"> {t("pages:networkPolicy.toNamespaces", { list: a.namespaces.join(", ") })}</span>
                             )}
                             <span className="mono text-ink-3"> · {a.ports.join(", ")}</span>
-                            <small className="block text-ink-4">{t("pages:networkPolicy.policy", { name: a.policy })}</small>
+                            <small className="block text-ink-3">{t("pages:networkPolicy.policy", { name: a.policy })}</small>
                         </li>
                     ))}
                 </ul>
