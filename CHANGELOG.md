@@ -4,6 +4,11 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Top-bar navigation, no sidebar.** Pages are now reached from section tabs in the top bar (Cluster, Workloads, Network, Storage, Config, Observe, Admin, plus Extensions when plugins are installed). Each tab opens a full-width panel with the section's pages (icon, name, one-line hint, a few sub-links such as Ops → Helm / GitOps / Audit / Cost, and the live alert count); it opens on hover or click and closes on Escape, a click outside or picking a page, and the current section is marked. Below 1180px the tabs become a menu button with a section list. The sidebar, its collapse setting and the "toggle sidebar" button are removed; every route is unchanged. Breadcrumbs now sit at the top of the page.
+- **Compact type scale.** Body text is 14px, tables 13px, page titles 22-28px and the Overview hero and tile numbers are smaller, with tighter table rows. The sizes are tokens in `frontend/src/styles/type-scale.css`.
+
 ## [0.16.1] - 2026-12-19
 
 ### Fixed

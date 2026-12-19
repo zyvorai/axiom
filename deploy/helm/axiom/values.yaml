@@ -16,7 +16,7 @@ replicaCount: 1
 # For HA set replicaCount: 2 (or more) AND auth.sessionSecret to a stable
 # random value so OIDC/SAML sessions validate on every replica.
 
-# Sets AXIOM_CLUSTER_NAME (the label shown in the sidebar cluster switcher
+# Sets AXIOM_CLUSTER_NAME (the label shown in the top-bar cluster chip
 # and Settings -> Clusters). Defaults to "in-cluster" if left blank.
 clusterName: ""
 

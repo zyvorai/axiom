@@ -2,12 +2,13 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "@/axiom-shell.css";
-import Sidebar from "@/components/Sidebar";
+import "@/styles/type-scale.css";
 import TopBar from "@/components/TopBar";
 import CommandPalette from "@/components/CommandPalette";
 import ShortcutsDialog from "@/components/ShortcutsDialog";
 import { NamespaceProvider } from "@/lib/namespace";
 import { useShortcuts } from "@/lib/shortcuts";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ViewerBanner from "@/components/ViewerBanner";
 import { ConfirmProvider } from "@/components/ConfirmDialog";
 import { AiAssistantProvider } from "@/components/AiAssistantDrawer";
@@ -19,9 +20,6 @@ import LoadErrorBanner from "@/components/LoadErrorBanner";
 import { clearApiFailures } from "@/lib/apiHealth";
 import { defaultTitle } from "@/lib/pageTitle";
 import { NAV_ITEMS, navLabel } from "@/constants/navItems";
-import { loadSidebarCollapsed, saveSidebarCollapsed } from "@/lib/sidebar";
-
-const MOBILE_BREAKPOINT = 900;
 
 export default function AppShell() {
     return (
@@ -38,8 +36,6 @@ function Shell() {
     // refuses everything except enrolment, so show only the enrolment screen.
     const mfaGated = !!(user?.mfa?.required && !user.mfa.enrolled);
     useShortcuts();
-    const [collapsed, setCollapsed] = useState(loadSidebarCollapsed);
-    const [mobileOpen, setMobileOpen] = useState(false);
     const mainRef = useRef(null);
     const { pathname } = useLocation();
     const firstRender = useRef(true);
@@ -58,7 +54,7 @@ function Shell() {
     useEffect(() => clearApiFailures(), [pathname]);
 
     // SPA navigation doesn't move focus, so keyboard/screen-reader users are left on the
-    // sidebar link they activated. After a route change, move focus to <main> (not on the
+    // navigation link they activated. After a route change, move focus to <main> (not on the
     // initial load, and only when nothing inside the page already took it).
     useEffect(() => {
         if (firstRender.current) {
@@ -68,21 +64,6 @@ function Shell() {
         const main = mainRef.current;
         if (main && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
     }, [pathname]);
-
-    const toggleCollapsed = () => {
-        setCollapsed((v) => {
-            saveSidebarCollapsed(!v);
-            return !v;
-        });
-    };
-
-    const handleToggleSidebar = () => {
-        if (window.innerWidth < MOBILE_BREAKPOINT) {
-            setMobileOpen((v) => !v);
-        } else {
-            toggleCollapsed();
-        }
-    };
 
     return (
         <ConfirmProvider>
@@ -100,15 +81,9 @@ function Shell() {
                 </a>
                 <CommandPalette />
                 <ShortcutsDialog />
-                <TopBar onToggleSidebar={handleToggleSidebar} />
-                <div className="frame">
-                    <Sidebar
-                        collapsed={collapsed}
-                        onToggleCollapsed={toggleCollapsed}
-                        mobileOpen={mobileOpen}
-                        onCloseMobile={() => setMobileOpen(false)}
-                    />
+                <TopBar />
                     <main className="main" id="main-content" tabIndex={-1} ref={mainRef}>
+                        <Breadcrumbs />
                         <ViewerBanner />
                         <LoadErrorBanner onRetry={retry} />
                         <ErrorBoundary resetKey={`${pathname}:${retryKey}`} onRetry={retry}>
@@ -125,7 +100,6 @@ function Shell() {
                         </Suspense>
                         </ErrorBoundary>
                     </main>
-                </div>
             </div>
             </AiAssistantProvider>
         </ConfirmProvider>

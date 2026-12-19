@@ -14,7 +14,7 @@ Secret inventory — create typed secrets, add keys, delete.
 
 - Route: `/secrets`
 - Detail: `/secrets/{namespace}/{name}`
-- Nav: **Sidebar → Secrets**
+- Nav: **Top bar → Secrets**
 
 ## Operate from the console (UX)
 

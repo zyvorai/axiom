@@ -13,7 +13,7 @@ Alert inventory and webhook-driven notifications.
 ## How to get there
 
 - Route: `/alerts`
-- Nav: **Sidebar → Alerts**
+- Nav: **Top bar → Alerts**
 
 ## Operate from the console (UX)
 

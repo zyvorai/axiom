@@ -23,7 +23,7 @@ Sign in to the Axiom console — local Basic auth, SSO (OIDC/SAML), or lab demo 
 4. Or enter operator credentials from Secret `zyvor-axiom-auth` / `AXIOM_USERNAME`+`AXIOM_PASSWORD`.
 5. When SSO is configured, use the OIDC/SAML buttons (public client + PKCE) on the first screen instead.
 6. **Empty / fail:** Sign in failed toast → check credentials / SSO redirect URI `/api/v1/auth/oidc/callback`; health: `curl -k https://<host>:30590/api/v1/health`.
-7. **Success:** Redirect to **Overview**; cluster switcher and sidebar appear.
+7. **Success:** Redirect to **Overview**; the top bar appears.
 
 Console: `https://<host>:30590/` (NodePort HTTPS; override with `AXIOM_NODE_PORT`). Local demo: `http://<host>:5090` when `AXIOM_MODE=demo`. Never publish lab IPs — use `<host>`.
 

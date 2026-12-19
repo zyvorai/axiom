@@ -14,7 +14,7 @@ Kubernetes Service inventory and endpoints overview.
 
 - Route: `/services`
 - Detail: `/services/{namespace}/{name}`
-- Nav: **Sidebar → Services**
+- Nav: **Top bar → Services**
 
 ## Operate from the console (UX)
 

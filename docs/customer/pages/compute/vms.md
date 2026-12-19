@@ -13,7 +13,7 @@ KubeVirt VM inventory and day-2 actions in the Axiom console.
 ## How to get there
 
 - Route: `/vms`
-- Nav: **Sidebar → Virtual Machines**
+- Nav: **Top bar → Virtual Machines**
 
 ## Operate from the console (UX)
 

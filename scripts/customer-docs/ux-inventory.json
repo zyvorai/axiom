@@ -14,14 +14,14 @@
         "Or enter operator credentials from Secret `zyvor-axiom-auth` / `AXIOM_USERNAME`+`AXIOM_PASSWORD`.",
         "When SSO is configured, use the OIDC/SAML buttons (public client + PKCE) on the first screen instead.",
         "**Empty / fail:** Sign in failed toast \u2192 check credentials / SSO redirect URI `/api/v1/auth/oidc/callback`; health: `curl -k https://<host>:30590/api/v1/health`.",
-        "**Success:** Redirect to **Overview**; cluster switcher and sidebar appear."
+        "**Success:** Redirect to **Overview**; the top bar appears."
       ]
     },
     {
       "path": "/getting-started",
       "label": "Getting Started",
       "category": "CONSOLE",
-      "nav": "Sidebar \u2192 Getting Started",
+      "nav": "Top bar \u2192 Getting Started",
       "purpose": "Live setup checklist \u2014 integration status and first tasks after sign-in.",
       "operate": [
         "Open `/getting-started` after first login.",
@@ -35,12 +35,12 @@
       "path": "/overview",
       "label": "Overview",
       "category": "CONSOLE",
-      "nav": "Sidebar \u2192 Overview (default after login)",
+      "nav": "Top bar \u2192 Overview (default after login)",
       "purpose": "Cluster pulse \u2014 capacity metrics, activity, and shortcuts into day-2 centers.",
       "operate": [
         "Land on `/overview` after sign-in (or click Overview).",
         "Confirm cluster name/metrics and recent activity load.",
-        "Use the sidebar cluster switcher when multiple clusters are configured (demo mode ships three).",
+        "Use the top-bar cluster chip when multiple clusters are configured (demo mode ships three).",
         "Jump to Nodes / Workloads / Alerts from shortcuts or \u2318K.",
         "**Empty / fail:** Metrics blank \u2192 API unreachable or wrong activated cluster; re-login.",
         "**Success:** Cluster headline + cards match `kubectl` reality (or demo fixtures)."
@@ -50,7 +50,7 @@
       "path": "/nodes",
       "label": "Nodes",
       "category": "CLUSTER",
-      "nav": "Sidebar \u2192 Nodes",
+      "nav": "Top bar \u2192 Nodes",
       "purpose": "Kubernetes node inventory \u2014 Ready state, capacity, and entry into node detail.",
       "operate": [
         "Open `/nodes` and wait for the table.",
@@ -78,7 +78,7 @@
       "path": "/workloads",
       "label": "Workloads",
       "category": "WORKLOADS",
-      "nav": "Sidebar \u2192 Workloads",
+      "nav": "Top bar \u2192 Workloads",
       "purpose": "Deployments, StatefulSets, DaemonSets \u2014 scale, restart, seal, rollout, and Run workload wizard.",
       "operate": [
         "Open `/workloads`.",
@@ -107,7 +107,7 @@
       "path": "/jobs",
       "label": "Jobs & CronJobs",
       "category": "WORKLOADS",
-      "nav": "Sidebar \u2192 Jobs & CronJobs",
+      "nav": "Top bar \u2192 Jobs & CronJobs",
       "purpose": "Batch Jobs and CronJobs \u2014 trigger runs, inspect status, delete.",
       "operate": [
         "Open `/jobs`.",
@@ -121,7 +121,7 @@
       "path": "/pods",
       "label": "Pods",
       "category": "WORKLOADS",
-      "nav": "Sidebar \u2192 Pods",
+      "nav": "Top bar \u2192 Pods",
       "purpose": "Pod inventory across namespaces \u2014 phase, restarts, entry into pod detail.",
       "operate": [
         "Open `/pods`; filter by namespace/status.",
@@ -150,7 +150,7 @@
       "path": "/platform-intents",
       "label": "Platform Intents",
       "category": "WORKLOADS",
-      "nav": "Sidebar \u2192 Platform Intents",
+      "nav": "Top bar \u2192 Platform Intents",
       "purpose": "Intent-driven placement / platform requests surfaced in the console.",
       "operate": [
         "Open `/platform-intents`.",
@@ -163,7 +163,7 @@
       "path": "/networking",
       "label": "Networking \u00b7 Cilium",
       "category": "NETWORKING",
-      "nav": "Sidebar \u2192 Networking \u00b7 Cilium",
+      "nav": "Top bar \u2192 Networking \u00b7 Cilium",
       "purpose": "Service graph, NetworkPolicies, and live PacketWolf flows when configured.",
       "operate": [
         "Open `/networking`.",
@@ -178,7 +178,7 @@
       "path": "/services",
       "label": "Services",
       "category": "NETWORKING",
-      "nav": "Sidebar \u2192 Services",
+      "nav": "Top bar \u2192 Services",
       "purpose": "Kubernetes Service inventory and endpoints overview.",
       "operate": [
         "Open `/services`; filter by namespace.",
@@ -191,7 +191,7 @@
       "path": "/ingresses",
       "label": "Ingresses",
       "category": "NETWORKING",
-      "nav": "Sidebar \u2192 Ingresses",
+      "nav": "Top bar \u2192 Ingresses",
       "purpose": "Ingress and Gateway API exposure inventory.",
       "operate": [
         "Open `/ingresses`.",
@@ -204,7 +204,7 @@
       "path": "/namespaces",
       "label": "Namespaces",
       "category": "CLUSTER",
-      "nav": "Sidebar \u2192 Namespaces",
+      "nav": "Top bar \u2192 Namespaces",
       "purpose": "Namespace inventory \u2014 create and delete tenancy boundaries.",
       "operate": [
         "Open `/namespaces`.",
@@ -217,7 +217,7 @@
       "path": "/vms",
       "label": "Virtual Machines",
       "category": "COMPUTE",
-      "nav": "Sidebar \u2192 Virtual Machines",
+      "nav": "Top bar \u2192 Virtual Machines",
       "purpose": "KubeVirt VM inventory and day-2 actions in the Axiom console.",
       "operate": [
         "Open `/vms`.",
@@ -231,7 +231,7 @@
       "path": "/storage",
       "label": "Storage",
       "category": "STORAGE",
-      "nav": "Sidebar \u2192 Storage",
+      "nav": "Top bar \u2192 Storage",
       "purpose": "PVC / storage class intelligence for the connected cluster.",
       "operate": [
         "Open `/storage`.",
@@ -245,7 +245,7 @@
       "path": "/atlas",
       "label": "Atlas",
       "category": "STORAGE",
-      "nav": "Sidebar \u2192 Atlas",
+      "nav": "Top bar \u2192 Atlas",
       "purpose": "Atlas storage control-plane panel \u2014 backends, pools, volumes, buckets, policies.",
       "operate": [
         "Wire Atlas under **Settings \u2192 Integrations** (URL + token) or deploy with `--with-atlas`.",
@@ -259,7 +259,7 @@
       "path": "/logs",
       "label": "Pod Logs",
       "category": "OBSERVE",
-      "nav": "Sidebar \u2192 Pod Logs",
+      "nav": "Top bar \u2192 Pod Logs",
       "purpose": "Stream and inspect pod/container logs from the console.",
       "operate": [
         "Open `/logs`.",
@@ -273,7 +273,7 @@
       "path": "/events",
       "label": "Events",
       "category": "OBSERVE",
-      "nav": "Sidebar \u2192 Events",
+      "nav": "Top bar \u2192 Events",
       "purpose": "Kubernetes warning/normal events stream for triage.",
       "operate": [
         "Open `/events`.",
@@ -286,7 +286,7 @@
       "path": "/configmaps",
       "label": "ConfigMaps",
       "category": "CONFIG",
-      "nav": "Sidebar \u2192 ConfigMaps",
+      "nav": "Top bar \u2192 ConfigMaps",
       "purpose": "ConfigMap inventory \u2014 create, edit keys, delete.",
       "operate": [
         "Open `/configmaps`.",
@@ -299,7 +299,7 @@
       "path": "/secrets",
       "label": "Secrets",
       "category": "CONFIG",
-      "nav": "Sidebar \u2192 Secrets",
+      "nav": "Top bar \u2192 Secrets",
       "purpose": "Secret inventory \u2014 create typed secrets, add keys, delete.",
       "operate": [
         "Open `/secrets`.",
@@ -312,7 +312,7 @@
       "path": "/quotas",
       "label": "Quotas & Limits",
       "category": "CONFIG",
-      "nav": "Sidebar \u2192 Quotas & Limits",
+      "nav": "Top bar \u2192 Quotas & Limits",
       "purpose": "ResourceQuotas, LimitRanges, PDBs, PriorityClasses.",
       "operate": [
         "Open `/quotas`.",
@@ -326,7 +326,7 @@
       "path": "/autoscaling",
       "label": "Autoscaling",
       "category": "WORKLOADS",
-      "nav": "Sidebar \u2192 Autoscaling",
+      "nav": "Top bar \u2192 Autoscaling",
       "purpose": "Horizontal Pod Autoscalers \u2014 create and delete.",
       "operate": [
         "Open `/autoscaling`.",
@@ -340,7 +340,7 @@
       "path": "/custom-resources",
       "label": "Custom Resources",
       "category": "CLUSTER",
-      "nav": "Sidebar \u2192 Custom Resources",
+      "nav": "Top bar \u2192 Custom Resources",
       "purpose": "Browse CRD kinds and list custom resource instances.",
       "operate": [
         "Open `/custom-resources`.",
@@ -353,7 +353,7 @@
       "path": "/backups",
       "label": "Backups",
       "category": "PROTECT",
-      "nav": "Sidebar \u2192 Backups",
+      "nav": "Top bar \u2192 Backups",
       "purpose": "Volume snapshots, Velero backups, and schedules.",
       "operate": [
         "Open `/backups`.",
@@ -367,7 +367,7 @@
       "path": "/alerts",
       "label": "Alerts",
       "category": "OBSERVE",
-      "nav": "Sidebar \u2192 Alerts",
+      "nav": "Top bar \u2192 Alerts",
       "purpose": "Alert inventory and webhook-driven notifications.",
       "operate": [
         "Open `/alerts`.",
@@ -380,7 +380,7 @@
       "path": "/ops",
       "label": "Ops hub",
       "category": "ADMIN",
-      "nav": "Sidebar \u2192 Ops (`/ops` or `/ops/:tab`)",
+      "nav": "Top bar \u2192 Ops (`/ops` or `/ops/:tab`)",
       "purpose": "Day-2 ops tabs \u2014 GitOps/Helm/RBAC/Identity and related operator tools.",
       "operate": [
         "Open `/ops` and switch tabs as labeled in the UI.",
@@ -394,7 +394,7 @@
       "path": "/users",
       "label": "Users",
       "category": "ADMIN",
-      "nav": "Sidebar \u2192 Users",
+      "nav": "Top bar \u2192 Users",
       "purpose": "Local user accounts with admin or viewer roles.",
       "operate": [
         "Open `/users` (admin).",
@@ -407,7 +407,7 @@
       "path": "/settings",
       "label": "Settings",
       "category": "ADMIN",
-      "nav": "Sidebar \u2192 Settings",
+      "nav": "Top bar \u2192 Settings",
       "purpose": "Integrations, clusters, theme, and console configuration.",
       "operate": [
         "Open `/settings`.",

@@ -67,7 +67,7 @@ async function signInAs(page, user, pass) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(pass);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+  await expect(page.getByTestId("global-nav")).toBeVisible();
 }
 
 test.describe("fleet health", () => {
@@ -140,7 +140,7 @@ test.describe("fleet health", () => {
       // before navigating, or the reload and our goto race each other.
       await expect(page.getByTestId("fleet-cluster-ap-south-1")).toContainText("active");
       await page.goto("/overview");
-      const chip = page.locator('a.cluster[data-testid="cluster-switcher"]'); // the top-bar chip (the sidebar switcher shares the test id)
+      const chip = page.locator('a.cluster[data-testid="cluster-switcher"]'); // the top-bar chip
       await expect(chip).toHaveAttribute("data-state", "unreachable");
       await expect(chip).toHaveAttribute("title", /connection refused/);
     });

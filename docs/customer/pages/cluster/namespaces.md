@@ -14,7 +14,7 @@ Namespace inventory — create and delete tenancy boundaries. Click a namespace 
 
 - Route: `/namespaces`
 - Detail: `/namespaces/{name}`
-- Nav: **Sidebar → Namespaces**
+- Nav: **Top bar → Namespaces**
 
 ## Operate from the console (UX)
 

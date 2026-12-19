@@ -1,0 +1,128 @@
+/*
+ * Compact type scale (apple.com-dense, console not billboard). The sizes are
+ * the tokens below; the rules after them apply the tokens to the shell,
+ * page heads, tiles, cards and tables in one place. Loaded last, scoped under
+ * `.ax` so it wins over the per-page sheets regardless of import order.
+ */
+.ax {
+  --fs-body: 14px;
+  --fs-table: 13px;
+  --fs-small: 12px;
+  --fs-title: clamp(22px, 1.4vw + 12px, 28px); /* page title (h1) */
+  --fs-hero: clamp(26px, 2.2vw + 10px, 36px); /* the Overview hero only */
+  --fs-section: 18px; /* section heading (h2 outside cards) */
+  --fs-card: 15px; /* card heading */
+  --fs-metric: clamp(22px, 1.6vw + 8px, 30px); /* big numbers in tiles */
+  --ui-row-pad: 10px; /* rows of the shared table component */
+  --row-pad: 9px; /* table row padding (comfortable); 6px in dense mode */
+  --lh-body: 1.45;
+
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.ax .head {
+  margin-bottom: 22px;
+  padding: 12px 0 4px;
+}
+.ax .head::before,
+.ax .hero::before {
+  height: 160px;
+}
+.ax .head h1 {
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.ax .head p {
+  font-size: var(--fs-body);
+  margin-top: 6px;
+  max-width: 72ch;
+  line-height: var(--lh-body);
+}
+.ax .head .eyebrow {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+.ax .page {
+  padding-top: 20px;
+}
+
+.ax .dash-hero h1 {
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+}
+.ax .dash-hero p.lede {
+  font-size: 15px;
+  margin-top: 10px;
+}
+.ax .dash-sec {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+.ax .dash-sec-h h2,
+.ax .section-h h2 {
+  font-size: var(--fs-section);
+  font-weight: 600;
+}
+.ax .dash-sec-h p,
+.ax .section-h p {
+  font-size: 13px;
+}
+.ax .dash-tile b,
+.ax .stat b,
+.ax .stat.media b {
+  font-size: var(--fs-metric);
+  line-height: 1.05;
+}
+.ax .stat.compact b {
+  font-size: 18px;
+}
+.ax .stat.compact b.mono {
+  font-size: 15px;
+}
+.ax .stat {
+  padding: 16px 18px;
+}
+.ax .dash-tile > span,
+.ax .stat > span {
+  font-size: var(--fs-table);
+}
+.ax .hero.hero-media h1 {
+  font-size: var(--fs-hero);
+}
+.ax .hero.hero-media p {
+  font-size: 15px;
+}
+.ax .detail-head .name {
+  font-size: clamp(20px, 1.6vw + 8px, 26px);
+}
+.ax .card h2 {
+  font-size: var(--fs-card);
+}
+.ax .card .lead {
+  font-size: var(--fs-table);
+}
+
+/* tables: 13px, tighter rows, header stays visible while a long list scrolls */
+.ax .tbl {
+  font-size: var(--fs-table);
+}
+.ax .tbl th {
+  font-size: 11.5px;
+  padding: 0 12px 8px;
+}
+.ax .tbl td {
+  padding: var(--row-pad) 12px;
+  line-height: 1.35;
+}
+.ax .ui-table tbody td {
+  font-size: var(--fs-table);
+}
+.ax .page .tbl {
+  font-size: var(--fs-table);
+}
+.ax .page .tbl thead th {
+  padding: 9px 14px;
+  font-size: 11px;
+}

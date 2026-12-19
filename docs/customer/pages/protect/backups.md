@@ -13,7 +13,7 @@ Volume snapshots, Velero backups, and schedules.
 ## How to get there
 
 - Route: `/backups`
-- Nav: **Sidebar → Backups**
+- Nav: **Top bar → Backups**
 
 ## Operate from the console (UX)
 

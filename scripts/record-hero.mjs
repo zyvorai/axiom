@@ -15,7 +15,7 @@ await page.getByPlaceholder("Username").fill("demo");
 await page.getByRole("button", { name: "Continue", exact: true }).click();
 await page.getByPlaceholder("Password").fill("demo");
 await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-await page.getByTestId("sidebar-nav").waitFor();
+await page.getByTestId("global-nav").waitFor();
 await page.waitForTimeout(1200);
 // hide the demo-instance setup nag so the clip shows the product, not the empty-config state
 await page.evaluate(() => { for (const el of document.querySelectorAll("*")) { if (el.children.length < 4 && /Setup for this instance/.test(el.textContent || "") && el.textContent.length < 120) { let n = el; while (n.parentElement && n.parentElement.textContent.length < 120) n = n.parentElement; n.style.display = "none"; } } });
@@ -27,7 +27,7 @@ await page.waitForTimeout(500);
 await page.keyboard.type("checkout", { delay: 110 });
 await page.waitForTimeout(1500);
 await page.keyboard.press("Escape");
-const nav = (n) => page.getByTestId("sidebar-nav").getByRole("link", { name: n }).first().click();
+const nav = (n) => page.getByTestId("global-nav").getByRole("link", { name: n }).first().click();
 await nav("Workloads");  await page.waitForTimeout(1900);
 await nav("Fleet");      await page.waitForTimeout(1900);
 await nav("Timeline");   await page.waitForTimeout(1800);

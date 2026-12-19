@@ -13,7 +13,7 @@ Day-2 ops tabs — GitOps/Helm/RBAC/Identity and related operator tools.
 ## How to get there
 
 - Route: `/ops`
-- Nav: **Sidebar → Ops (`/ops` or `/ops/:tab`)**
+- Nav: **Top bar → Ops (`/ops` or `/ops/:tab`)**
 
 ## Operate from the console (UX)
 

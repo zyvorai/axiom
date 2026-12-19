@@ -6,9 +6,9 @@ Axiom is a Go API with an embedded React SPA. Production talks to k3s/Kubernetes
 
 | Element | Job |
 |---------|-----|
-| Sidebar | NAV_ITEMS — Getting Started through Settings |
+| Top-bar sections | NAV_ITEMS — Getting Started through Settings |
 | Cluster switcher | `GET/POST /api/v1/clusters…/activate` |
-| Command palette | ⌘K / Ctrl+K — same route list as the sidebar |
+| Command palette | ⌘K / Ctrl+K — same route list as the top bar |
 | Top bar / user menu | Session, theme, sign out |
 | Toasts | Mutation results (create/scale/delete) |
 

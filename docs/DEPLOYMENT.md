@@ -72,7 +72,7 @@ kubectl apply -f deploy/k8s/nodeport.yaml   # lab NodePort 30590
 
 For least privilege, replace the ClusterRole with namespace-scoped Roles where your operating model permits it.
 
-Optionally set `AXIOM_CLUSTER_NAME` on the Deployment to label the single connected cluster shown in the sidebar switcher and Settings → Clusters (defaults to `in-cluster` — see [ARCHITECTURE.md](ARCHITECTURE.md#multi-cluster-switchableprovider)).
+Optionally set `AXIOM_CLUSTER_NAME` on the Deployment to label the single connected cluster shown in the top bar and Settings → Clusters (defaults to `in-cluster` — see [ARCHITECTURE.md](ARCHITECTURE.md#multi-cluster-switchableprovider)).
 
 To map OIDC group membership to Axiom roles, also set `AXIOM_OIDC_ADMIN_GROUP` and/or `AXIOM_OIDC_VIEWER_GROUP` (and `AXIOM_OIDC_GROUPS_CLAIM` if your IdP doesn't use the claim name `groups`) — leave both unset and every OIDC login stays admin, unchanged from the default.
 

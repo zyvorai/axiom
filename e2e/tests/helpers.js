@@ -18,7 +18,36 @@ async function signIn(page) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+  await expect(page.getByTestId("global-nav")).toBeVisible();
+}
+
+// The top-bar section each page lives under (frontend/src/constants/navItems.js).
+const NAV_SECTION = {
+  overview: "cluster", "getting-started": "cluster", fleet: "cluster", nodes: "cluster", namespaces: "cluster",
+  workloads: "workloads", pods: "workloads", jobs: "workloads", autoscaling: "workloads", "platform-intents": "workloads", vms: "workloads",
+  networking: "network", services: "network", ingresses: "network",
+  storage: "storage", atlas: "storage", backups: "storage",
+  configmaps: "config", secrets: "config", quotas: "config", "custom-resources": "config",
+  logs: "observe", events: "observe", timeline: "observe", "health-check": "observe", alerts: "observe", ops: "observe", security: "observe",
+  users: "admin", settings: "admin",
+};
+
+// Opens the navigation (the section panel in the top bar; the menu sheet on a phone) and returns
+// the link to page `key`, e.g. await (await navLink(page, "nodes")).click().
+async function navLink(page, key) {
+  const section = NAV_SECTION[key];
+  const menu = page.getByTestId("nav-menu-button");
+  if (await menu.isVisible()) {
+    if (!(await page.getByTestId("nav-mobile").isVisible())) await menu.click();
+  }
+  const tab = page.getByTestId(`nav-section-${section}`);
+  if ((await tab.getAttribute("aria-expanded")) !== "true") await tab.click();
+  return page.getByTestId(`nav-link-${key}`);
+}
+
+// Goes to a page through the navigation, the way a person does.
+async function gotoNav(page, key) {
+  await (await navLink(page, key)).click();
 }
 
 // Records every non-GET /api/ request and its response status, plus console
@@ -89,4 +118,4 @@ async function toastText(page, re) {
   await expect(page.locator("[data-sonner-toast]").filter({ hasText: re }).first()).toBeVisible();
 }
 
-module.exports = { signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, USERNAME, PASSWORD };
+module.exports = { navLink, gotoNav, signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, USERNAME, PASSWORD };

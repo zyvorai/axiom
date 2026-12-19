@@ -13,7 +13,7 @@ Kubernetes node inventory — Ready state, capacity, and entry into node detail.
 ## How to get there
 
 - Route: `/nodes`
-- Nav: **Sidebar → Nodes**
+- Nav: **Top bar → Nodes**
 
 ## Operate from the console (UX)
 

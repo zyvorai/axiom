@@ -81,7 +81,7 @@ helm install axiom deploy/helm/axiom \
 `your-ca-cert-secret` must already exist as a `kubernetes.io/tls` Secret in
 the `axiom-system` namespace (or whatever you set `namespace` to).
 
-**Naming the cluster** shown in Axiom's sidebar switcher:
+**Naming the cluster** shown in Axiom's top bar:
 
 ```bash
 --set clusterName=production-east

@@ -2,7 +2,7 @@
 
 Playwright tests that replace manual Chrome-based verification with
 something that runs unattended. Deliberately narrow: login, core
-navigation (sidebar + command palette), and the health/metrics
+navigation (top-bar sections + command palette), and the health/metrics
 endpoints — not a full regression suite for every page.
 
 ## Run locally

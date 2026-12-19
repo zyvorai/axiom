@@ -4,7 +4,7 @@
 // against a *demo-mode* server — every test creates its own uniquely-named
 // resources and cleans up after itself. See e2e/README.md.
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, waitMutation, confirmDialog, toastText } = require("./helpers");
+const { signIn, track, apiGet, waitMutation, confirmDialog, toastText, gotoNav } = require("./helpers");
 
 const uid = () => Math.random().toString(36).slice(2, 8);
 
@@ -16,7 +16,7 @@ test("namespaces: create, appears in list and API, delete", async ({ page }) => 
   const t = track(page);
   const name = `e2e-ns-${uid()}`;
 
-  await page.getByTestId("nav-link-namespaces").click();
+  await gotoNav(page, "namespaces");
   await page.getByRole("button", { name: "Create namespace" }).first().click();
   const dlg = page.getByRole("dialog");
   await dlg.getByPlaceholder("tenant-b").fill(name);

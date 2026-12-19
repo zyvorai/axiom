@@ -13,7 +13,7 @@ Browse CRD kinds and list custom resource instances.
 ## How to get there
 
 - Route: `/custom-resources`
-- Nav: **Sidebar → Custom Resources**
+- Nav: **Top bar → Custom Resources**
 
 ## Operate from the console (UX)
 

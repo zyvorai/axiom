@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Search, Command, Zap, PanelLeft, Sun, Moon, Monitor } from "lucide-react";
+import { useState } from "react";
+import { Search, Command, Zap, Menu, Sun, Moon, Monitor } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { NAV, NS_SELECT } from "@/constants/testIds";
@@ -9,10 +10,12 @@ import { ALL_NAMESPACES, useNamespace } from "@/lib/namespace";
 import NotificationInbox from "@/components/NotificationInbox";
 import UserMenu from "@/components/UserMenu";
 import AxiomMark from "@/components/AxiomMark";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import SectionNav from "@/components/SectionNav";
+import MobileNav from "@/components/MobileNav";
 
-export default function TopBar({ onToggleSidebar }) {
+export default function TopBar() {
     const { t } = useTranslation();
+    const [menuOpen, setMenuOpen] = useState(false);
     const { preference, setTheme } = useTheme();
     const themeLabel = t(`nav:theme.${["light", "dark", "system"].includes(preference) ? preference : "dark"}`);
     const { active, clusters } = useCluster();
@@ -23,9 +26,17 @@ export default function TopBar({ onToggleSidebar }) {
     const openPalette = () => window.dispatchEvent(new Event("axiom:palette"));
 
     return (
-        <header className="bar">
-            <button type="button" className="ic" onClick={onToggleSidebar} aria-label={t("nav:topbar.toggleSidebar")}>
-                <PanelLeft size={17} />
+        <>
+        <header className="bar" data-testid={NAV.bar}>
+            <button
+                type="button"
+                className="ic bar-menu"
+                data-testid={NAV.menuButton}
+                onClick={() => setMenuOpen(true)}
+                aria-label={t("nav:topbar.menu")}
+                aria-expanded={menuOpen}
+            >
+                <Menu size={18} />
             </button>
 
             <Link to="/overview" className="brand" aria-label={t("nav:topbar.home")}>
@@ -35,6 +46,9 @@ export default function TopBar({ onToggleSidebar }) {
                 </span>
             </Link>
 
+            <SectionNav />
+
+            <div className="bar-r">
             {active && (
                 <Link
                     to={clusters.length > 1 ? "/fleet" : "/settings#clusters"}
@@ -76,9 +90,6 @@ export default function TopBar({ onToggleSidebar }) {
                 ))}
             </select>
 
-            <Breadcrumbs />
-
-            <div className="bar-r">
                 <button type="button" data-testid={NAV.search} onClick={openPalette} className="search" title={t("nav:topbar.searchTitle")}>
                     <Search size={14} />
                     <span className="hidden sm:inline">{t("nav:topbar.search")}</span>
@@ -116,6 +127,10 @@ export default function TopBar({ onToggleSidebar }) {
 
                 <UserMenu />
             </div>
+
         </header>
+        {/* outside the header: its backdrop-filter would make a position:fixed sheet relative to the 48px bar */}
+        {menuOpen && <MobileNav onClose={() => setMenuOpen(false)} />}
+        </>
     );
 }

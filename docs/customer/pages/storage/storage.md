@@ -13,7 +13,7 @@ PVC / storage class intelligence for the connected cluster.
 ## How to get there
 
 - Route: `/storage`
-- Nav: **Sidebar → Storage**
+- Nav: **Top bar → Storage**
 
 ## Operate from the console (UX)
 

@@ -68,7 +68,7 @@ async function signInAs(page, user, pass) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(pass);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("sidebar-nav")).toBeVisible();
+  await expect(page.getByTestId("global-nav")).toBeVisible();
 }
 
 

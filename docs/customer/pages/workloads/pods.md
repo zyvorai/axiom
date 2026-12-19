@@ -13,7 +13,7 @@ Pod inventory across namespaces — phase, restarts, entry into pod detail.
 ## How to get there
 
 - Route: `/pods`
-- Nav: **Sidebar → Pods**
+- Nav: **Top bar → Pods**
 
 ## Operate from the console (UX)
 

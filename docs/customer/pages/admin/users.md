@@ -13,7 +13,7 @@ Local user accounts with admin or viewer roles.
 ## How to get there
 
 - Route: `/users`
-- Nav: **Sidebar → Users**
+- Nav: **Top bar → Users**
 
 ## Operate from the console (UX)
 

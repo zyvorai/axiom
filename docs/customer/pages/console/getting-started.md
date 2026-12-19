@@ -13,7 +13,7 @@ Live setup checklist — integration status and first tasks after sign-in.
 ## How to get there
 
 - Route: `/getting-started`
-- Nav: **Sidebar → Getting Started**
+- Nav: **Top bar → Getting Started**
 
 ## Operate from the console (UX)
 

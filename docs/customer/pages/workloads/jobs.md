@@ -13,7 +13,7 @@ Batch Jobs and CronJobs — trigger runs, inspect status, delete.
 ## How to get there
 
 - Route: `/jobs`
-- Nav: **Sidebar → Jobs & CronJobs**
+- Nav: **Top bar → Jobs & CronJobs**
 
 ## Operate from the console (UX)
 

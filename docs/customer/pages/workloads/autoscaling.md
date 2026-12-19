@@ -13,7 +13,7 @@ Horizontal Pod Autoscalers — create and delete.
 ## How to get there
 
 - Route: `/autoscaling`
-- Nav: **Sidebar → Autoscaling**
+- Nav: **Top bar → Autoscaling**
 
 ## Operate from the console (UX)
 

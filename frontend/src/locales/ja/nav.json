@@ -1,14 +1,4 @@
 {
-  "groups": {
-    "Core": "コア",
-    "Cluster": "クラスター",
-    "Network": "ネットワーク",
-    "Storage": "ストレージ",
-    "Config": "構成",
-    "Observe": "監視",
-    "Admin": "管理",
-    "Extensions": "拡張機能"
-  },
   "items": {
     "getting-started": "はじめに",
     "overview": "概要",
@@ -41,13 +31,52 @@
     "users": "ユーザー",
     "settings": "設定"
   },
-  "sidebar": {
-    "expand": "サイドバーを展開",
-    "collapse": "サイドバーを折りたたむ",
-    "collapseShort": "折りたたむ"
+  "sections": {
+    "cluster": "クラスター",
+    "workloads": "ワークロード",
+    "network": "ネットワーク",
+    "storage": "ストレージ",
+    "config": "構成",
+    "observe": "監視",
+    "admin": "管理",
+    "extensions": "拡張機能"
+  },
+  "hints": {
+    "overview": "クラスターの状態と変更点",
+    "getting-started": "最初のワークロードへの近道",
+    "fleet": "接続中のクラスターを一覧",
+    "nodes": "Node ごとの容量、状態、Pod",
+    "namespaces": "プロジェクト、クォータ、ワークロード",
+    "workloads": "Deployment、StatefulSet、DaemonSet",
+    "pods": "状態、再起動、リソース使用量",
+    "jobs": "一度きり、またはスケジュール実行",
+    "autoscaling": "CPU、メモリ、独自メトリクスでスケール",
+    "platform-intents": "必要なものを記述し、マニフェストを適用",
+    "vms": "コンテナと並べて仮想マシンを管理",
+    "networking": "フロー、ポリシー、Cilium の状態",
+    "services": "クラスター IP、ポート、エンドポイント",
+    "ingresses": "外部から Service へのルート",
+    "storage": "ボリューム、クレーム、ストレージクラス",
+    "atlas": "Ceph、NFS、ZFS のボリューム",
+    "backups": "復元ポイントと Velero スケジュール",
+    "configmaps": "ワークロードが読み取る設定",
+    "secrets": "認証情報、トークン、証明書",
+    "quotas": "Namespace ごとのリソース上限",
+    "custom-resources": "CRD とそのオブジェクトを参照",
+    "logs": "ライブと最近のコンテナーログ",
+    "events": "クラスターからの報告",
+    "timeline": "リソースごとの変更を時系列で",
+    "health-check": "問題を見つけて対処方法を確認",
+    "alerts": "対応が必要な警告",
+    "ops": "Helm、GitOps、エージェント、監査、コスト",
+    "security": "脆弱性とセキュリティ態勢レポート",
+    "users": "アカウントとロール",
+    "settings": "クラスター、外観、連携"
+  },
+  "subLinks": {
+    "clusters": "クラスター"
   },
   "topbar": {
-    "toggleSidebar": "サイドバーの切り替え",
     "home": "Axiom ホーム",
     "byZyvor": "by Zyvor",
     "namespace": "Namespace",
@@ -61,7 +90,11 @@
     "toggleTheme": "テーマの切り替え（現在: {{theme}}）",
     "themeTitle": "テーマ: {{theme}}",
     "clusterState": "{{name}}: {{state}}",
-    "clusterStateError": "{{name}}: {{state}} — {{error}}"
+    "clusterStateError": "{{name}}: {{state}} — {{error}}",
+    "menu": "メニュー",
+    "closeMenu": "メニューを閉じる",
+    "sections": "セクション",
+    "sectionPages": "{{section}}のページ"
   },
   "theme": {
     "light": "ライト",
@@ -129,10 +162,6 @@
   },
   "breadcrumbs": {
     "clusters": "クラスター"
-  },
-  "clusterSwitcher": {
-    "title": "設定でクラスターを開く",
-    "label": "クラスター"
   },
   "dash": {
     "readyAria": "ノード、Pod、VM の {{pct}}% が準備完了です",
