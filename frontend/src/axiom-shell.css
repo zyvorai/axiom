@@ -1608,10 +1608,19 @@
   .ns-switch {
     max-width: 96px;
   }
+  /* dot-only pill: the name stays in aria-label; the full name is on Fleet/Settings */
   .cluster {
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cluster-label {
+    display: none;
+  }
+  .cluster i {
+    width: 8px;
+    height: 8px;
   }
   .search {
     min-width: 0;
@@ -1661,4 +1670,32 @@
   content: "";
   position: absolute;
   inset: -9px;
+}
+
+/* six-tile summary row (Fleet): 6 across on wide screens, then 3, 2, 1 — never an orphan wrap */
+.stats.c6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.stats.c6 .stat.media {
+  padding: 22px 20px 20px;
+}
+.stats.c6 .stat.media b {
+  font-size: clamp(30px, 2.8vw, 40px);
+  white-space: nowrap;
+}
+@media (max-width: 1200px) {
+  .stats.c6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .stats.c6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats.c6 .stat.media {
+    padding: 16px 16px 14px;
+  }
+  .stats.c6 .stat.media b {
+    font-size: 30px;
+  }
 }

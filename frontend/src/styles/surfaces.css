@@ -425,8 +425,17 @@
 @keyframes ui-slide {
   from {
     opacity: 0.4;
-    translate: 28px 0;
+    translate: var(--ui-slide-from, 28px 0);
   }
+}
+.ui-sheet[data-side="left"] {
+  --ui-slide-from: -28px 0;
+}
+.ui-sheet[data-side="top"] {
+  --ui-slide-from: 0 -28px;
+}
+.ui-sheet[data-side="bottom"] {
+  --ui-slide-from: 0 28px;
 }
 
 /* ── tabs / badge / inputs refinements ── */
