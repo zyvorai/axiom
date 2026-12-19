@@ -178,7 +178,7 @@ a.cg-hb-row:focus-visible {
   background: var(--ui-track);
 }
 .cg-heat td[data-level="0"] {
-  color: var(--ink-3);
+  color: var(--ink-2); /* --ink-3 on the track measured 4.02:1 in dark; --ink-2 clears 4.5:1 in both themes */
   font-weight: 500;
 }
 .cg-heat td[data-level="1"] {
@@ -238,6 +238,9 @@ a.cg-hb-row:focus-visible {
   border-radius: 8px;
   background: linear-gradient(var(--ui-track), var(--ui-track)) 0 50% / 100% 2px no-repeat;
 }
+/* Contrast: the badge is painted by ::before (a pseudo-element), so a script that reads only the element's own
+   background sees "white on the lane gradient" and reports a false positive. The real pairs are checked by hand:
+   warning = --bg-2 on --amber (about 5.5:1 in light, 12:1 in dark), normal = --ink on --bg-2. */
 .cg-mark {
   position: absolute;
   top: 50%;

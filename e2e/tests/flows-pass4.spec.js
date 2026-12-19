@@ -106,7 +106,7 @@ test.describe("table density in Settings", () => {
 });
 
 test.describe("copy buttons", () => {
-  test("pod node, IP and image; node address; workload image; kubectl; virtctl", async ({ page }) => {
+  test("pod node and IP; node address; workload image; kubectl; virtctl", async ({ page }) => {
     await page.goto("/pods/commerce/checkout-01");
     const head = page.locator(".detail-head");
     await expect(head).toContainText("checkout-01");
@@ -114,7 +114,7 @@ test.describe("copy buttons", () => {
     await expect(head.getByRole("button", { name: /^Copy node name/ })).toBeVisible();
     await expect(head.getByRole("button", { name: "Copy pod IP" })).toBeVisible();
     await expect(head.getByRole("button", { name: "Copy kubectl command" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Copy image reference" }).first()).toBeVisible();
+    // (the per-container image button sits in the spec card, which only a live cluster's manifest fills; demo pods have none)
 
     await page.goto("/nodes/axiom-01");
     await page.locator(".detail-head").hover();
@@ -125,7 +125,7 @@ test.describe("copy buttons", () => {
     await expect(page.locator(".detail-head").getByRole("button", { name: "Copy image reference" })).toBeVisible();
 
     await page.goto("/vms/default/edge-api-vm");
-    await page.getByRole("tab", { name: /console/i }).click();
+    await page.locator(".detail-head").getByRole("button", { name: /console/i }).click();
     await expect(page.getByRole("button", { name: "Copy virtctl command" })).toBeVisible();
   });
 });
@@ -169,9 +169,23 @@ test.describe("mobile menu sheet", () => {
     await expect(opener).toBeFocused();
   });
 
+  test("collapsing the section that holds the tab stop leaves exactly one tab stop", async ({ page }) => {
+    await page.getByTestId("nav-menu-button").click();
+    const sheet = page.getByTestId("nav-mobile");
+    const section = page.getByTestId("nav-mobile-section-cluster");
+    if ((await section.getAttribute("aria-expanded")) !== "true") await section.click();
+    await page.getByTestId("nav-link-nodes").focus();
+    // collapse without moving focus (a mouse click in Safari does the same)
+    await section.evaluate((el) => /** @type {HTMLElement} */ (el).click());
+    await expect(section).toHaveAttribute("aria-expanded", "false");
+    await expect(sheet.locator("[data-mnav-item][tabindex='0']")).toHaveCount(1);
+    await expect(section).toHaveAttribute("tabindex", "0");
+  });
+
   test("Enter on a link navigates and closes the sheet", async ({ page }) => {
     await page.getByTestId("nav-menu-button").click();
-    await page.getByTestId("nav-mobile-section-cluster").click();
+    const section = page.getByTestId("nav-mobile-section-cluster");
+    if ((await section.getAttribute("aria-expanded")) !== "true") await section.click();
     const link = page.getByTestId("nav-link-nodes");
     await link.focus();
     await page.keyboard.press("Enter");
@@ -259,9 +273,12 @@ test.describe("edit labels and annotations", () => {
     expect(bad.status).toBe(400);
     const badVal = await apiSend(page, "PATCH", "/nodes/axiom-02/metadata", { labels: { set: { team: "has space" } } });
     expect(badVal.status).toBe(400);
-    const audit = await apiGet(page, "/audit");
-    const entry = (audit.data?.entries || audit.data || []).find?.((a) => a.action === "metadata.patch" && a.target === "Node/axiom-02");
-    if (entry) expect(entry.detail).not.toContain("spaces, ünïcode");
+    const audit = await apiGet(page, "/audit"); // GET /api/v1/audit answers a bare array, newest first
+    expect(Array.isArray(audit.data)).toBe(true);
+    const entry = audit.data.find((a) => a.action === "metadata.patch" && a.target === "Node/axiom-02");
+    expect(entry).toBeTruthy();
+    expect(entry.detail).toContain(key);
+    expect(entry.detail).not.toContain("spaces, ünïcode");
   });
 
   test("a namespace can be edited too, and the system label is shown locked", async ({ page }) => {

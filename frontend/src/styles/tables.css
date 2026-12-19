@@ -53,6 +53,26 @@
 .ax .tt-bar:not(:has(.tt-filter)) .tt-count {
   margin-left: 0;
 }
+/* a narrow card: the toolbar wraps instead of being clipped by the card (320px phones) */
+@media (max-width: 639px) {
+  .ax .tt-bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+  .ax .tt-filter {
+    flex: 1 1 100%;
+  }
+  .ax .tt-count {
+    margin-right: 0;
+  }
+  .ax .tt-bar .tt-cols,
+  .ax .tt-bar .tt-density {
+    margin-left: auto;
+  }
+  .ax .tt-cols + .tt-density {
+    margin-left: 0;
+  }
+}
 .ax .tt-density {
   margin-left: auto;
   padding: 2px;
@@ -136,6 +156,14 @@
   .ax .tbl td:last-child,
   .ax .ui-table td:last-child {
     white-space: normal;
+  }
+  .ax .tbl td:last-child > .flex,
+  .ax .ui-table td:last-child > .flex {
+    flex-wrap: wrap;
+  }
+  .ax .card select,
+  .ax .card .select {
+    max-width: 100%;
   }
   /* the VM clone/export/restore lists are 12-column grids: one column on a phone */
   .ax .vm-row {

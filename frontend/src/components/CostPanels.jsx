@@ -382,7 +382,7 @@ export function CostRightsizing() {
         <div className="card p-0" data-testid={T.rightsizing}>
             <div className="panel-h flex flex-wrap items-center justify-between gap-2">
                 <span>{t("pages:costPanels.rightsizing")}</span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                     <select aria-label={t("pages:costPanels.showFilter")} className="select" value={filter} onChange={(e) => setFilter(e.target.value)}>
                         <option value="actionable">{t("pages:costPanels.needsAttention")}</option>
                         <option value="all">{t("pages:costPanels.allContainers")}</option>

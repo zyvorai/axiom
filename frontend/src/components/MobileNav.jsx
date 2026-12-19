@@ -97,7 +97,12 @@ export default function MobileNav({ onClose }) {
     // the stop defaults to the current page's link, else the first section button
     const here = sections.flatMap((x) => x.items).find((i) => pathname === i.to || pathname.startsWith(`${i.to}/`));
     const hereOpen = here && sections.find((x) => x.id === openId)?.items.includes(here);
-    const tabStop = stop ?? (hereOpen ? `l:${here.key}` : `s:${sections[0]?.id}`);
+    // The stop must name an item that is rendered: collapsing a section removes its links, so a stop
+    // on one of them falls back to that section's button (else the first), never to "no tab stop".
+    const rendered = new Set(sections.flatMap((x) => [`s:${x.id}`, ...(x.id === openId ? x.items.map((i) => `l:${i.key}`) : [])]));
+    const wanted = stop ?? (hereOpen ? `l:${here.key}` : `s:${sections[0]?.id}`);
+    const parentOf = sections.find((x) => x.items.some((i) => `l:${i.key}` === wanted));
+    const tabStop = rendered.has(wanted) ? wanted : parentOf && rendered.has(`s:${parentOf.id}`) ? `s:${parentOf.id}` : `s:${sections[0]?.id}`;
 
     return (
         <>
