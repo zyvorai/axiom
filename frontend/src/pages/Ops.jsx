@@ -713,7 +713,7 @@ function AuditTab() {
 
     return (
         <div className="stack">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
                 <div className="relative flex-1 min-w-[220px]">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
                     <Input
@@ -1335,7 +1335,7 @@ function AcceleratorsTab() {
     const waste = rep.waste || [];
     return (
         <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="card p-4">
                     <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.status")}</div>
                     <div className="mt-1 flex items-center gap-2">

@@ -85,22 +85,22 @@ export default function RecentChanges({ namespace, workload, at, className }) {
                 <div
                     key={`${c.time}-${i}`}
                     data-testid={RECENT_CHANGES.row(i)}
-                    className="grid grid-cols-12 items-center gap-3 border-b border-border px-4 py-3 last:border-none"
+                    className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 gap-y-1.5 border-b md:grid-cols-12 md:gap-3 border-border px-4 py-3 last:border-none"
                 >
-                    <div className="col-span-2 mono text-xs text-muted-foreground" title={formatDate(c.time)}>
+                    <div className="mono text-xs text-muted-foreground md:col-span-2" title={formatDate(c.time)}>
                         {relTime(c.time)}
                     </div>
-                    <div className="col-span-2">
+                    <div className="md:col-span-2">
                         <span className="pill" style={{ "--c": SOURCE_TONES[c.source] || "var(--ink-3)" }}>
                             <i aria-hidden="true" />
                             {t(`pages:recentChanges.sources.${c.source}`, { defaultValue: c.source })}
                         </span>
                     </div>
-                    <div className="col-span-7 text-sm text-foreground">
+                    <div className="col-span-3 row-start-2 text-sm text-foreground md:col-span-7 md:row-start-auto">
                         {c.summary}
                         {c.actor && <span className="text-xs text-muted-foreground"> · {t("pages:workloadTimeline.by", { actor: c.actor })}</span>}
                     </div>
-                    <div className="col-span-1 text-right mono text-xs text-muted-foreground" title={t("pages:recentChanges.relevance")} data-testid={RECENT_CHANGES.score(i)}>
+                    <div className="col-start-3 row-start-1 text-right mono text-xs md:col-span-1 md:col-start-auto md:row-start-auto text-muted-foreground" title={t("pages:recentChanges.relevance")} data-testid={RECENT_CHANGES.score(i)}>
                         {c.score}
                     </div>
                 </div>

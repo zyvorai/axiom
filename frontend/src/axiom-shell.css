@@ -631,6 +631,9 @@
   gap: 10px;
   align-items: center;
   flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
   padding-bottom: 4px;
 }
 .tools {
@@ -977,6 +980,15 @@
   flex: none;
   padding-top: 2px;
 }
+@media (max-width: 640px) {
+  .check {
+    flex-wrap: wrap;
+  }
+  .check .act {
+    flex-basis: 100%;
+    padding-left: 50px;
+  }
+}
 .progress-row {
   display: flex;
   align-items: center;
@@ -1163,6 +1175,18 @@
 }
 .page > .card + .section-h {
   margin-top: 40px;
+}
+/* a stat row directly beside a card (Health check) needs the same gap */
+.page > .card + .stats,
+.page > .stats + .card {
+  margin-top: 20px;
+}
+/* phones: table cards scroll sideways instead of clipping their columns */
+@media (max-width: 640px) {
+  .page .card.overflow-hidden,
+  .page .card.p-0 {
+    overflow-x: auto;
+  }
 }
 
 /* panel header — title row inside a padded-0 card/table wrapper */
