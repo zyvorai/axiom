@@ -1,8 +1,9 @@
 import { useEffect, useId, useState } from "react";
-import { ShieldAlert, ShieldCheck, Bug, ClipboardCheck, ScrollText } from "lucide-react";
+import { ShieldCheck, Bug, ClipboardCheck, ScrollText } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
+import { EmptyState, RingGauge, StatusBar, SummaryCard } from "@/components/Viz";
 import PageHeader from "@/components/PageHeader";
 import SecurityImages from "@/components/SecurityImages";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -315,7 +316,7 @@ export default function Security() {
             {data && !data.available && (
                 <GlassCard data-testid={SECURITY.empty}>
                     <div className="empty">
-                        <ShieldAlert className="mx-auto mb-2" size={22} aria-hidden="true" />
+                        <EmptyState art="shield" />
                         <b>{t("pages:security.noReports")}</b>
                         <p className="mx-auto mt-1 max-w-[640px] text-[13px] text-ink-3" data-testid={SECURITY.installHint}>
                             {data.installHint}
@@ -338,6 +339,30 @@ export default function Security() {
                         <Stat icon={ClipboardCheck} tone="amber" id="misconfig" value={data.misconfigurations.critical + data.misconfigurations.high} label={t("pages:security.stats.misconfig")} />
                         <Stat icon={ShieldCheck} tone="red" id="policy-fail" value={data.policy.fail} label={t("pages:security.stats.policyFail")} />
                     </div>
+                    {(() => {
+                        const v = data.vulnerabilities;
+                        const total = (v.critical || 0) + (v.high || 0) + (v.medium || 0) + (v.low || 0);
+                        if (total === 0) return null;
+                        const serious = (v.critical || 0) + (v.high || 0);
+                        return (
+                            <SummaryCard
+                                className="mt-3.5"
+                                ring={<RingGauge value={serious} max={total} size={72} stroke={7} tone={serious / total > 0.3 ? "red" : serious / total > 0.1 ? "amber" : "green"} label={serious} caption={t("pages:viz.high")} ariaLabel={t("pages:viz.gauge", { label: `${t("pages:viz.critical")} + ${t("pages:viz.high")}`, value: serious, max: total })} />}
+                                title={t("pages:viz.securityTitle")}
+                                lead={t("pages:viz.securityLead", { count: total })}
+                            >
+                                <StatusBar
+                                    thin
+                                    segments={[
+                                        { key: "critical", label: t("pages:viz.critical"), value: v.critical || 0, tone: "red" },
+                                        { key: "high", label: t("pages:viz.high"), value: v.high || 0, tone: "orange" },
+                                        { key: "medium", label: t("pages:viz.medium"), value: v.medium || 0, tone: "amber" },
+                                        { key: "low", label: t("pages:viz.low"), value: v.low || 0, tone: "blue" },
+                                    ]}
+                                />
+                            </SummaryCard>
+                        );
+                    })()}
                     <div className="mt-3 flex flex-wrap gap-2 text-[12.5px] text-ink-3">
                         {data.sources.map((s) => (
                             <span key={s.name} data-testid={SECURITY.source(s.group)} className="flex items-center gap-1.5">

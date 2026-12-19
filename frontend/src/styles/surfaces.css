@@ -1,0 +1,444 @@
+/*
+ * Shared surfaces — tables, badges, empty states, dialogs, small data graphics.
+ * apple.com-lite: airy rows, hairline dividers, translucent sticky heads,
+ * 16px card containers. Imported by the components that use it (not main.jsx),
+ * so the shell/login stylesheets stay untouched. Colours come from tokens.css
+ * only (var(--…) / color-mix over them); new tokens here are prefixed --ui-*.
+ */
+:root {
+  --ui-radius: var(--radius-lg);
+  --ui-row-pad: 15px;
+  --ui-head-bg: color-mix(in srgb, var(--bg-2) 78%, transparent);
+  --ui-row-hover: color-mix(in srgb, var(--ink) 4%, transparent);
+  --ui-row-focus: color-mix(in srgb, var(--blue-btn) 9%, transparent);
+  --ui-hair: color-mix(in srgb, var(--line) 62%, transparent);
+  --ui-track: color-mix(in srgb, var(--ink) 9%, transparent);
+  --ui-glass: color-mix(in srgb, var(--bg-2) 82%, transparent);
+  --ui-lift: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 14px 34px -18px color-mix(in srgb, var(--ink) 28%, transparent);
+  --ui-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+/* ── cards that hold tables: 16px, airy ── */
+.page .card.p-0,
+.page .card.overflow-hidden {
+  border-radius: var(--ui-radius);
+}
+.page .card.p-0::after {
+  display: none;
+}
+
+/* ── .tbl (classic tables) ── */
+.page .tbl {
+  font-size: 13.5px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.page .tbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 14px;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--ui-head-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--ui-hair);
+  white-space: nowrap;
+}
+.page .tbl td {
+  padding: var(--ui-row-pad) 14px;
+  border-bottom: 1px solid var(--ui-hair);
+  transition: background 0.18s var(--ease-apple);
+}
+.page .tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+.page .tbl tbody tr:hover td {
+  background: var(--ui-row-hover);
+}
+.page .tbl tbody tr:focus-within td {
+  background: var(--ui-row-focus);
+}
+.page .tbl td:first-child,
+.page .tbl th:first-child {
+  padding-left: 22px;
+}
+.page .tbl td:last-child,
+.page .tbl th:last-child {
+  padding-right: 22px;
+}
+.page .tbl td.name a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--blue), var(--blue)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s var(--ease-apple), color 0.2s var(--ease-apple);
+}
+.page .tbl td.name a:hover {
+  color: var(--blue);
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+
+/* ── shadcn Table (Workloads et al.) ── */
+.ui-table-wrap {
+  position: relative;
+  width: 100%;
+  overflow: auto;
+  border-radius: var(--ui-radius);
+}
+.ui-table-wrap:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: -2px;
+}
+.ui-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: auto;
+  padding: 12px 14px;
+  color: var(--ink-3);
+  background: var(--ui-head-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+}
+.ui-table thead tr,
+.ui-table tbody tr {
+  border-color: var(--ui-hair);
+}
+.ui-table tbody td {
+  padding: var(--ui-row-pad) 14px;
+}
+.ui-table tbody tr {
+  transition: background 0.18s var(--ease-apple);
+}
+.ui-table tbody tr:hover {
+  background: var(--ui-row-hover);
+}
+.ui-table tbody tr:focus-within {
+  background: var(--ui-row-focus);
+}
+.ui-table tr > :first-child {
+  padding-left: 22px;
+}
+.ui-table tr > :last-child {
+  padding-right: 22px;
+}
+
+/* ── pills ── */
+.pill {
+  height: 24px;
+  padding: 0 11px 0 9px;
+  gap: 7px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--c, var(--ink-3)) 12%, var(--bg-3));
+  color: color-mix(in srgb, var(--c, var(--ink-3)) 78%, var(--ink));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--ink-3)) 22%, transparent) inset;
+}
+.pill i {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--ink-3)) 20%, transparent);
+}
+.pill.soft {
+  background: none;
+  color: var(--ink-3);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pill i {
+    transition: box-shadow 0.3s var(--ease-apple);
+  }
+  tr:hover .pill i {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--ink-3)) 26%, transparent);
+  }
+}
+
+/* ── empty states ── */
+.empty {
+  padding: 56px 24px 52px;
+  line-height: 1.5;
+}
+.empty-icon {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  background: var(--bg-3);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--ink) 3.5%, transparent), 0 0 0 17px color-mix(in srgb, var(--ink) 2%, transparent);
+}
+.ui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.ui-empty svg {
+  width: 148px;
+  height: auto;
+  margin-bottom: 10px;
+  color: var(--ink-4);
+  overflow: visible;
+}
+.ui-empty .ui-art-accent {
+  color: var(--blue-btn);
+}
+.ui-empty .ui-art-fill {
+  fill: var(--bg-3);
+}
+.ui-empty b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ui-empty p {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-empty svg .ui-art-float {
+    animation: ui-float 5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes ui-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ── data graphics ── */
+.ui-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.ui-ring svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.ui-ring .ui-ring-track {
+  stroke: var(--ui-track);
+}
+.ui-ring .ui-ring-arc {
+  stroke: var(--c, var(--blue-btn));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s var(--ease-apple);
+}
+.ui-ring .ui-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ui-ring .ui-ring-label b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ui-ring .ui-ring-label small {
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.ui-bar {
+  display: flex;
+  height: 8px;
+  width: 100%;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--ui-track);
+}
+.ui-bar > i {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: var(--c, var(--blue-btn));
+  border-radius: var(--radius-pill);
+  transition: width 0.7s var(--ease-apple);
+}
+.ui-bar.single {
+  display: block;
+}
+.ui-bar.single > i {
+  min-width: 0;
+}
+.ui-bar.thin {
+  height: 5px;
+}
+.ui-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.ui-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.ui-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.ui-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+}
+.page > * + .ui-summary {
+  margin-top: 14px;
+}
+.ui-summary > .grow {
+  flex: 1;
+  min-width: 0;
+}
+.ui-summary h2 {
+  font-size: 15px;
+}
+.ui-summary .lead {
+  margin-top: 2px;
+}
+.ui-cell-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 96px;
+}
+.ui-cell-bar .ui-bar {
+  height: 5px;
+  flex: 1;
+  min-width: 44px;
+}
+.ui-cell-bar span {
+  font-variant-numeric: tabular-nums;
+}
+.ui-gauges {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+.ui-gauge-cap {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* hover lift on tiles/stats */
+@media (prefers-reduced-motion: no-preference) {
+  .page .tile,
+  .page .stat {
+    transition: transform 0.35s var(--ui-spring), box-shadow 0.3s var(--ease-apple);
+  }
+  .page .tile:hover,
+  .page .stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ui-lift);
+  }
+}
+.page .tile:focus-within {
+  box-shadow: 0 0 0 2px var(--focus-outline);
+}
+
+/* ── dialogs & sheets: soft blur + springy entrance ── */
+.ui-overlay {
+  background: color-mix(in srgb, var(--scrim) 80%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+.ui-dialog {
+  background: var(--ui-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  border-color: var(--ui-hair);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--pop-shadow);
+}
+.ui-sheet {
+  background: var(--ui-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  border-color: var(--ui-hair);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-overlay[data-state="open"] {
+    animation: ui-fade 0.22s var(--ease-apple) both;
+  }
+  .ui-overlay[data-state="closed"] {
+    animation: ui-fade 0.16s var(--ease-apple) reverse both;
+  }
+  .ui-dialog[data-state="open"] {
+    animation: ui-pop 0.46s var(--ui-spring) both;
+  }
+  .ui-dialog[data-state="closed"] {
+    animation: ui-pop 0.16s var(--ease-apple) reverse both;
+  }
+  .ui-sheet[data-state="open"] {
+    animation: ui-slide 0.5s var(--ui-spring) both;
+  }
+  .ui-sheet[data-state="closed"] {
+    animation: ui-slide 0.2s var(--ease-apple) reverse both;
+  }
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes ui-slide {
+  from {
+    opacity: 0.4;
+    translate: 28px 0;
+  }
+}
+
+/* ── tabs / badge / inputs refinements ── */
+.ui-badge {
+  letter-spacing: 0.03em;
+}
+@media (max-width: 640px) {
+  .ui-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .page .tbl td,
+  .page .tbl th {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .page .tbl td:first-child,
+  .page .tbl th:first-child {
+    padding-left: 16px;
+  }
+}

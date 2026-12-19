@@ -18,9 +18,9 @@ export default function Stepper({ steps, active, onSelect, className }) {
                         onClick={onSelect ? () => onSelect(s.key) : undefined}
                         aria-current={isActive ? "step" : undefined}
                         className={cn(
-                            "flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition-colors",
+                            "flex items-center gap-2 rounded-full px-3.5 py-2 text-sm transition-[background,color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-outline)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                             onSelect && "cursor-pointer hover:bg-muted",
-                            isActive ? "bg-muted text-foreground" : "text-muted-foreground"
+                            isActive ? "bg-muted text-foreground shadow-[0_0_0_1px_var(--line)_inset]" : "text-muted-foreground"
                         )}
                     >
                         <span

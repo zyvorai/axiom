@@ -1994,5 +1994,39 @@
         "intro": "Service il cui selettore non trova alcun Pod, o solo Pod non pronti. Sola lettura."
       }
     }
+  },
+  "viz": {
+    "breakdown": "Ripartizione degli stati",
+    "gauge": "{{label}}: {{value}} su {{max}}",
+    "percent": "{{label}}: {{pct}} per cento",
+    "workloadsTitle": "Salute dei workload",
+    "workloadsLead_one": "{{ready}} workload su {{count}} completamente pronto",
+    "workloadsLead_other": "{{ready}} workload su {{count}} completamente pronti",
+    "readyReplicas": "{{ready}} repliche pronte su {{desired}}",
+    "podsTitle": "Fasi dei pod",
+    "podsLead_one": "{{count}} pod nella vista corrente",
+    "podsLead_other": "{{count}} pod nella vista corrente",
+    "podsInUse": "Capacità dei pod",
+    "claimsTitle": "Stato dei claim",
+    "claimsLead_one": "{{count}} claim nella vista corrente",
+    "claimsLead_other": "{{count}} claim nella vista corrente",
+    "fleetTitle": "Salute della flotta",
+    "fleetLead": "{{healthy}} cluster su {{total}} integri",
+    "securityTitle": "Vulnerabilità per gravità",
+    "securityLead_one": "{{count}} rilevamento in tutti i report",
+    "securityLead_other": "{{count}} rilevamenti in tutti i report",
+    "backupsTitle": "Stato di protezione",
+    "backupsLead_one": "{{count}} snapshot o backup",
+    "backupsLead_other": "{{count}} snapshot e backup",
+    "budgetTitle": "Uso del budget",
+    "budgetLead": "{{current}} su {{budget}} questo mese",
+    "critical": "Critica",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Bassa",
+    "healthy": "Integro",
+    "degraded": "Degradato",
+    "unreachable": "Irraggiungibile",
+    "unknown": "Sconosciuto"
   }
 }

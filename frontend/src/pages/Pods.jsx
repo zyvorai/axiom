@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
+import { RingGauge, StatusBar, SummaryCard, tallyStatus, toneForPct } from "@/components/Viz";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import {
@@ -231,6 +232,20 @@ export default function Pods() {
                     </>
                 }
             />
+
+            {rows.length > 0 && (() => {
+                const running = rows.filter((p) => p.status === "Running").length;
+                const pct = Math.round((running / rows.length) * 100);
+                return (
+                    <SummaryCard
+                        ring={<RingGauge value={running} max={rows.length} size={72} stroke={7} tone={toneForPct(pct, true)} ariaLabel={t("pages:viz.gauge", { label: t("common:status.Running"), value: running, max: rows.length })} />}
+                        title={t("pages:viz.podsTitle")}
+                        lead={t("pages:viz.podsLead", { count: rows.length })}
+                    >
+                        <StatusBar thin segments={tallyStatus(rows, (p) => p.status, t)} />
+                    </SummaryCard>
+                );
+            })()}
 
             <GlassCard className="overflow-hidden p-0">
                 <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:pods.title")}>

@@ -1,0 +1,198 @@
+import { useId } from "react";
+import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
+import "@/styles/surfaces.css";
+
+const TONES = {
+    green: "var(--accent-green)",
+    amber: "var(--accent-amber)",
+    orange: "var(--orange)",
+    red: "var(--red)",
+    blue: "var(--blue-btn)",
+    teal: "var(--accent-cyan)",
+    purple: "var(--accent-purple)",
+    muted: "var(--ink-4)",
+};
+export const toneColor = (tone) => TONES[tone] || tone || TONES.blue;
+
+/** Pick green / amber / red by how full something is (or how healthy, when `invert`). */
+export function toneForPct(pct, invert = false) {
+    const p = invert ? 100 - pct : pct;
+    if (p >= 90) return "red";
+    if (p >= 75) return "amber";
+    return "green";
+}
+
+/**
+ * Ring gauge. `value` / `max` drive the arc; `label` is the big centre text
+ * (defaults to the percentage) and `caption` the small one under it. The
+ * wrapper is role="img" with an accessible name from `ariaLabel`.
+ */
+export function RingGauge({ value = 0, max = 100, size = 64, stroke = 6, tone = "blue", label, caption, ariaLabel, className }) {
+    const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    return (
+        <span className={cn("ui-ring", className)} style={{ width: size, height: size, "--c": toneColor(tone) }} role="img" aria-label={ariaLabel}>
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+                <circle className="ui-ring-track" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} />
+                <circle
+                    className="ui-ring-arc"
+                    cx={size / 2}
+                    cy={size / 2}
+                    r={r}
+                    fill="none"
+                    strokeWidth={stroke}
+                    strokeDasharray={c}
+                    strokeDashoffset={c * (1 - pct / 100)}
+                />
+            </svg>
+            <span className="ui-ring-label" aria-hidden="true">
+                <b>{label ?? `${Math.round(pct)}%`}</b>
+                {caption ? <small>{caption}</small> : null}
+            </span>
+        </span>
+    );
+}
+
+/** Proportional status bar. segments: [{ key, label, value, tone }] (zero-value segments are hidden). */
+export function StatusBar({ segments, legend = true, thin = false, ariaLabel, className }) {
+    const { t } = useTranslation();
+    const live = segments.filter((s) => s.value > 0);
+    const total = live.reduce((n, s) => n + s.value, 0);
+    return (
+        <div className={className}>
+            <div className={cn("ui-bar", thin && "thin")} role="img" aria-label={ariaLabel || t("pages:viz.breakdown")}>
+                {live.map((s) => (
+                    <i key={s.key} style={{ width: `${(s.value / total) * 100}%`, "--c": toneColor(s.tone) }} />
+                ))}
+            </div>
+            {legend && (
+                <div className="ui-legend">
+                    {segments.map((s) => (
+                        <span key={s.key}>
+                            <i style={{ "--c": toneColor(s.tone) }} aria-hidden="true" />
+                            {s.label} <b className="font-semibold text-ink">{s.value}</b>
+                        </span>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
+/** Single-value mini bar for table cells; `text` renders next to it. */
+export function MiniBar({ value, max = 100, tone = "blue", text, ariaLabel }) {
+    const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+    return (
+        <span className="ui-cell-bar">
+            <span className="ui-bar single thin" role="img" aria-label={ariaLabel}>
+                <i style={{ width: `${pct}%`, "--c": toneColor(tone) }} />
+            </span>
+            {text !== undefined && <span>{text}</span>}
+        </span>
+    );
+}
+
+const ART = {
+    list: (
+        <>
+            <rect className="ui-art-fill" x="22" y="18" width="104" height="72" rx="12" stroke="currentColor" strokeWidth="2" />
+            <path d="M38 40h44M38 56h72M38 72h52" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <circle className="ui-art-float ui-art-accent" cx="118" cy="26" r="9" fill="none" stroke="currentColor" strokeWidth="2.4" />
+        </>
+    ),
+    search: (
+        <>
+            <rect className="ui-art-fill" x="20" y="22" width="88" height="62" rx="12" stroke="currentColor" strokeWidth="2" />
+            <path d="M36 44h40M36 60h26" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <g className="ui-art-float ui-art-accent">
+                <circle cx="104" cy="66" r="17" fill="var(--bg-2)" stroke="currentColor" strokeWidth="2.6" />
+                <path d="m117 79 12 12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            </g>
+        </>
+    ),
+    shield: (
+        <>
+            <path className="ui-art-fill" d="M74 14 112 28v26c0 22-15 36-38 44-23-8-38-22-38-44V28z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <path className="ui-art-float ui-art-accent" d="m58 56 12 12 22-24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+    ),
+    backup: (
+        <>
+            <ellipse className="ui-art-fill" cx="74" cy="30" rx="40" ry="12" stroke="currentColor" strokeWidth="2" />
+            <path className="ui-art-fill" d="M34 30v24c0 7 18 12 40 12s40-5 40-12V30M34 54v22c0 7 18 12 40 12s40-5 40-12V54" stroke="currentColor" strokeWidth="2" />
+            <circle className="ui-art-float ui-art-accent" cx="112" cy="78" r="12" fill="var(--bg-2)" stroke="currentColor" strokeWidth="2.4" />
+            <path className="ui-art-accent" d="M112 73v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+    ),
+    cluster: (
+        <>
+            <rect className="ui-art-fill" x="16" y="24" width="48" height="34" rx="9" stroke="currentColor" strokeWidth="2" />
+            <rect className="ui-art-fill" x="84" y="24" width="48" height="34" rx="9" stroke="currentColor" strokeWidth="2" />
+            <rect className="ui-art-fill" x="50" y="68" width="48" height="26" rx="9" stroke="currentColor" strokeWidth="2" />
+            <path d="M40 58v5h34v5M108 58v5H74" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle className="ui-art-float ui-art-accent" cx="40" cy="41" r="4" fill="currentColor" />
+        </>
+    ),
+};
+
+/**
+ * Empty state with a small line illustration. `art`: list | search | shield | backup | cluster.
+ * The illustration is decorative (aria-hidden); the text carries the meaning.
+ */
+export function EmptyState({ art = "list", title, children, className }) {
+    const id = useId();
+    return (
+        <div className={cn("ui-empty", className)} data-art={art} aria-labelledby={title ? id : undefined}>
+            <svg viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">
+                {ART[art] || ART.list}
+            </svg>
+            {title ? <b id={id}>{title}</b> : null}
+            {children ? <p>{children}</p> : null}
+        </div>
+    );
+}
+
+export default EmptyState;
+
+const STATUS_TONE = {
+    Healthy: "green", Ready: "green", Running: "green", Bound: "green", Normal: "green", Complete: "green", Completed: "green", Succeeded: "green",
+    Available: "green", Active: "green", ReadyToUse: "green",
+    Degraded: "orange", Warning: "orange",
+    Pending: "amber", Paused: "amber", InProgress: "amber", New: "amber",
+    Migrating: "blue", SchedulingDisabled: "blue",
+    NotReady: "red", Failed: "red", Error: "red", CrashLoopBackOff: "red", ImagePullBackOff: "red", ErrImagePull: "red", OOMKilled: "red", Evicted: "red", Terminating: "orange", ContainerCreating: "amber", PartiallyFailed: "red", Unknown: "muted",
+};
+const KNOWN_LABELS = new Set(["Healthy", "Ready", "Running", "Bound", "Normal", "Complete", "Degraded", "Warning", "Pending", "Paused", "Migrating", "SchedulingDisabled", "NotReady", "Failed"]);
+
+/** Group items by a status string into StatusBar segments (known statuses get a tone and a translated label). */
+export function tallyStatus(items, pick, t) {
+    const order = [];
+    const counts = new Map();
+    for (const it of items || []) {
+        const s = String(pick(it) ?? "Unknown");
+        if (!counts.has(s)) order.push(s);
+        counts.set(s, (counts.get(s) || 0) + 1);
+    }
+    return order.map((s) => ({
+        key: s,
+        value: counts.get(s),
+        tone: STATUS_TONE[s] || "blue",
+        label: KNOWN_LABELS.has(s) ? t(`common:status.${s}`) : s,
+    }));
+}
+
+/** A card with a ring on the left and a title / lead / status bar on the right. */
+export function SummaryCard({ ring, title, lead, children, className, ...rest }) {
+    return (
+        <div className={cn("card ui-summary", className)} {...rest}>
+            {ring}
+            <div className="grow">
+                <h2>{title}</h2>
+                {lead ? <p className="lead">{lead}</p> : null}
+                <div className="mt-3">{children}</div>
+            </div>
+        </div>
+    );
+}

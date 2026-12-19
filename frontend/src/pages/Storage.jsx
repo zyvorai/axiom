@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
+import { RingGauge, StatusBar, SummaryCard, tallyStatus, toneForPct } from "@/components/Viz";
 import AutoTable from "@/components/AutoTable";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Database, HardDrive, Layers } from "lucide-react";
@@ -86,6 +87,21 @@ export default function Storage() {
                     </>
                 }
             />
+
+            {claims.length > 0 && (() => {
+                const bound = claims.filter((p) => p.status === "Bound").length;
+                const pct = Math.round((bound / claims.length) * 100);
+                return (
+                    <SummaryCard
+                        className="mb-3.5"
+                        ring={<RingGauge value={bound} max={claims.length} size={72} stroke={7} tone={toneForPct(pct, true)} ariaLabel={t("pages:viz.gauge", { label: t("common:status.Bound"), value: bound, max: claims.length })} />}
+                        title={t("pages:viz.claimsTitle")}
+                        lead={t("pages:viz.claimsLead", { count: claims.length })}
+                    >
+                        <StatusBar thin segments={tallyStatus(claims, (p) => p.status, t)} />
+                    </SummaryCard>
+                );
+            })()}
 
             <div className="grid g3">
                 {classes.map((sc) => (

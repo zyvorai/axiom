@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
+import "@/styles/surfaces.css";
 
 const TONES = {
     critical: { tone: "var(--red)", labelKey: "pages:severity.critical" },

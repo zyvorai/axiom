@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { EmptyState, RingGauge } from "@/components/Viz";
 import { Pencil, Plus, Trash2, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -128,7 +129,7 @@ export function CostBudgets() {
                 )}
             </div>
             {data.budgets.length === 0 ? (
-                <div className="empty">{t("pages:costPanels.noBudgets")}</div>
+                <div className="empty"><EmptyState art="list">{t("pages:costPanels.noBudgets")}</EmptyState></div>
             ) : (
                 <ul className="divide-y divide-border">
                     {data.budgets.map((b) => {
@@ -136,11 +137,14 @@ export function CostBudgets() {
                         return (
                             <li key={b.namespace} className="px-4 py-3" data-testid={T.budgetRow(b.namespace)}>
                                 <div className="flex items-center justify-between gap-3">
-                                    <div className="min-w-0">
-                                        <span className="font-medium">{b.namespace}</span>
-                                        <span className="ml-2 text-[12.5px] text-ink-3">
-                                            {t("pages:costPanels.budgetOf", { current: usd(b.currentUsd), budget: usd(b.monthlyUsd), percent: b.percent })}
-                                        </span>
+                                    <div className="flex min-w-0 items-center gap-3.5">
+                                        <RingGauge value={pct} max={100} size={44} stroke={5} tone={b.percent >= 100 ? "red" : b.percent >= 80 ? "amber" : "green"} label={`${Math.round(b.percent)}%`} ariaLabel={t("pages:viz.percent", { label: b.namespace, pct: Math.round(b.percent) })} />
+                                        <div className="min-w-0">
+                                            <span className="font-medium">{b.namespace}</span>
+                                            <span className="ml-2 text-[12.5px] text-ink-3">
+                                                {t("pages:costPanels.budgetOf", { current: usd(b.currentUsd), budget: usd(b.monthlyUsd), percent: b.percent })}
+                                            </span>
+                                        </div>
                                     </div>
                                     <div className="flex shrink-0 items-center gap-2">
                                         <span className="pill" data-testid={T.budgetState(b.namespace)} style={{ "--c": STATE_TONE[b.state] }}>

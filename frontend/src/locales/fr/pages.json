@@ -1994,5 +1994,39 @@
         "intro": "Services dont le sélecteur ne trouve aucun Pod, ou seulement des Pods non prêts. Lecture seule."
       }
     }
+  },
+  "viz": {
+    "breakdown": "Répartition des états",
+    "gauge": "{{label}} : {{value}} sur {{max}}",
+    "percent": "{{label}} : {{pct}} pour cent",
+    "workloadsTitle": "Santé des charges",
+    "workloadsLead_one": "{{ready}} charge sur {{count}} entièrement prête",
+    "workloadsLead_other": "{{ready}} charges sur {{count}} entièrement prêtes",
+    "readyReplicas": "{{ready}} réplicas prêts sur {{desired}}",
+    "podsTitle": "Phases des pods",
+    "podsLead_one": "{{count}} pod dans la vue actuelle",
+    "podsLead_other": "{{count}} pods dans la vue actuelle",
+    "podsInUse": "Capacité en pods",
+    "claimsTitle": "État des claims",
+    "claimsLead_one": "{{count}} claim dans la vue actuelle",
+    "claimsLead_other": "{{count}} claims dans la vue actuelle",
+    "fleetTitle": "Santé de la flotte",
+    "fleetLead": "{{healthy}} clusters sains sur {{total}}",
+    "securityTitle": "Vulnérabilités par gravité",
+    "securityLead_one": "{{count}} résultat dans tous les rapports",
+    "securityLead_other": "{{count}} résultats dans tous les rapports",
+    "backupsTitle": "État de protection",
+    "backupsLead_one": "{{count}} snapshot ou sauvegarde",
+    "backupsLead_other": "{{count}} snapshots et sauvegardes",
+    "budgetTitle": "Utilisation du budget",
+    "budgetLead": "{{current}} sur {{budget}} ce mois-ci",
+    "critical": "Critique",
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "low": "Faible",
+    "healthy": "Sain",
+    "degraded": "Dégradé",
+    "unreachable": "Injoignable",
+    "unknown": "Inconnu"
   }
 }
