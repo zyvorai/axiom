@@ -2,7 +2,7 @@ import { formatDistanceToNowStrict } from "date-fns";
 import GlassCard from "@/components/GlassCard";
 import StatusBadge from "@/components/StatusBadge";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState } from "@/components/Viz";
+import { EmptyState, LoadingRows } from "@/components/Viz";
 import "@/styles/surfaces.css";
 import { useTranslation } from "react-i18next";
 import i18n, { dateFnsLocale } from "@/lib/i18n";
@@ -84,7 +84,7 @@ export default function AutoTable({ title, icon: Icon, items, emptyHint, onRowCl
                 <TableChrome title={title} Icon={Icon} count={rows ? rows.length : 0} />
                 {(!rows || rows.length === 0) ? (
                     <div className="empty">
-                    {rows !== null ? <EmptyState art="list">{emptyHint}</EmptyState> : emptyHint}
+                    {rows !== null ? <EmptyState art="list">{emptyHint}</EmptyState> : <LoadingRows />}
                 </div>
                 ) : (
                     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title || t("pages:autoTable.dataTable")}>
@@ -126,7 +126,7 @@ export default function AutoTable({ title, icon: Icon, items, emptyHint, onRowCl
         <GlassCard className="overflow-hidden">
             <TableChrome title={title} Icon={Icon} count={rows ? rows.length : 0} />
             {(!rows || rows.length === 0) && <div className="empty">
-                    {rows !== null ? <EmptyState art="list">{emptyHint}</EmptyState> : emptyHint}
+                    {rows !== null ? <EmptyState art="list">{emptyHint}</EmptyState> : <LoadingRows />}
                 </div>}
             <div className="stack">
                 {rows &&

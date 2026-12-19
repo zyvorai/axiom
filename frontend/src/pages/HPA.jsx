@@ -237,7 +237,7 @@ function HpaTab() {
                     <span className="r text-[12.5px] text-ink-3">{hpas.length}</span>
                 </div>
                 {hpas.length === 0 ? (
-                    <div className="empty"><EmptyState art="cluster">{t("pages:autoscaling.empty")}</EmptyState></div>
+                    <div className="empty"><EmptyState art="cluster" action={<button type="button" className="btn btn-fill btn-sm" onClick={() => setDialogOpen(true)}>{t("pages:autoscaling.createAutoscaler")}</button>}>{t("pages:autoscaling.empty")}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:autoscaling.region")}>
                         <table className="tbl">

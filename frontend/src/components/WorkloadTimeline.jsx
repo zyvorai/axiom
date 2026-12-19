@@ -1,3 +1,4 @@
+import { LoadingRows } from "@/components/Viz";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
@@ -51,7 +52,7 @@ export default function WorkloadTimeline({ namespace, kind, name }) {
                     {error}
                 </div>
             )}
-            {!entries && !error && <div className="px-4 py-8 text-center text-sm text-muted-foreground">{t("common:states.loading")}</div>}
+            {!entries && !error && <LoadingRows />}
             {entries && entries.length === 0 && (
                 <div className="px-4 py-8 text-center text-sm text-muted-foreground">{t("pages:workloadTimeline.empty")}</div>
             )}

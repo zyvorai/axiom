@@ -1,3 +1,4 @@
+import { LoadingRows } from "@/components/Viz";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
@@ -37,7 +38,7 @@ export default function Onboarding() {
         return (
             <div className="page">
                 <PageHeader title={t("pages:onboarding.title")} />
-                <div className="card empty">{t("common:states.loading")}</div>
+                <div className="card"><LoadingRows rows={5} /></div>
             </div>
         );
     }

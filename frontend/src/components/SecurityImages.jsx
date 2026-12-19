@@ -31,7 +31,7 @@ function Pill({ tone, children }) {
 function Counts({ c }) {
     const { t } = useTranslation();
     const on = SEV_KEYS.filter((k) => c?.[k] > 0);
-    if (!on.length) return <span className="text-ink-4">—</span>;
+    if (!on.length) return <span className="text-ink-3">—</span>;
     return (
         <span className="flex flex-wrap gap-1">
             {on.map((k) => (

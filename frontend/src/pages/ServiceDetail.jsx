@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "@/lib/api";
+import CopyButton from "@/components/CopyButton";
 import GlassCard from "@/components/GlassCard";
 import DetailHeader from "@/components/DetailHeader";
 import SpecTable from "@/components/SpecTable";
@@ -87,7 +88,7 @@ export default function ServiceDetail() {
                         <span>·</span>
                         <Badge variant="secondary">{svc.type}</Badge>
                         <span>·</span>
-                        <span className="mono">{svc.clusterIP || "—"}</span>
+                        <span className="mono">{svc.clusterIP || "—"}</span>{svc.clusterIP && <CopyButton value={svc.clusterIP} what={svc.name} />}
                         <span>·</span>
                         <span>{svc.age || "—"}</span>
                     </>

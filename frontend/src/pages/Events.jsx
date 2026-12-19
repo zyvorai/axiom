@@ -229,7 +229,10 @@ export default function Events() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty"><EmptyState art={events.length ? "search" : "clock"}>{events.length ? t("pages:events.noMatches") : t("pages:events.empty")}</EmptyState></div>
+                                        <div className="empty"><EmptyState
+                                            art={events.length ? "search" : "clock"}
+                                            action={events.length && q ? <button type="button" className="btn btn-line btn-sm" onClick={() => setQ("")}>{t("common:ui.empty.clearSearch")}</button> : undefined}
+                                        >{events.length ? t("pages:events.noMatches") : t("pages:events.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

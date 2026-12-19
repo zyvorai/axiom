@@ -1,3 +1,4 @@
+import { LoadingRows } from "@/components/Viz";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
@@ -20,7 +21,7 @@ export default function MetricHistoryChart({ namespace, name, kind = "pod", wind
     const mem = useMemo(() => (data?.series || []).filter((s) => String(s.name).startsWith("mem:")), [data]);
     const gpu = useMemo(() => (data?.series || []).filter((s) => String(s.name).startsWith("gpu:")), [data]);
 
-    if (!data) return <div className="text-[12.5px] text-ink-3">{t("common:states.loading")}</div>;
+    if (!data) return <LoadingRows rows={2} />;
     if (!data.available) {
         return <div className="text-[12.5px] text-ink-3">{data.note || t("pages:metrics.unavailable")}</div>;
     }

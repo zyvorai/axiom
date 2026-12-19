@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
+import CopyButton from "@/components/CopyButton";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,7 +12,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { useTranslation } from "react-i18next";
-import { EmptyState, StatStrip, StatusBar, tallyBy } from "@/components/Viz";
+import { EmptyState, LoadingRows, StatStrip, StatusBar, tallyBy } from "@/components/Viz";
 
 function providerTone(provider) {
     switch (provider) {
@@ -165,9 +166,12 @@ export default function Ingresses() {
                                     <td>
                                         <div className="flex flex-wrap gap-1">
                                             {(i.hosts || []).map((h) => (
-                                                <Badge key={h} variant="outline" className="mono text-[11px] bg-muted/30">
-                                                    {h}
-                                                </Badge>
+                                                <span key={h} className="inline-flex items-center">
+                                                    <Badge variant="outline" className="mono text-[11px] bg-muted/30">
+                                                        {h}
+                                                    </Badge>
+                                                    <CopyButton value={h} />
+                                                </span>
                                             ))}
                                         </div>
                                     </td>
@@ -250,7 +254,7 @@ export default function Ingresses() {
                                     <tr>
                                         <td colSpan={9}>
                                             <div className="empty">
-                                                {gateways === null ? t("common:states.loading") : <EmptyState art="network" compact>{t("pages:ingresses.noGateways")}</EmptyState>}
+                                                {gateways === null ? <LoadingRows rows={2} /> : <EmptyState art="network" compact>{t("pages:ingresses.noGateways")}</EmptyState>}
                                             </div>
                                         </td>
                                     </tr>

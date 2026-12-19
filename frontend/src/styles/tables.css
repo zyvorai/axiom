@@ -1,0 +1,209 @@
+/*
+ * Lists: sticky headers under the 48px top bar, the table toolbar (filter, density), sortable
+ * headers and the comfortable/compact density. Behaviour is in components/TableTools.jsx.
+ * Loaded after type-scale.css, scoped under `.ax`.
+ */
+.ax {
+  --bar-h: 48px;
+}
+
+/* density: rows of .tbl and of the shared Table component */
+:root[data-density="compact"] .ax {
+  --row-pad: 4px;
+  --ui-row-pad: 4px;
+}
+:root[data-density="compact"] .ax .tbl td,
+:root[data-density="compact"] .ax .ui-table tbody td {
+  line-height: 1.25;
+}
+:root[data-density="compact"] .ax .tbl .pill {
+  height: 20px;
+}
+
+:root[data-density="compact"] .ax .tbl .btn,
+:root[data-density="compact"] .ax .tbl .btn-sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* the toolbar above a long table */
+.ax .tt-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.ax .tt-filter {
+  flex: 0 1 280px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+}
+.ax .tt-count {
+  margin-right: auto;
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ax .tt-filter + .tt-count {
+  margin-left: 0;
+}
+.ax .tt-bar:not(:has(.tt-filter)) .tt-count {
+  margin-left: 0;
+}
+.ax .tt-density {
+  margin-left: auto;
+  padding: 2px;
+}
+.ax .tt-density button {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 9px;
+}
+.ax .tt-bar tr[hidden],
+.ax tr[hidden] {
+  display: none !important;
+}
+
+/* sortable headers */
+.ax th[data-tt-sort] {
+  cursor: pointer;
+  user-select: none;
+}
+.ax th[data-tt-sort]:hover {
+  color: var(--ink);
+}
+.ax th[data-tt-sort]:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: -2px;
+}
+.ax th[aria-sort="ascending"]::after,
+.ax th[aria-sort="descending"]::after {
+  content: "";
+  display: inline-block;
+  margin-left: 6px;
+  border: 4px solid transparent;
+  vertical-align: middle;
+}
+.ax th[aria-sort="ascending"]::after {
+  border-bottom: 5px solid currentColor;
+  border-top-width: 0;
+}
+.ax th[aria-sort="descending"]::after {
+  border-top: 5px solid currentColor;
+  border-bottom-width: 0;
+}
+.ax th[aria-sort="ascending"],
+.ax th[aria-sort="descending"] {
+  color: var(--ink);
+}
+
+/* long lists scroll with the page and their header sticks under the top bar; on narrower screens
+   the list scrolls inside its card as before */
+.ax .tbl-scroll {
+  max-height: 65vh;
+  overflow: auto;
+}
+@media (min-width: 1024px) {
+  .ax .card:has(.tbl-scroll) {
+    overflow: clip;
+  }
+  .ax .tbl-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .ax .tbl-scroll .ui-table-wrap {
+    overflow: visible;
+  }
+  .ax .page .tbl-scroll thead th,
+  .ax .page .tbl-scroll .ui-table thead th {
+    top: var(--bar-h);
+    background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  }
+}
+
+/* a table that has to fit 1024px: tighter cell padding */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .ax .page .tbl thead th,
+  .ax .page .tbl td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .ax .ui-table thead th,
+  .ax .ui-table tbody td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .ax .ui-table tr > :first-child,
+  .ax .tbl tr > :first-child {
+    padding-left: 12px;
+  }
+  .ax .ui-table tr > :last-child,
+  .ax .tbl tr > :last-child {
+    padding-right: 12px;
+  }
+}
+
+/* empty states: the next step sits under the hint */
+.ax .ui-empty-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* loading placeholders */
+.ax .ui-loading-rows {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+}
+.ax .ui-loading-rows > div {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--bg-3);
+}
+
+/* copy buttons beside ids, IPs, hosts and commands */
+.ax .copy-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: var(--radius-xs, 6px);
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s var(--ease-apple), background 0.15s var(--ease-apple), opacity 0.15s var(--ease-apple);
+}
+.ax .copy-btn:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.ax .copy-btn.is-done {
+  color: var(--green);
+}
+.ax .copy-btn:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .ax tr .copy-btn,
+  .ax .detail-head .copy-btn {
+    opacity: 0;
+  }
+  .ax tr:hover .copy-btn,
+  .ax tr:focus-within .copy-btn,
+  .ax .detail-head:hover .copy-btn,
+  .ax .copy-btn:focus-visible,
+  .ax .copy-btn.is-done {
+    opacity: 1;
+  }
+}

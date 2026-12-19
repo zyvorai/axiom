@@ -1,3 +1,4 @@
+import { LoadingRows } from "@/components/Viz";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
@@ -75,7 +76,7 @@ export default function RecentChanges({ namespace, workload, at, className }) {
                     {error}
                 </div>
             )}
-            {!report && !error && <div className="px-4 py-6 text-center text-sm text-muted-foreground">{t("common:states.loading")}</div>}
+            {!report && !error && <LoadingRows />}
             {report && changes.length === 0 && (
                 <div className="px-4 py-6 text-center text-sm text-muted-foreground" data-testid={RECENT_CHANGES.empty}>
                     {t("pages:recentChanges.empty")}

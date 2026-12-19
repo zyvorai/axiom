@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
+import CopyButton from "@/components/CopyButton";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
@@ -249,7 +250,7 @@ export default function Pods() {
             })()}
 
             <GlassCard className="overflow-hidden p-0">
-                <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:pods.title")}>
+                <div className="tbl-scroll scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:pods.title")}>
                     <table className="tbl">
                         <thead>
                             <tr>
@@ -289,7 +290,7 @@ export default function Pods() {
                                     <td>
                                         <StatusBadge status={p.status} />
                                     </td>
-                                    <td className="mono">{p.ip}</td>
+                                    <td className="mono">{p.ip}<CopyButton value={p.ip} /></td>
                                     <td className="mono">{p.age}</td>
                                     <td>
                                         <div className="flex items-center justify-end gap-1.5">
@@ -306,7 +307,20 @@ export default function Pods() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={10}>
-                                        <div className="empty"><EmptyState art="search">{t("pages:pods.noMatches")}</EmptyState></div>
+                                        <div className="empty">
+                                            <EmptyState
+                                                art="search"
+                                                action={
+                                                    q ? (
+                                                        <button type="button" className="btn btn-line btn-sm" onClick={() => setQ("")}>{t("common:ui.empty.clearSearch")}</button>
+                                                    ) : (
+                                                        <Link to="/workloads" className="btn btn-line btn-sm">{t("pages:workloads.empty.action")}</Link>
+                                                    )
+                                                }
+                                            >
+                                                {t("pages:pods.noMatches")}
+                                            </EmptyState>
+                                        </div>
                                     </td>
                                 </tr>
                             )}

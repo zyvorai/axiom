@@ -166,7 +166,7 @@ export default function ConfigMaps() {
             />
 
             <GlassCard className="overflow-hidden p-0">
-                <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:configMaps.tableAria")}>
+                <div className="tbl-scroll scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:configMaps.tableAria")}>
                     <table className="tbl">
                         <thead>
                             <tr>
@@ -213,7 +213,18 @@ export default function ConfigMaps() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={5}>
-                                        <div className="empty"><EmptyState art="list">{t("pages:configMaps.empty")}</EmptyState></div>
+                                        <div className="empty"><EmptyState
+                                            art="list"
+                                            action={
+                                                q ? (
+                                                    <button type="button" className="btn btn-line btn-sm" onClick={() => setQ("")}>{t("common:ui.empty.clearSearch")}</button>
+                                                ) : (
+                                                    <button type="button" className="btn btn-fill btn-sm" onClick={() => setCreateOpen(true)}>{t("pages:configMaps.create")}</button>
+                                                )
+                                            }
+                                        >
+                                            {t("pages:configMaps.empty")}
+                                        </EmptyState></div>
                                     </td>
                                 </tr>
                             )}
