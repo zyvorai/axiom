@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, PlayCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 export default function CronJobDetail() {
     const { t } = useTranslation();
@@ -83,7 +84,9 @@ export default function CronJobDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:cronJobDetail.backToJobs")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     <Trans i18nKey="pages:cronJobDetail.notFound" values={{ name: `${ns}/${nm}` }} components={{ code: <span className="mono text-foreground" /> }} />
+</EmptyState>
                 </GlassCard>
             </div>
         );
@@ -136,7 +139,7 @@ export default function CronJobDetail() {
                     <h2 className="text-[15px]">{t("pages:cronJobDetail.recentJobs", { n: ownedJobs.length })}</h2>
                 </div>
                 {ownedJobs.length === 0 ? (
-                    <div className="empty">{t("pages:cronJobDetail.noJobs")}</div>
+                    <div className="empty"><EmptyState art="clock">{t("pages:cronJobDetail.noJobs")}</EmptyState></div>
                 ) : (
                     <table className="tbl">
                         <thead>

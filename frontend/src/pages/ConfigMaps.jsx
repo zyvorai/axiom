@@ -19,6 +19,7 @@ import { FileCog, Search, Trash2, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { EmptyState } from "@/components/Viz";
 
 function CreateConfigMapDialog({ open, onOpenChange, onCreated }) {
     const { t } = useTranslation();
@@ -212,7 +213,7 @@ export default function ConfigMaps() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={5}>
-                                        <div className="empty">{t("pages:configMaps.empty")}</div>
+                                        <div className="empty"><EmptyState art="list">{t("pages:configMaps.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

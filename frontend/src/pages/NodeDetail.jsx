@@ -42,6 +42,7 @@ import NodeShellPanel from "@/components/NodeShellPanel";
 import NodeDrainWizard from "@/components/NodeDrainWizard";
 import { NODE_DRAIN } from "@/constants/testIds";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 // Toast texts per node action (static keys so every string is checked).
 function nodeActionRequested(t, action, name) {
@@ -251,11 +252,13 @@ export default function NodeDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:nodes.title")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     {loadError === 404 ? (
                         <Trans i18nKey="pages:nodeDetail.notFound" values={{ name }} components={{ mono: <span className="mono text-foreground" /> }} />
                     ) : (
                         <Trans i18nKey="pages:nodeDetail.forbidden" values={{ name }} components={{ mono: <span className="mono text-foreground" /> }} />
                     )}
+</EmptyState>
                 </GlassCard>
             </div>
         );

@@ -139,7 +139,7 @@ function WorkloadDetailDialog({ target, onClose }) {
                         </div>
                         {tab === "vulns" &&
                             (d.vulnerabilities.length === 0 ? (
-                                <div className="empty">{t("pages:security.detail.noVulns")}</div>
+                                <div className="empty"><EmptyState art="check">{t("pages:security.detail.noVulns")}</EmptyState></div>
                             ) : (
                                 <div className="max-h-[420px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.detail.tabs.vulns")}>
                                     <table className="tbl">
@@ -179,7 +179,7 @@ function WorkloadDetailDialog({ target, onClose }) {
                             ))}
                         {tab === "config" &&
                             (d.misconfigurations.length === 0 ? (
-                                <div className="empty">{t("pages:security.detail.noMisconfig")}</div>
+                                <div className="empty"><EmptyState art="check">{t("pages:security.detail.noMisconfig")}</EmptyState></div>
                             ) : (
                                 <div className="max-h-[420px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.detail.tabs.config")}>
                                     <table className="tbl">
@@ -210,7 +210,9 @@ function WorkloadDetailDialog({ target, onClose }) {
                         {tab === "policy" &&
                             (d.policyResults.length === 0 ? (
                                 <div className="empty">
-                                    {d.policyCounts.pass ? t("pages:security.detail.noPolicyFailsPassing", { n: d.policyCounts.pass }) : t("pages:security.detail.noPolicyFails")}
+                                    <EmptyState art="check" compact>
+                                        {d.policyCounts.pass ? t("pages:security.detail.noPolicyFailsPassing", { n: d.policyCounts.pass }) : t("pages:security.detail.noPolicyFails")}
+                                    </EmptyState>
                                 </div>
                             ) : (
                                 <div className="max-h-[420px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.detail.policyResults")}>
@@ -379,7 +381,7 @@ export default function Security() {
                             <span className="r text-[12.5px] text-ink-3">{t("pages:security.withFindings", { n: data.workloads.length })}</span>
                         </div>
                         {data.workloads.length === 0 ? (
-                            <div className="empty">{t("pages:security.noFindings")}</div>
+                            <div className="empty"><EmptyState art="check">{t("pages:security.noFindings")}</EmptyState></div>
                         ) : (
                             <div className="max-h-[560px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.workloadFindings")}>
                                 <table className="tbl">

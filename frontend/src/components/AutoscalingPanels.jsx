@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { VpaCreateDialog, KedaCreateDialog } from "@/components/AutoscalingCreate";
 import { VpaEditDialog, KedaEditDialog } from "@/components/AutoscalingEdit";
+import { EmptyState } from "@/components/Viz";
 
 const errText = (e) => e?.response?.data?.error || e?.message || i18n.t("errors:autoscalingPanels.couldNotLoad");
 
@@ -73,8 +74,7 @@ function NotInstalled({ testId, title, hint }) {
     return (
         <GlassCard className="p-6">
             <div className="empty" data-testid={testId}>
-                <b>{title}</b>
-                <div className="mt-1 text-[12.5px] text-ink-3">{hint}</div>
+                <EmptyState art="cluster" title={title}>{hint}</EmptyState>
             </div>
         </GlassCard>
     );
@@ -119,7 +119,7 @@ export function VpaPanel() {
             <VpaCreateDialog open={creating} onOpenChange={setCreating} onCreated={reload} />
             <VpaEditDialog target={editing} onClose={() => setEditing(null)} onSaved={reload} />
             {data.items.length === 0 ? (
-                <div className="empty">{t("pages:autoscalingPanels.vpa.empty")}</div>
+                <div className="empty"><EmptyState art="box">{t("pages:autoscalingPanels.vpa.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:autoscalingPanels.vpa.region")}>
                     <table className="tbl">
@@ -214,7 +214,7 @@ export function KedaPanel() {
             <KedaCreateDialog open={creating} onOpenChange={setCreating} onCreated={reload} />
             <KedaEditDialog target={editing} onClose={() => setEditing(null)} onSaved={reload} />
             {data.items.length === 0 ? (
-                <div className="empty">{t("pages:autoscalingPanels.keda.empty")}</div>
+                <div className="empty"><EmptyState art="box">{t("pages:autoscalingPanels.keda.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:autoscalingPanels.keda.region")}>
                     <table className="tbl">
@@ -307,7 +307,7 @@ export function KarpenterPanel() {
                     <span className="r text-[12.5px] text-ink-3">{pools.length}</span>
                 </div>
                 {pools.length === 0 ? (
-                    <div className="empty">{t(`${KP}.emptyPools`)}</div>
+                    <div className="empty"><EmptyState art="box">{t(`${KP}.emptyPools`)}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t(`${KP}.region`)}>
                         <table className="tbl">
@@ -353,7 +353,7 @@ export function KarpenterPanel() {
                     <span className="r text-[12.5px] text-ink-3">{claims.length}</span>
                 </div>
                 {claims.length === 0 ? (
-                    <div className="empty">{t(`${KP}.emptyClaims`)}</div>
+                    <div className="empty"><EmptyState art="box">{t(`${KP}.emptyClaims`)}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t(`${KP}.claimsRegion`)}>
                         <table className="tbl">

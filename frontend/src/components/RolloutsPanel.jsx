@@ -6,6 +6,7 @@ import GlassCard from "@/components/GlassCard";
 import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLLOUTS as T } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 const q = (v) => (v == null || v === "" ? "—" : v);
 const P = "pages:rollouts";
@@ -35,8 +36,7 @@ export default function RolloutsPanel() {
         return (
             <GlassCard className="p-6">
                 <div className="empty" data-testid={T.notInstalled}>
-                    <b>{t(`${P}.notInstalled`)}</b>
-                    <div className="mt-1 text-[12.5px] text-ink-3">{data.note || t(`${P}.notInstalledHint`)}</div>
+                    <EmptyState art="box" title={t(`${P}.notInstalled`)}>{data.note || t(`${P}.notInstalledHint`)}</EmptyState>
                 </div>
             </GlassCard>
         );
@@ -53,7 +53,7 @@ export default function RolloutsPanel() {
                     <span className="r text-[12.5px] text-ink-3">{rollouts.length}</span>
                 </div>
                 {rollouts.length === 0 ? (
-                    <div className="empty">{t(`${P}.emptyArgo`)}</div>
+                    <div className="empty"><EmptyState art="box">{t(`${P}.emptyArgo`)}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t(`${P}.region`)}>
                         <table className="tbl">
@@ -107,7 +107,7 @@ export default function RolloutsPanel() {
                     <span className="r text-[12.5px] text-ink-3">{canaries.length}</span>
                 </div>
                 {canaries.length === 0 ? (
-                    <div className="empty">{t(`${P}.emptyFlagger`)}</div>
+                    <div className="empty"><EmptyState art="box">{t(`${P}.emptyFlagger`)}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-auto" tabIndex={0} role="region" aria-label={t(`${P}.flaggerRegion`)}>
                         <table className="tbl">

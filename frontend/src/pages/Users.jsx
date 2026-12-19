@@ -25,6 +25,7 @@ import { useTranslation } from "react-i18next";
 import { formatDate } from "@/lib/i18n";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { MFA, LDAP_MFA } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 function parseNamespaces(text) {
     return text
@@ -311,7 +312,7 @@ export default function Users() {
 
             <div className="card p-0">
                 {data.length === 0 ? (
-                    <div className="empty">{t("auth:users.empty")}</div>
+                    <div className="empty"><EmptyState art="key">{t("auth:users.empty")}</EmptyState></div>
                 ) : (
                     <table className="tbl">
                         <thead>

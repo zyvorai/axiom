@@ -15,6 +15,7 @@ import NamespaceFilter from "@/components/NamespaceFilter";
 import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
+import { EmptyState } from "@/components/Viz";
 
 function Section({ title, icon: Icon, rows, columns, empty }) {
     const { t } = useTranslation();
@@ -49,7 +50,7 @@ function Section({ title, icon: Icon, rows, columns, empty }) {
                         {rows.length === 0 && (
                             <tr>
                                 <td colSpan={columns.length}>
-                                    <div className="empty">{empty}</div>
+                                    <div className="empty"><EmptyState art="clock">{empty}</EmptyState></div>
                                 </td>
                             </tr>
                         )}

@@ -103,7 +103,20 @@
     "noResults": "No results.",
     "nothingFound": "Nothing found.",
     "noMatches": "No matches for the current filters.",
-    "noData": "No data yet."
+    "noData": "No data yet.",
+    "art": {
+      "list": "Nothing here yet",
+      "search": "No matches",
+      "shield": "All clear",
+      "backup": "No backups yet",
+      "cluster": "No clusters yet",
+      "box": "No resources yet",
+      "network": "No network objects",
+      "key": "No secrets or certificates",
+      "bell": "No alerts",
+      "clock": "No activity yet",
+      "check": "All clear"
+    }
   },
   "language": {
     "label": "Language",

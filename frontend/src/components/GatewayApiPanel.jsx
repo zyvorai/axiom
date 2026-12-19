@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DoorOpen } from "lucide-react";
 import { NET } from "@/constants/testIds";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 // Condition values (True/False/Unknown) are Kubernetes API data and shown as sent.
 function Cond({ value }) {
@@ -64,7 +65,7 @@ export default function GatewayApiPanel() {
             </div>
             <p className="text-[13px] text-ink-2 mb-3.5">{t("pages:networking.gatewayApi.description")}</p>
             {!inv.available ? (
-                <div className="empty">{t("pages:networking.gatewayApi.unavailable")}</div>
+                <div className="empty"><EmptyState art="network" compact>{t("pages:networking.gatewayApi.unavailable")}</EmptyState></div>
             ) : (
                 <>
                     <div className="overflow-x-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:networking.gatewayApi.gatewaysRegion")}>
@@ -83,7 +84,7 @@ export default function GatewayApiPanel() {
                             <tbody>
                                 {gateways.length === 0 && (
                                     <tr>
-                                        <td colSpan={7} className="empty">{t("pages:networking.gatewayApi.noGateways")}</td>
+                                        <td colSpan={7} className="empty"><EmptyState art="network" compact>{t("pages:networking.gatewayApi.noGateways")}</EmptyState></td>
                                     </tr>
                                 )}
                                 {gateways.map((g) => (
@@ -136,7 +137,7 @@ export default function GatewayApiPanel() {
                             <tbody>
                                 {routes.length === 0 && (
                                     <tr>
-                                        <td colSpan={6} className="empty">{t("pages:networking.gatewayApi.noRoutes")}</td>
+                                        <td colSpan={6} className="empty"><EmptyState art="network" compact>{t("pages:networking.gatewayApi.noRoutes")}</EmptyState></td>
                                     </tr>
                                 )}
                                 {routes.map((r) => (
@@ -197,7 +198,7 @@ export default function GatewayApiPanel() {
                             <tbody>
                                 {grants.length === 0 && (
                                     <tr>
-                                        <td colSpan={3} className="empty">{t("pages:networking.gatewayApi.noGrants")}</td>
+                                        <td colSpan={3} className="empty"><EmptyState art="network" compact>{t("pages:networking.gatewayApi.noGrants")}</EmptyState></td>
                                     </tr>
                                 )}
                                 {grants.map((g) => (

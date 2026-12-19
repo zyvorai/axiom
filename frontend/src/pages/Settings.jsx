@@ -25,6 +25,7 @@ import { NAV } from "@/constants/testIds";
 import AiSettingsCard from "@/components/AiSettingsCard";
 import BillingSettingsCard from "@/components/BillingSettingsCard";
 import LanguageSelect from "@/components/LanguageSelect";
+import { EmptyState } from "@/components/Viz";
 
 function Field({ label, id, ...props }) {
     const auto = useId();
@@ -433,7 +434,7 @@ export default function Settings() {
                         {clustersLoading && !clusters.length ? (
                             <Skeleton className="h-24 rounded-xl bg-muted" />
                         ) : (clusters || []).length === 0 ? (
-                            <div className="empty">{t("pages:settings.clusters.empty")}</div>
+                            <div className="empty"><EmptyState art="cluster">{t("pages:settings.clusters.empty")}</EmptyState></div>
                         ) : (
                             <table className="tbl">
                                 <thead>

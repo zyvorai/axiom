@@ -415,7 +415,9 @@ export function CostRightsizing() {
             </div>
             {items.length === 0 ? (
                 <div className="empty" data-testid={T.rsEmpty}>
-                    {data.source === "none" ? t("pages:costPanels.connectPrometheus") : t("pages:costPanels.nothingNeedsAttention")}
+                    <EmptyState art={data.source === "none" ? "list" : "check"}>
+                        {data.source === "none" ? t("pages:costPanels.connectPrometheus") : t("pages:costPanels.nothingNeedsAttention")}
+                    </EmptyState>
                 </div>
             ) : (
                 <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:costPanels.recommendationsRegion")}>

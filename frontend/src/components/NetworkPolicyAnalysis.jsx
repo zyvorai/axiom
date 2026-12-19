@@ -5,6 +5,7 @@ import GlassCard from "@/components/GlassCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { NETPOL } from "@/constants/testIds";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 // Per-pod effective NetworkPolicy position, computed server-side from the
 // selectors (GET /networking/policies/{namespace}/analysis). Read-only.
@@ -139,7 +140,7 @@ export default function NetworkPolicyAnalysis() {
             ) : error ? (
                 <div className="empty">{error}</div>
             ) : !data ? (
-                <div className="empty">{t("pages:networkPolicy.noNamespaces")}</div>
+                <div className="empty"><EmptyState art="network">{t("pages:networkPolicy.noNamespaces")}</EmptyState></div>
             ) : (
                 <>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 pb-3 text-[13px]" data-testid={NETPOL.summary}>
@@ -173,7 +174,7 @@ export default function NetworkPolicyAnalysis() {
                             </p>
                         ))}
                     {data.pods.length === 0 ? (
-                        <div className="empty">{t("pages:networkPolicy.noPods")}</div>
+                        <div className="empty"><EmptyState art="network">{t("pages:networkPolicy.noPods")}</EmptyState></div>
                     ) : (
                         <div className="max-h-[480px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:networkPolicy.region")}>
                             <table className="tbl">

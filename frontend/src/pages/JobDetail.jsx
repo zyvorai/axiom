@@ -8,6 +8,7 @@ import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 function isJobPod(pod, jobName) {
     const labels = pod.labels || {};
@@ -58,7 +59,9 @@ export default function JobDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:jobDetail.backToJobs")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     <Trans i18nKey="pages:jobDetail.notFound" values={{ name: `${ns}/${nm}` }} components={{ code: <span className="mono text-foreground" /> }} />
+</EmptyState>
                 </GlassCard>
             </div>
         );
@@ -116,7 +119,7 @@ export default function JobDetail() {
                     <h2 className="text-[15px]">{t("pages:jobDetail.pods", { n: jobPods.length })}</h2>
                 </div>
                 {jobPods.length === 0 ? (
-                    <div className="empty">{t("pages:jobDetail.noPods")}</div>
+                    <div className="empty"><EmptyState art="box">{t("pages:jobDetail.noPods")}</EmptyState></div>
                 ) : (
                     <table className="tbl">
                         <thead>

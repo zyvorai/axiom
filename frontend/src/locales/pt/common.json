@@ -103,7 +103,20 @@
     "noResults": "Nenhum resultado.",
     "nothingFound": "Nada encontrado.",
     "noMatches": "Nenhuma correspondência para os filtros atuais.",
-    "noData": "Ainda não há dados."
+    "noData": "Ainda não há dados.",
+    "art": {
+      "list": "Ainda não há nada",
+      "search": "Sem correspondências",
+      "shield": "Tudo em ordem",
+      "backup": "Sem backups",
+      "cluster": "Sem clusters",
+      "box": "Sem recursos",
+      "network": "Sem objetos de rede",
+      "key": "Sem segredos ou certificados",
+      "bell": "Sem alertas",
+      "clock": "Sem atividade",
+      "check": "Tudo em ordem"
+    }
   },
   "language": {
     "label": "Idioma",

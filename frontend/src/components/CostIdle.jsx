@@ -4,6 +4,7 @@ import i18n, { formatCurrency } from "@/lib/i18n";
 import { api } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { COST_IDLE as T } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 const errText = (e) => e?.response?.data?.error || e?.message || i18n.t("errors:costPanels.generic");
 const TONE = { high: "var(--green)", medium: "var(--orange)", low: "var(--ink-3)" };
@@ -60,7 +61,7 @@ export function CostIdle() {
                 </div>
             </div>
             {findings.length === 0 ? (
-                <div className="empty" data-testid={T.empty}>{t("pages:costPanels.idle.empty")}</div>
+                <div className="empty" data-testid={T.empty}><EmptyState art="list">{t("pages:costPanels.idle.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:costPanels.idle.title")}>
                     <table className="tbl">

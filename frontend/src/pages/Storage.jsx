@@ -13,6 +13,7 @@ import NamespaceFilter from "@/components/NamespaceFilter";
 import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
+import { EmptyState } from "@/components/Viz";
 
 export default function Storage() {
     const { t } = useTranslation();
@@ -152,7 +153,7 @@ export default function Storage() {
                             {claims.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty">{t("pages:storage.empty")}</div>
+                                        <div className="empty"><EmptyState art="box">{t("pages:storage.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

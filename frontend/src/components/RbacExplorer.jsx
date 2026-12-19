@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RBAC } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 // Read-only RBAC viewer (Ops -> Access). Two views over GET /rbac/subjects,
 // /rbac/subjects/{kind}/{name} and /rbac/who-can. There is deliberately no
@@ -212,7 +213,7 @@ export function RbacBySubject() {
             <div className="grid g2">
                 <div className="card p-0">
                     {rows.length === 0 ? (
-                        <div className="empty">{t("pages:rbac.noSubjects")}</div>
+                        <div className="empty"><EmptyState art="shield">{t("pages:rbac.noSubjects")}</EmptyState></div>
                     ) : (
                         <div className="max-h-[560px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:rbac.subjects")}>
                             <table className="tbl">
@@ -404,7 +405,7 @@ export function RbacWhoCan() {
                         <span className="r text-[12.5px] text-ink-3">{t("pages:rbac.who.grants", { n: result.allowed.length })}</span>
                     </div>
                     {result.allowed.length === 0 ? (
-                        <div className="empty">{t("pages:rbac.who.none")}</div>
+                        <div className="empty"><EmptyState art="shield">{t("pages:rbac.who.none")}</EmptyState></div>
                     ) : (
                         <div className="max-h-[480px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:rbac.who.results")}>
                             <table className="tbl">

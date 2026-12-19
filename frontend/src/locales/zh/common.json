@@ -103,7 +103,20 @@
     "noResults": "无结果。",
     "nothingFound": "未找到任何内容。",
     "noMatches": "没有符合当前筛选条件的结果。",
-    "noData": "暂无数据。"
+    "noData": "暂无数据。",
+    "art": {
+      "list": "暂无内容",
+      "search": "没有匹配项",
+      "shield": "一切正常",
+      "backup": "暂无备份",
+      "cluster": "暂无集群",
+      "box": "暂无资源",
+      "network": "暂无网络对象",
+      "key": "暂无密钥或证书",
+      "bell": "暂无告警",
+      "clock": "暂无活动",
+      "check": "一切正常"
+    }
   },
   "language": {
     "label": "语言",

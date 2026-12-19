@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { READINESS as T } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 const errText = (e) => e?.response?.data?.error || e?.message || i18n.t("errors:costPanels.generic");
 const TONE = {
@@ -83,7 +84,7 @@ function BackupCoverage() {
                 </div>
             </div>
             {items.length === 0 ? (
-                <div className="empty" data-testid={T.backupEmpty}>{t("pages:readiness.backup.empty")}</div>
+                <div className="empty" data-testid={T.backupEmpty}><EmptyState art="backup">{t("pages:readiness.backup.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:readiness.backup.title")}>
                     <table className="tbl">
@@ -143,7 +144,7 @@ function DisruptionAudit() {
             <div className="panel-h">{t("pages:readiness.disruption.title")}</div>
             <div className="border-b border-border px-4 py-2.5 text-[12.5px] text-ink-3">{t("pages:readiness.disruption.intro")}</div>
             {findings.length === 0 ? (
-                <div className="empty" data-testid={T.disruptionEmpty}>{t("pages:readiness.disruption.empty")}</div>
+                <div className="empty" data-testid={T.disruptionEmpty}><EmptyState art="backup">{t("pages:readiness.disruption.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:readiness.disruption.title")}>
                     <table className="tbl">
@@ -229,7 +230,7 @@ function ApiDeprecations() {
                         {t("pages:readiness.deprecations.summary", { removed: result.removed, deprecated: result.deprecated, objects: result.objects })}
                     </div>
                     {(result.findings || []).length === 0 ? (
-                        <div className="empty" data-testid={T.deprecationsClean}>{t("pages:readiness.deprecations.clean")}</div>
+                        <div className="empty" data-testid={T.deprecationsClean}><EmptyState art="check">{t("pages:readiness.deprecations.clean")}</EmptyState></div>
                     ) : (
                         <div className="max-h-[50vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:readiness.deprecations.title")}>
                             <table className="tbl">
@@ -311,7 +312,7 @@ function HygieneAudit({ kind, endpoint }) {
                 {t("pages:readiness.hygiene.summary", { scanned: data.summary?.scanned ?? 0, total: data.summary?.total ?? 0 })}
             </div>
             {findings.length === 0 ? (
-                <div className="empty" data-testid={T.auditEmpty(kind)}>{t("pages:readiness.hygiene.empty")}</div>
+                <div className="empty" data-testid={T.auditEmpty(kind)}><EmptyState art="backup">{t("pages:readiness.hygiene.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={title}>
                     <table className="tbl">

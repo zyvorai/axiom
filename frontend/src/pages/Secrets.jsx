@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { CERTS, EXTERNAL_SECRETS } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 const SECRET_TYPES = ["Opaque", "kubernetes.io/tls", "kubernetes.io/dockerconfigjson", "kubernetes.io/basic-auth"];
 
@@ -151,7 +152,7 @@ function ExternalSecretsSection() {
             </div>
             {!rep && <Skeleton className="m-4 h-16 rounded-xl bg-muted" />}
             {rep && !rep.available && (
-                <div className="empty" data-testid={EXTERNAL_SECRETS.unavailable}>{t("pages:secrets.external.unavailable")}</div>
+                <div className="empty" data-testid={EXTERNAL_SECRETS.unavailable}><EmptyState art="key" compact>{t("pages:secrets.external.unavailable")}</EmptyState></div>
             )}
             {rep?.available && (
                 <>
@@ -205,7 +206,7 @@ function ExternalSecretsSection() {
                                 {items.length === 0 && (
                                     <tr>
                                         <td colSpan={7}>
-                                            <div className="empty">{t("pages:secrets.external.empty")}</div>
+                                            <div className="empty"><EmptyState art="key">{t("pages:secrets.external.empty")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -242,7 +243,7 @@ function ExternalSecretsSection() {
                                 {stores.length === 0 && (
                                     <tr>
                                         <td colSpan={5}>
-                                            <div className="empty">{t("pages:secrets.external.storesEmpty")}</div>
+                                            <div className="empty"><EmptyState art="key">{t("pages:secrets.external.storesEmpty")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -287,7 +288,7 @@ function CertificatesSection() {
             </div>
             {!inv && <Skeleton className="m-4 h-16 rounded-xl bg-muted" />}
             {inv && !inv.available && (
-                <div className="empty" data-testid={CERTS.unavailable}>{t("pages:secrets.certs.unavailable")}</div>
+                <div className="empty" data-testid={CERTS.unavailable}><EmptyState art="key" compact>{t("pages:secrets.certs.unavailable")}</EmptyState></div>
             )}
             {inv?.available && (
                 <>
@@ -328,7 +329,7 @@ function CertificatesSection() {
                                 {certs.length === 0 && (
                                     <tr>
                                         <td colSpan={7}>
-                                            <div className="empty">{t("pages:secrets.certs.empty")}</div>
+                                            <div className="empty"><EmptyState art="key">{t("pages:secrets.certs.empty")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -365,7 +366,7 @@ function CertificatesSection() {
                                 {issuers.length === 0 && (
                                     <tr>
                                         <td colSpan={5}>
-                                            <div className="empty">{t("pages:secrets.certs.issuersEmpty")}</div>
+                                            <div className="empty"><EmptyState art="key">{t("pages:secrets.certs.issuersEmpty")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -398,7 +399,7 @@ function CertificatesSection() {
                                 {failures.length === 0 && (
                                     <tr>
                                         <td colSpan={4}>
-                                            <div className="empty">{t("pages:secrets.certs.failEmpty")}</div>
+                                            <div className="empty"><EmptyState art="key">{t("pages:secrets.certs.failEmpty")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -535,7 +536,7 @@ export default function Secrets() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={6}>
-                                        <div className="empty">{t("pages:secrets.empty")}</div>
+                                        <div className="empty"><EmptyState art="key">{t("pages:secrets.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

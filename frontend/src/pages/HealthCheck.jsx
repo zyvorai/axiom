@@ -11,6 +11,7 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { useTranslation } from "react-i18next";
 import { dateFnsLocale } from "@/lib/i18n";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/Viz";
 
 function relTime(iso) {
     try {
@@ -172,8 +173,9 @@ export default function HealthCheck() {
                     <GlassCard className="overflow-hidden p-0">
                         {shown.length === 0 ? (
                             <div className="empty" data-testid={HEALTH.clean}>
-                                <CheckCircle2 size={20} className="mx-auto mb-2 text-tone-green" aria-hidden="true" />
-                                {all.length === 0 ? t("pages:healthCheck.noProblems") : t("pages:healthCheck.noFindingsAtSeverity")}
+                                <EmptyState art="check">
+                                    {all.length === 0 ? t("pages:healthCheck.noProblems") : t("pages:healthCheck.noFindingsAtSeverity")}
+                                </EmptyState>
                             </div>
                         ) : (
                             <ul>

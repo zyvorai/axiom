@@ -19,6 +19,7 @@ import { resolveIcon } from "@/constants/navItems";
 import { usePageTitle } from "@/lib/pageTitle";
 import { useConfirm } from "@/components/ConfirmDialog";
 import CodeEditor from "@/components/CodeEditor";
+import { EmptyState } from "@/components/Viz";
 
 function fieldValue(row, path) {
     if (path === "name") return row?.metadata?.name ?? row?.name;
@@ -132,7 +133,7 @@ export default function PluginView() {
         return (
             <div className="page">
                 <GlassCard>
-                    <div className="empty">{t("pages:pluginView.notFound", { id: pluginId })}</div>
+                    <div className="empty"><EmptyState art="box">{t("pages:pluginView.notFound", { id: pluginId })}</EmptyState></div>
                 </GlassCard>
             </div>
         );
