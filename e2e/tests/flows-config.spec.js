@@ -802,8 +802,12 @@ test.describe("NetworkPolicy + ApplyManifestDialog", () => {
     await expect(box).toHaveText(/mapping values are not allowed here/);
 
     mode = "abort";
+    // Wait for this request to actually fail before changing `mode` again: the 400 box is still on screen,
+    // so "box is visible" alone would let the next step flip the mode while the aborted POST is in flight.
+    const failed = page.waitForEvent("requestfailed", (r) => new URL(r.url()).pathname === "/api/v1/apply");
     await apply.click();
-    await expect(box).toBeVisible();
+    await failed;
+    await expect(box).toHaveText(/Network Error/);
     await expect(box).not.toHaveText(/Applied/);
     expect(((await box.textContent()) || "").trim().length).toBeGreaterThan(0);
 
