@@ -12,7 +12,15 @@ import (
 // podProxyCapabilities).
 func RegisterRealtime(mux *http.ServeMux, provider platform.Provider, podProxy func() string) {
 	mux.HandleFunc("GET /api/v1/realtime/capabilities", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, podProxyCapabilities(map[string]any{"interactiveExec": true, "logFollow": true, "mode": "kubernetes"}, podProxy))
+		// A kubernetes-tagged binary can still run the demo provider
+		// (AXIOM_MODE=demo); there is no cluster to exec into, so only offer
+		// the interactive terminal when the live provider is Kubernetes.
+		_, live := platform.CurrentKubernetesProvider(r.Context(), provider)
+		mode := "demo"
+		if live {
+			mode = "kubernetes"
+		}
+		writeJSON(w, 200, podProxyCapabilities(map[string]any{"interactiveExec": live, "logFollow": true, "mode": mode}, podProxy))
 	})
 	mux.HandleFunc("GET /api/v1/pods/{namespace}/{name}/terminal", func(w http.ResponseWriter, r *http.Request) {
 		p, ok := platform.CurrentKubernetesProvider(r.Context(), provider)
