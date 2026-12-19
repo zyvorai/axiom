@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import Stepper from "@/components/Stepper";
+import { RingGauge, StatusBar, SummaryCard, MiniBar, tallyStatus, toneForPct } from "@/components/Viz";
 import {
     DropdownMenu,
     DropdownMenuTrigger,
@@ -737,7 +738,21 @@ export default function Workloads() {
                 }
             />
 
-            <GlassCard className="overflow-hidden">
+            {rows.length > 0 && (() => {
+                const full = rows.filter((w) => w.desired > 0 && w.ready >= w.desired).length;
+                const pct = Math.round((full / rows.length) * 100);
+                return (
+                    <SummaryCard
+                        ring={<RingGauge value={full} max={rows.length} size={72} stroke={7} tone={toneForPct(pct, true)} ariaLabel={t("pages:viz.gauge", { label: t("pages:viz.workloadsTitle"), value: full, max: rows.length })} />}
+                        title={t("pages:viz.workloadsTitle")}
+                        lead={t("pages:viz.workloadsLead", { ready: full, count: rows.length })}
+                    >
+                        <StatusBar thin segments={tallyStatus(rows, (w) => w.status, t)} />
+                    </SummaryCard>
+                );
+            })()}
+
+            <GlassCard className="overflow-hidden p-0">
                 <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:workloads.title")}>
                     <Table>
                         <TableHeader className="sticky top-0 z-10 backdrop-blur-xl bg-background/60">
@@ -782,7 +797,15 @@ export default function Workloads() {
                                     <TableCell className="mono text-xs">{w.namespace}</TableCell>
                                     <TableCell className="text-xs">{w.kind}</TableCell>
                                     <TableCell className="mono tabular-nums">{w.desired}</TableCell>
-                                    <TableCell className="mono tabular-nums">{w.ready}</TableCell>
+                                    <TableCell className="mono tabular-nums">
+                                        <MiniBar
+                                            value={w.ready}
+                                            max={w.desired}
+                                            tone={w.desired > 0 && w.ready >= w.desired ? "green" : w.ready > 0 ? "amber" : w.desired > 0 ? "red" : "muted"}
+                                            text={w.ready}
+                                            ariaLabel={t("pages:viz.readyReplicas", { ready: w.ready, desired: w.desired })}
+                                        />
+                                    </TableCell>
                                     <TableCell className="mono tabular-nums">{w.available}</TableCell>
                                     <TableCell>
                                         <StatusBadge status={w.status} />

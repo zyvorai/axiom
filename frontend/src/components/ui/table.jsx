@@ -1,12 +1,13 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import "@/styles/surfaces.css"
 
 const Table = React.forwardRef(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto" tabIndex={0} role="region" aria-label="Table">
+  <div className="ui-table-wrap" tabIndex={0} role="region" aria-label="Table">
     <table
       ref={ref}
-      className={cn("w-full caption-bottom text-sm", className)}
+      className={cn("ui-table w-full caption-bottom text-sm", className)}
       {...props} />
   </div>
 ))

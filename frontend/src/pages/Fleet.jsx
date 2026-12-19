@@ -8,6 +8,7 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { Trans, useTranslation } from "react-i18next";
 import i18n, { dateFnsLocale } from "@/lib/i18n";
 import GlassCard from "@/components/GlassCard";
+import { EmptyState, RingGauge, StatusBar, SummaryCard, toneForPct } from "@/components/Viz";
 import PageHeader from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FLEET, FLEET_HISTORY as H } from "@/constants/testIds";
@@ -491,6 +492,24 @@ export default function Fleet() {
                         {stat("warnings", t("pages:fleet.summary.warnings"), s.warnings)}
                     </div>
 
+                    {s.clusters > 0 && (
+                        <SummaryCard
+                            ring={<RingGauge value={s.healthy} max={s.clusters} size={72} stroke={7} tone={toneForPct((s.healthy / s.clusters) * 100, true)} ariaLabel={t("pages:viz.gauge", { label: t("pages:viz.fleetTitle"), value: s.healthy, max: s.clusters })} />}
+                            title={t("pages:viz.fleetTitle")}
+                            lead={t("pages:viz.fleetLead", { healthy: s.healthy, total: s.clusters })}
+                        >
+                            <StatusBar
+                                thin
+                                segments={[
+                                    { key: "healthy", label: t("pages:viz.healthy"), value: s.healthy, tone: "green" },
+                                    { key: "degraded", label: t("pages:viz.degraded"), value: s.degraded, tone: "orange" },
+                                    { key: "unreachable", label: t("pages:viz.unreachable"), value: s.unreachable, tone: "red" },
+                                    { key: "unknown", label: t("pages:viz.unknown"), value: Math.max(0, s.clusters - s.healthy - s.degraded - s.unreachable), tone: "muted" },
+                                ]}
+                            />
+                        </SummaryCard>
+                    )}
+
                     <div className="flex items-center justify-end gap-2 text-xs text-ink-3">
                         <label htmlFor="fleet-history-window">{t("pages:fleet.history.label")}</label>
                         <select id="fleet-history-window" data-testid={H.window} className="select" value={histWindow} onChange={(e) => setHistWindow(e.target.value)}>
@@ -505,7 +524,7 @@ export default function Fleet() {
                     {fleet.clusters.length === 0 ? (
                         <GlassCard className="p-6">
                             <div className="empty" data-testid={FLEET.empty}>
-                                {t("pages:fleet.empty")}
+                                <EmptyState art="cluster">{t("pages:fleet.empty")}</EmptyState>
                             </div>
                         </GlassCard>
                     ) : (

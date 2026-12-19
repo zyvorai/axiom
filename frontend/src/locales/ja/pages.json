@@ -1982,5 +1982,34 @@
         "intro": "セレクターに一致する Pod がない、または準備完了の Pod がない Service です。読み取り専用。"
       }
     }
+  },
+  "viz": {
+    "breakdown": "ステータスの内訳",
+    "gauge": "{{label}}: {{max}} 中 {{value}}",
+    "percent": "{{label}}: {{pct}} パーセント",
+    "workloadsTitle": "ワークロードの状態",
+    "workloadsLead_other": "{{count}} 件中 {{ready}} 件が完全に準備完了",
+    "readyReplicas": "{{desired}} レプリカ中 {{ready}} が準備完了",
+    "podsTitle": "Pod のフェーズ",
+    "podsLead_other": "現在のビューに {{count}} 個の Pod",
+    "podsInUse": "Pod 容量",
+    "claimsTitle": "クレームの状態",
+    "claimsLead_other": "現在のビューに {{count}} 件のクレーム",
+    "fleetTitle": "フリートの状態",
+    "fleetLead": "{{total}} クラスター中 {{healthy}} が正常",
+    "securityTitle": "重大度別の脆弱性",
+    "securityLead_other": "全レポートで {{count}} 件の検出",
+    "backupsTitle": "保護の状態",
+    "backupsLead_other": "{{count}} 件のスナップショットとバックアップ",
+    "budgetTitle": "予算の使用状況",
+    "budgetLead": "今月 {{budget}} 中 {{current}}",
+    "critical": "重大",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "healthy": "正常",
+    "degraded": "低下",
+    "unreachable": "到達不可",
+    "unknown": "不明"
   }
 }

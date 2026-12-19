@@ -1994,5 +1994,39 @@
         "intro": "Services whose selector finds no Pod, or only Pods that are not ready. Read-only."
       }
     }
+  },
+  "viz": {
+    "breakdown": "Status breakdown",
+    "gauge": "{{label}}: {{value}} of {{max}}",
+    "percent": "{{label}}: {{pct}} percent",
+    "workloadsTitle": "Workload health",
+    "workloadsLead_one": "{{ready}} of {{count}} workload fully ready",
+    "workloadsLead_other": "{{ready}} of {{count}} workloads fully ready",
+    "readyReplicas": "{{ready}} of {{desired}} replicas ready",
+    "podsTitle": "Pod phases",
+    "podsLead_one": "{{count}} pod in the current view",
+    "podsLead_other": "{{count}} pods in the current view",
+    "podsInUse": "Pod capacity",
+    "claimsTitle": "Claim status",
+    "claimsLead_one": "{{count}} claim in the current view",
+    "claimsLead_other": "{{count}} claims in the current view",
+    "fleetTitle": "Fleet health",
+    "fleetLead": "{{healthy}} of {{total}} clusters healthy",
+    "securityTitle": "Vulnerabilities by severity",
+    "securityLead_one": "{{count}} finding across all reports",
+    "securityLead_other": "{{count}} findings across all reports",
+    "backupsTitle": "Protection status",
+    "backupsLead_one": "{{count}} snapshot or backup",
+    "backupsLead_other": "{{count}} snapshots and backups",
+    "budgetTitle": "Budget use",
+    "budgetLead": "{{current}} of {{budget}} this month",
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "healthy": "Healthy",
+    "degraded": "Degraded",
+    "unreachable": "Unreachable",
+    "unknown": "Unknown"
   }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import { formatDate } from "@/lib/i18n";
 import GlassCard from "@/components/GlassCard";
+import { EmptyState, StatusBar, SummaryCard, RingGauge, tallyStatus, toneForPct } from "@/components/Viz";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,7 +32,9 @@ function Section({ title, icon: Icon, rows, columns, empty, action }) {
                 {action && <span className="r">{action}</span>}
             </div>
             {rows.length === 0 ? (
-                <div className="empty">{empty}</div>
+                <div className="empty">
+                    <EmptyState art="backup">{empty}</EmptyState>
+                </div>
             ) : (
                 <div className="overflow-x-auto max-h-[360px] overflow-y-auto" tabIndex={0} role="region" aria-label={title}>
                     <table className="tbl">
@@ -265,6 +268,22 @@ export default function Backups() {
                     </>
                 }
             />
+
+            {(() => {
+                const all = [...snapshots.map((s) => s.status), ...(veleroBackups || []).map((b) => b.phase)];
+                if (all.length === 0) return null;
+                const ok = all.filter((s) => ["Ready", "Complete", "Completed", "Healthy", "Bound", "Running"].includes(s)).length;
+                const pct = Math.round((ok / all.length) * 100);
+                return (
+                    <SummaryCard
+                        ring={<RingGauge value={ok} max={all.length} size={72} stroke={7} tone={toneForPct(pct, true)} ariaLabel={t("pages:viz.gauge", { label: t("pages:viz.backupsTitle"), value: ok, max: all.length })} />}
+                        title={t("pages:viz.backupsTitle")}
+                        lead={t("pages:viz.backupsLead", { count: all.length })}
+                    >
+                        <StatusBar thin segments={tallyStatus(all, (s) => s, t)} />
+                    </SummaryCard>
+                );
+            })()}
 
             <Section
                 title={t("pages:backups.snapshots.title")}

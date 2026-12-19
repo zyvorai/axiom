@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
+import { RingGauge, toneForPct } from "@/components/Viz";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Cpu, MemoryStick, Boxes, Server, Ban, CheckCircle2, LogOut, CircuitBoard } from "lucide-react";
 import { NODES } from "@/constants/testIds";
@@ -85,6 +86,22 @@ export default function Nodes() {
                         <div className="-mt-2 mb-3.5 text-[12.5px] text-ink-3">
                             {n.role} · {n.internalIp}
                         </div>
+
+                        {Number(n.allocatablePods) > 0 && (
+                            <div className="ui-gauges">
+                                <span className="ui-gauge-cap">
+                                    <RingGauge
+                                        value={Number(n.pods)}
+                                        max={Number(n.allocatablePods)}
+                                        size={68}
+                                        stroke={7}
+                                        tone={toneForPct((Number(n.pods) / Number(n.allocatablePods)) * 100)}
+                                        ariaLabel={t("pages:viz.gauge", { label: t("pages:viz.podsInUse"), value: n.pods, max: n.allocatablePods })}
+                                    />
+                                    {t("pages:viz.podsInUse")}
+                                </span>
+                            </div>
+                        )}
 
                         <div className="tile-specs c2">
                             <div>

@@ -1982,5 +1982,34 @@
         "intro": "选择器找不到任何 Pod，或只有未就绪 Pod 的 Service。只读。"
       }
     }
+  },
+  "viz": {
+    "breakdown": "状态分布",
+    "gauge": "{{label}}：{{value}} / {{max}}",
+    "percent": "{{label}}：{{pct}}%",
+    "workloadsTitle": "工作负载健康",
+    "workloadsLead_other": "{{count}} 个工作负载中 {{ready}} 个完全就绪",
+    "readyReplicas": "{{desired}} 个副本中 {{ready}} 个就绪",
+    "podsTitle": "Pod 阶段",
+    "podsLead_other": "当前视图中有 {{count}} 个 Pod",
+    "podsInUse": "Pod 容量",
+    "claimsTitle": "声明状态",
+    "claimsLead_other": "当前视图中有 {{count}} 个声明",
+    "fleetTitle": "集群组健康",
+    "fleetLead": "{{total}} 个集群中 {{healthy}} 个健康",
+    "securityTitle": "按严重程度划分的漏洞",
+    "securityLead_other": "所有报告共 {{count}} 项发现",
+    "backupsTitle": "保护状态",
+    "backupsLead_other": "{{count}} 个快照和备份",
+    "budgetTitle": "预算使用",
+    "budgetLead": "本月 {{budget}} 中已用 {{current}}",
+    "critical": "严重",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "healthy": "健康",
+    "degraded": "降级",
+    "unreachable": "无法访问",
+    "unknown": "未知"
   }
 }
