@@ -129,7 +129,12 @@
       "system": "Passa al tema di sistema"
     },
     "shortcuts": "Scorciatoie da tastiera",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "recent": "Recenti",
+    "quickActions": "Azioni rapide",
+    "cordonNode": "Cordon nodo {{name}}",
+    "uncordonNode": "Uncordon nodo {{name}}",
+    "restartWorkload": "Riavvia {{name}}"
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",

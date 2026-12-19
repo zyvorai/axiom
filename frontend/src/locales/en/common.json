@@ -139,5 +139,30 @@
   "terminal": {
     "title": "Terminal",
     "output": "Terminal output"
+  },
+  "ui": {
+    "table": {
+      "tools": "Table tools",
+      "filter": "Filter rows",
+      "filterPlaceholder": "Filter…",
+      "count": "{{shown}} of {{total}} rows",
+      "none": "No rows match",
+      "density": "Row density",
+      "comfortable": "Comfortable",
+      "compact": "Compact",
+      "rows": "{{total}} rows"
+    },
+    "empty": {
+      "clearSearch": "Clear search"
+    },
+    "copy": {
+      "label": "Copy {{what}}",
+      "done": "Copied {{what}}"
+    },
+    "undo": {
+      "label": "Undo",
+      "done": "Undone",
+      "failed": "Could not undo"
+    }
   }
 }

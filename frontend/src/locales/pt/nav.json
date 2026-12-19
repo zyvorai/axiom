@@ -129,7 +129,12 @@
       "system": "Mudar tema para sistema"
     },
     "shortcuts": "Atalhos de teclado",
-    "signOut": "Sair"
+    "signOut": "Sair",
+    "recent": "Recentes",
+    "quickActions": "Ações rápidas",
+    "cordonNode": "Isolar nó {{name}}",
+    "uncordonNode": "Liberar nó {{name}}",
+    "restartWorkload": "Reiniciar {{name}}"
   },
   "shortcuts": {
     "title": "Atalhos de teclado",

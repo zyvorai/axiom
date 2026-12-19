@@ -37,6 +37,7 @@ import {
     Terminal as TerminalIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { toastUndo } from "@/lib/undo";
 import { useConfirm } from "@/components/ConfirmDialog";
 import NodeShellPanel from "@/components/NodeShellPanel";
 import NodeDrainWizard from "@/components/NodeDrainWizard";
@@ -235,7 +236,13 @@ export default function NodeDetail() {
         setBusy(action);
         try {
             await api.post(`/nodes/${encodeURIComponent(name)}/${path}`);
-            toast.success(nodeActionRequested(t, action, name));
+            const back = { cordon: "uncordon", uncordon: "cordon" }[action];
+            if (back) {
+                toastUndo(nodeActionRequested(t, action, name), async () => {
+                    await api.post(`/nodes/${encodeURIComponent(name)}/${back}`);
+                    await load();
+                });
+            } else toast.success(nodeActionRequested(t, action, name));
             await load();
         } catch (e) {
             toast.error(nodeActionFailed(t, action), { description: e?.response?.data?.error || e.message });

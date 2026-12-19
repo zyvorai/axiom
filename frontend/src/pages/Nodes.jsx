@@ -10,6 +10,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Cpu, MemoryStick, Boxes, Server, Ban, CheckCircle2, LogOut, CircuitBoard } from "lucide-react";
 import { NODES } from "@/constants/testIds";
 import { toast } from "sonner";
+import { toastUndo } from "@/lib/undo";
+
+// the one-click inverse of a node action (drain has none: it goes through its own confirm flow)
+const INVERSE = { cordon: "uncordon", uncordon: "cordon" };
 import { useTranslation } from "react-i18next";
 
 // Toast texts per node action (static keys so every string is checked).
@@ -47,7 +51,13 @@ export default function Nodes() {
         setBusy(`${name}:${action}`);
         try {
             await api.post(`/nodes/${encodeURIComponent(name)}/${path}`);
-            toast.success(nodeActionRequested(t, action, name));
+            const back = INVERSE[action];
+            if (back) {
+                toastUndo(nodeActionRequested(t, action, name), async () => {
+                    await api.post(`/nodes/${encodeURIComponent(name)}/${back}`);
+                    await load();
+                });
+            } else toast.success(nodeActionRequested(t, action, name));
             await load();
         } catch (e) {
             toast.error(nodeActionFailed(t, action), { description: e?.response?.data?.error || e.message });

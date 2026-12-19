@@ -60,6 +60,7 @@ import {
     Boxes,
 } from "lucide-react";
 import { toast } from "sonner";
+import { toastUndo } from "@/lib/undo";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/components/ConfirmDialog";
 import SearchBox from "@/components/SearchBox";
@@ -225,7 +226,13 @@ function WorkloadActions({ w, onChanged, onScale, onRollout }) {
         setBusy(action);
         try {
             await api.post(`/workloads/${w.namespace}/${w.kind}/${encodeURIComponent(w.name)}/${action}`);
-            toast.success(t("toasts:workloads.workloadActionRequested", { name: w.name, action }));
+            const back = { start: "stop", stop: "start" }[action];
+            if (back) {
+                toastUndo(t("toasts:workloads.workloadActionRequested", { name: w.name, action }), async () => {
+                    await api.post(`/workloads/${w.namespace}/${w.kind}/${encodeURIComponent(w.name)}/${back}`);
+                    onChanged();
+                });
+            } else toast.success(t("toasts:workloads.workloadActionRequested", { name: w.name, action }));
             onChanged();
         } catch (e) {
             toast.error(t("toasts:workloads.actionFailed", { action }), { description: e?.response?.data?.error || e.message });
@@ -753,7 +760,7 @@ export default function Workloads() {
             })()}
 
             <GlassCard className="overflow-hidden p-0">
-                <div className="max-h-[65vh] overflow-auto scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:workloads.title")}>
+                <div className="tbl-scroll scrollbar-thin" tabIndex={0} role="region" aria-label={t("pages:workloads.title")}>
                     <Table>
                         <TableHeader className="sticky top-0 z-10 backdrop-blur-xl bg-background/60">
                             <TableRow className="hover:bg-transparent">

@@ -129,7 +129,12 @@
       "system": "Passer au thème du système"
     },
     "shortcuts": "Raccourcis clavier",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "recent": "Récents",
+    "quickActions": "Actions rapides",
+    "cordonNode": "Isoler le nœud {{name}}",
+    "uncordonNode": "Rétablir le nœud {{name}}",
+    "restartWorkload": "Redémarrer {{name}}"
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

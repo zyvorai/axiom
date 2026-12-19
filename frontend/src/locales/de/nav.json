@@ -129,7 +129,12 @@
       "system": "Zum System-Design wechseln"
     },
     "shortcuts": "Tastenkürzel",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "recent": "Zuletzt besucht",
+    "quickActions": "Schnellaktionen",
+    "cordonNode": "Knoten {{name}} sperren",
+    "uncordonNode": "Knoten {{name}} freigeben",
+    "restartWorkload": "{{name}} neu starten"
   },
   "shortcuts": {
     "title": "Tastenkürzel",

@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { CalendarClock, PlayCircle, Boxes, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { toastUndo } from "@/lib/undo";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/components/ConfirmDialog";
 import SearchBox from "@/components/SearchBox";
@@ -99,7 +100,10 @@ export default function Jobs() {
     const setSuspend = async (c, suspend) => {
         try {
             await api.post(`/cronjobs/${c.namespace}/${encodeURIComponent(c.name)}/suspend`, { suspend });
-            toast.success(suspend ? t("toasts:jobs.suspended", { name: c.name }) : t("toasts:jobs.resumed", { name: c.name }));
+            toastUndo(suspend ? t("toasts:jobs.suspended", { name: c.name }) : t("toasts:jobs.resumed", { name: c.name }), async () => {
+                await api.post(`/cronjobs/${c.namespace}/${encodeURIComponent(c.name)}/suspend`, { suspend: !suspend });
+                load();
+            });
             load();
         } catch (e) {
             toast.error(t("toasts:jobs.updateFailed"), { description: e?.response?.data?.error || e.message });
