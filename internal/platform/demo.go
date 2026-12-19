@@ -47,6 +47,11 @@ func NewDemoProvider() *DemoProvider {
 		d.workloads[key(w.Namespace, w.Kind, w.Name)] = w
 		d.rebuildPodsLocked(w)
 	}
+	// Namespaces that hold demo objects without a workload (the demo's HPA, PVC, VM and certificate
+	// findings point at them), so every link in the demo resolves.
+	for _, n := range []string{"default", "axiom-system", "labs"} {
+		d.namespaces[n] = &Namespace{Name: n, Status: "Active", Age: "30d"}
+	}
 	return d
 }
 
