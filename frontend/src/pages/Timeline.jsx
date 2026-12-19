@@ -11,6 +11,7 @@ import { TIMELINE } from "@/constants/testIds";
 import { objectHref, relTime } from "@/lib/troubleshoot";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/lib/i18n";
+import { EmptyState } from "@/components/Viz";
 
 const SOURCES = ["event", "audit", "alert", "rollout"];
 const sinceOptions = (t) => [
@@ -233,7 +234,7 @@ export default function Timeline() {
                                     <tr>
                                         <td colSpan={6}>
                                             <div className="empty" data-testid={TIMELINE.empty}>
-                                                {t("pages:timeline.empty")}
+                                                <EmptyState art="clock" compact>{t("pages:timeline.empty")}</EmptyState>
                                             </div>
                                         </td>
                                     </tr>

@@ -103,7 +103,20 @@
     "noResults": "Keine Ergebnisse.",
     "nothingFound": "Nichts gefunden.",
     "noMatches": "Keine Treffer für die aktuellen Filter.",
-    "noData": "Noch keine Daten."
+    "noData": "Noch keine Daten.",
+    "art": {
+      "list": "Noch nichts vorhanden",
+      "search": "Keine Treffer",
+      "shield": "Alles in Ordnung",
+      "backup": "Noch keine Backups",
+      "cluster": "Noch keine Cluster",
+      "box": "Noch keine Ressourcen",
+      "network": "Keine Netzwerkobjekte",
+      "key": "Keine Secrets oder Zertifikate",
+      "bell": "Keine Alarme",
+      "clock": "Noch keine Aktivität",
+      "check": "Alles in Ordnung"
+    }
   },
   "language": {
     "label": "Sprache",

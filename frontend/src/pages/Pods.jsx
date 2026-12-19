@@ -33,6 +33,7 @@ import NamespaceFilter from "@/components/NamespaceFilter";
 import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
+import { EmptyState } from "@/components/Viz";
 
 function ExecDialog({ pod, onOpenChange }) {
     const { t } = useTranslation();
@@ -305,7 +306,7 @@ export default function Pods() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={10}>
-                                        <div className="empty">{t("pages:pods.noMatches")}</div>
+                                        <div className="empty"><EmptyState art="search">{t("pages:pods.noMatches")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

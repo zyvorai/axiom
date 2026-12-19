@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 export default function PlatformIntents() {
     const { t } = useTranslation();
@@ -108,7 +109,7 @@ export default function PlatformIntents() {
                             {items.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty">{t("pages:platformIntents.empty")}</div>
+                                        <div className="empty"><EmptyState art="list">{t("pages:platformIntents.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

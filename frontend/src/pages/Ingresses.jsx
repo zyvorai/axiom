@@ -11,6 +11,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 function providerTone(provider) {
     switch (provider) {
@@ -171,7 +172,7 @@ export default function Ingresses() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty">{t("pages:ingresses.empty")}</div>
+                                        <div className="empty"><EmptyState art="network">{t("pages:ingresses.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}
@@ -236,7 +237,7 @@ export default function Ingresses() {
                                     <tr>
                                         <td colSpan={9}>
                                             <div className="empty">
-                                                {gateways === null ? t("common:states.loading") : t("pages:ingresses.noGateways")}
+                                                {gateways === null ? t("common:states.loading") : <EmptyState art="network" compact>{t("pages:ingresses.noGateways")}</EmptyState>}
                                             </div>
                                         </td>
                                     </tr>

@@ -191,6 +191,13 @@
 .ui-empty .ui-art-fill {
   fill: var(--bg-3);
 }
+.ui-empty-compact svg {
+  width: 96px;
+  margin-bottom: 4px;
+}
+.ui-empty-compact b {
+  font-size: 15px;
+}
 .ui-empty b {
   display: block;
   color: var(--ink);

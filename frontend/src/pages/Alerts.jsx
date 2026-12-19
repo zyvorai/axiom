@@ -12,6 +12,7 @@ import { AlertTriangle, BellOff, Plus } from "lucide-react";
 import { resourceHref } from "@/lib/resourceHref";
 import { RunAgentButton } from "@/components/RunAgentButton";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/Viz";
 
 function relTime(iso) {
     try {
@@ -170,14 +171,14 @@ export default function Alerts() {
                                 {am.available && firing.length === 0 && (
                                     <tr>
                                         <td colSpan={4}>
-                                            <div className="empty">{t("pages:alerts.noFiring")}</div>
+                                            <div className="empty"><EmptyState art="check">{t("pages:alerts.noFiring")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
                                 {!am.available && (
                                     <tr>
                                         <td colSpan={4}>
-                                            <div className="empty">{t("pages:alerts.amNotConfigured")}</div>
+                                            <div className="empty"><EmptyState art="bell">{t("pages:alerts.amNotConfigured")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -253,7 +254,7 @@ export default function Alerts() {
                                 {(silences.silences || []).length === 0 && (
                                     <tr>
                                         <td colSpan={4}>
-                                            <div className="empty">{t("pages:alerts.noSilences")}</div>
+                                            <div className="empty"><EmptyState art="bell">{t("pages:alerts.noSilences")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}
@@ -321,7 +322,7 @@ export default function Alerts() {
                             {warnings.length === 0 && (
                                 <tr>
                                     <td colSpan={5}>
-                                        <div className="empty">{t("pages:alerts.noWarnings")}</div>
+                                        <div className="empty"><EmptyState art="check">{t("pages:alerts.noWarnings")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}
@@ -354,7 +355,7 @@ export default function Alerts() {
                             {rules.length === 0 && (
                                 <tr>
                                     <td colSpan={4}>
-                                        <div className="empty">{t("pages:alerts.noRules")}</div>
+                                        <div className="empty"><EmptyState art="bell">{t("pages:alerts.noRules")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

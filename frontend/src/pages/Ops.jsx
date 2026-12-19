@@ -39,6 +39,7 @@ import GitOpsEditDialog from "@/components/GitOpsEditDialog";
 import GitOpsCredentials, { CredentialsButton } from "@/components/GitOpsRepoCreds";
 import { useAuth } from "@/lib/auth";
 import { useNamespace } from "@/lib/namespace";
+import { EmptyState } from "@/components/Viz";
 
 const TABS = [
     { key: "helm", labelKey: "pages:ops.tabs.helm", icon: Anchor },
@@ -79,7 +80,7 @@ function useEndpoint(path, deps = []) {
 function Rows({ items, empty, render }) {
     const { t } = useTranslation();
     if (!items) return <Skeleton className="h-48 rounded-2xl bg-muted" />;
-    if (items.length === 0) return <div className="empty">{empty}</div>;
+    if (items.length === 0) return <div className="empty"><EmptyState art="list">{empty}</EmptyState></div>;
     return <div className="max-h-[520px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:ops.results")}>{items.map(render)}</div>;
 }
 
@@ -87,7 +88,7 @@ function Rows({ items, empty, render }) {
 // otherwise (kept outside any <table> so the DOM stays valid either way).
 function TablePanel({ items, empty, table }) {
     if (!items) return <Skeleton className="h-48 rounded-2xl bg-muted" />;
-    if (items.length === 0) return <div className="empty">{empty}</div>;
+    if (items.length === 0) return <div className="empty"><EmptyState art="list">{empty}</EmptyState></div>;
     return table(items);
 }
 
@@ -1051,7 +1052,7 @@ function WebhooksTab() {
                 <div key={type} className="card p-0">
                     <div className="panel-h">{title}</div>
                     {items.length === 0 ? (
-                        <div className="empty">{t("pages:ops.noneFound")}</div>
+                        <div className="empty"><EmptyState art="list">{t("pages:ops.noneFound")}</EmptyState></div>
                     ) : (
                         <table className="tbl">
                             <thead>

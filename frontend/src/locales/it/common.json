@@ -103,7 +103,20 @@
     "noResults": "Nessun risultato.",
     "nothingFound": "Nessun elemento trovato.",
     "noMatches": "Nessuna corrispondenza con i filtri attuali.",
-    "noData": "Ancora nessun dato."
+    "noData": "Ancora nessun dato.",
+    "art": {
+      "list": "Ancora niente",
+      "search": "Nessuna corrispondenza",
+      "shield": "Tutto a posto",
+      "backup": "Nessun backup",
+      "cluster": "Nessun cluster",
+      "box": "Nessuna risorsa",
+      "network": "Nessun oggetto di rete",
+      "key": "Nessun secret o certificato",
+      "bell": "Nessun avviso",
+      "clock": "Nessuna attività",
+      "check": "Tutto a posto"
+    }
   },
   "language": {
     "label": "Lingua",

@@ -103,7 +103,20 @@
     "noResults": "Aucun résultat.",
     "nothingFound": "Aucun résultat.",
     "noMatches": "Aucun résultat pour les filtres actuels.",
-    "noData": "Pas encore de données."
+    "noData": "Pas encore de données.",
+    "art": {
+      "list": "Rien pour l'instant",
+      "search": "Aucun résultat",
+      "shield": "Tout est en ordre",
+      "backup": "Aucune sauvegarde",
+      "cluster": "Aucun cluster",
+      "box": "Aucune ressource",
+      "network": "Aucun objet réseau",
+      "key": "Aucun secret ni certificat",
+      "bell": "Aucune alerte",
+      "clock": "Aucune activité",
+      "check": "Tout est en ordre"
+    }
   },
   "language": {
     "label": "Langue",

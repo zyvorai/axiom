@@ -135,16 +135,65 @@ const ART = {
             <circle className="ui-art-float ui-art-accent" cx="40" cy="41" r="4" fill="currentColor" />
         </>
     ),
+    box: (
+        <>
+            <path className="ui-art-fill" d="M74 16 120 36v38L74 94 28 74V36z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M28 36l46 20 46-20M74 56v38" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <circle className="ui-art-float ui-art-accent" cx="116" cy="22" r="7" fill="none" stroke="currentColor" strokeWidth="2.4" />
+        </>
+    ),
+    network: (
+        <>
+            <path d="M74 30v22M74 52 36 74M74 52l38 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle className="ui-art-fill" cx="74" cy="24" r="12" stroke="currentColor" strokeWidth="2" />
+            <circle className="ui-art-fill" cx="32" cy="78" r="12" stroke="currentColor" strokeWidth="2" />
+            <circle className="ui-art-fill" cx="116" cy="78" r="12" stroke="currentColor" strokeWidth="2" />
+            <circle className="ui-art-float ui-art-accent" cx="74" cy="24" r="4" fill="currentColor" />
+        </>
+    ),
+    key: (
+        <>
+            <rect className="ui-art-fill" x="26" y="40" width="96" height="48" rx="12" stroke="currentColor" strokeWidth="2" />
+            <path d="M48 40V30a26 26 0 0 1 52 0v10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <g className="ui-art-float ui-art-accent">
+                <circle cx="74" cy="60" r="6" fill="currentColor" />
+                <path d="M74 64v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            </g>
+        </>
+    ),
+    bell: (
+        <>
+            <path className="ui-art-fill" d="M74 18c-18 0-28 13-28 30v14l-9 12h74l-9-12V48c0-17-10-30-28-30z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M64 80a10 10 0 0 0 20 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle className="ui-art-float ui-art-accent" cx="108" cy="24" r="6" fill="none" stroke="currentColor" strokeWidth="2.4" />
+        </>
+    ),
+    clock: (
+        <>
+            <circle className="ui-art-fill" cx="74" cy="52" r="38" stroke="currentColor" strokeWidth="2" />
+            <path className="ui-art-float ui-art-accent" d="M74 30v22l15 10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+    ),
+    check: (
+        <>
+            <circle className="ui-art-fill" cx="74" cy="52" r="38" stroke="currentColor" strokeWidth="2" />
+            <path className="ui-art-float ui-art-accent" d="m56 53 13 13 24-27" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+    ),
 };
 
 /**
- * Empty state with a small line illustration. `art`: list | search | shield | backup | cluster.
+ * Empty state with a small line illustration. `art`: list | search | shield | backup | cluster |
+ * box | network | key | bell | clock | check. Without `title` a short default for the art is used
+ * (`common:empty.art.*`); `children` is the specific hint. `compact` shrinks it for table cells and panels.
  * The illustration is decorative (aria-hidden); the text carries the meaning.
  */
-export function EmptyState({ art = "list", title, children, className }) {
+export function EmptyState({ art = "list", title, children, className, compact }) {
     const id = useId();
+    const { t } = useTranslation();
+    if (title === undefined) title = t(`common:empty.art.${ART[art] ? art : "list"}`);
     return (
-        <div className={cn("ui-empty", className)} data-art={art} aria-labelledby={title ? id : undefined}>
+        <div className={cn("ui-empty", compact && "ui-empty-compact", className)} data-art={art} aria-labelledby={title ? id : undefined}>
             <svg viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">
                 {ART[art] || ART.list}
             </svg>

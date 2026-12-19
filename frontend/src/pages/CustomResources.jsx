@@ -19,6 +19,7 @@ import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import CodeEditor from "@/components/CodeEditor";
 import { breakable } from "@/lib/text";
+import { EmptyState } from "@/components/Viz";
 
 function InstanceDetail({ crd, instance, onOpenChange }) {
     if (!instance) return null;
@@ -149,7 +150,7 @@ export default function CustomResources() {
                                 {filtered.length === 0 && (
                                     <tr>
                                         <td colSpan={3}>
-                                            <div className="empty">{t("pages:customResources.noMatch")}</div>
+                                            <div className="empty"><EmptyState art="search">{t("pages:customResources.noMatch")}</EmptyState></div>
                                         </td>
                                     </tr>
                                 )}

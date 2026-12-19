@@ -21,6 +21,7 @@ import { History } from "lucide-react";
 import { timelineHref } from "@/lib/troubleshoot";
 import { useTranslation } from "react-i18next";
 import { dateFnsLocale } from "@/lib/i18n";
+import { EmptyState } from "@/components/Viz";
 
 function relTime(iso) {
     try {
@@ -169,7 +170,7 @@ export default function Events() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty">{events.length ? t("pages:events.noMatches") : t("pages:events.empty")}</div>
+                                        <div className="empty"><EmptyState art={events.length ? "search" : "clock"}>{events.length ? t("pages:events.noMatches") : t("pages:events.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

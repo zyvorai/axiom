@@ -11,6 +11,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 export default function Services() {
     const { t } = useTranslation();
@@ -119,7 +120,7 @@ export default function Services() {
                             {rows.length === 0 && (
                                 <tr>
                                     <td colSpan={7}>
-                                        <div className="empty">{t("pages:services.empty")}</div>
+                                        <div className="empty"><EmptyState art="network">{t("pages:services.empty")}</EmptyState></div>
                                     </td>
                                 </tr>
                             )}

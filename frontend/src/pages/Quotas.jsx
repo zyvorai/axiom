@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Gauge, Ruler, ShieldHalf, ArrowUpDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 function Section({ title, icon: Icon, rows, columns, empty }) {
     return (
@@ -16,7 +17,7 @@ function Section({ title, icon: Icon, rows, columns, empty }) {
                 </h2>
             </div>
             {rows.length === 0 ? (
-                <div className="empty">{empty}</div>
+                <div className="empty"><EmptyState art="list">{empty}</EmptyState></div>
             ) : (
                 <div className="max-h-[420px] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
                     <table className="tbl">

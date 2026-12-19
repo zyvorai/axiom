@@ -11,6 +11,7 @@ import { ArrowLeft, FileCog, Save } from "lucide-react";
 import MacTerm from "@/components/MacTerm";
 import { toast } from "sonner";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 export default function ConfigMapDetail() {
     const { t } = useTranslation();
@@ -74,11 +75,13 @@ export default function ConfigMapDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:configMapDetail.back")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     <Trans
                         i18nKey="pages:configMapDetail.notFound"
                         values={{ ref: `${ns}/${nm}` }}
                         components={{ mono: <span className="mono text-foreground" /> }}
                     />
+</EmptyState>
                 </GlassCard>
             </div>
         );

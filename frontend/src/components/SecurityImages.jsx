@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import GlassCard from "@/components/GlassCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SECURITY_VULNS } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 // Read-only per-image vulnerability rollup, top CVEs and SBOM summary from
 // Trivy Operator VulnerabilityReports / SbomReports (GET /security/vulnerabilities).
@@ -98,8 +99,7 @@ export default function SecurityImages({ namespace }) {
                 {!data && !error && <Skeleton className="m-3 h-40 rounded-2xl bg-muted" />}
                 {data && !data.available && (
                     <div className="empty" data-testid={SECURITY_VULNS.empty}>
-                        <b>{t("pages:security.vulns.noVulnReports")}</b>
-                        {data.installHint && <p className="mx-auto mt-1 max-w-[640px] text-[13px] text-ink-3">{data.installHint}</p>}
+                        <EmptyState art="shield" title={t("pages:security.vulns.noVulnReports")}>{data.installHint}</EmptyState>
                     </div>
                 )}
                 {data && data.available && (
@@ -108,7 +108,7 @@ export default function SecurityImages({ namespace }) {
                             {t("pages:security.vulns.imagesCount", { n: data.images.length })} · {t("pages:security.vulns.fixableOf", { n: data.fixable })}
                         </p>
                         {data.images.length === 0 ? (
-                            <div className="empty">{t("pages:security.vulns.noImages")}</div>
+                            <div className="empty"><EmptyState art="shield">{t("pages:security.vulns.noImages")}</EmptyState></div>
                         ) : (
                             <div className="max-h-[560px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.vulns.imagesRegion")}>
                                 <table className="tbl">
@@ -215,7 +215,7 @@ export default function SecurityImages({ namespace }) {
                         <span className="r text-[12.5px] text-ink-3">{t("pages:security.vulns.sbomCount", { n: data.sbom.reduce((n, s) => n + s.components, 0) })}</span>
                     </div>
                     {data.sbom.length === 0 ? (
-                        <div className="empty">{t("pages:security.vulns.noSbom")}</div>
+                        <div className="empty"><EmptyState art="shield">{t("pages:security.vulns.noSbom")}</EmptyState></div>
                     ) : (
                         <div className="max-h-[420px] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:security.vulns.sbomRegion")}>
                             <table className="tbl">

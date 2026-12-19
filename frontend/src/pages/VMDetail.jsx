@@ -18,6 +18,7 @@ import {
 import { ArrowLeft, ArrowRightLeft, Check, Copy, Cpu, MemoryStick, Play, Square, Terminal } from "lucide-react";
 import { toast } from "sonner";
 import { VMS } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 // Toast keys per action id (the ids themselves are API paths and stay English).
 const ACTION_TOASTS = {
@@ -136,7 +137,9 @@ export default function VMDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:vmDetail.backToList")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     <Trans i18nKey="pages:vmDetail.notFound" values={{ name: `${ns}/${nm}` }} components={{ code: <span className="mono text-foreground" /> }} />
+</EmptyState>
                 </GlassCard>
             </div>
         );

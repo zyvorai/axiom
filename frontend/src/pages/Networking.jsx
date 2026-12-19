@@ -13,6 +13,7 @@ import GatewayApiPanel from "@/components/GatewayApiPanel";
 import NetworkPolicyAnalysis from "@/components/NetworkPolicyAnalysis";
 import { breakable } from "@/lib/text";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 
 const NETPOL_TEMPLATE = `apiVersion: networking.k8s.io/v1
@@ -74,7 +75,7 @@ function NetworkPolicyPanel() {
                 </button>
             </div>
             {policies.length === 0 ? (
-                <div className="empty">{t("pages:networking.policies.empty")}</div>
+                <div className="empty"><EmptyState art="network">{t("pages:networking.policies.empty")}</EmptyState></div>
             ) : (
                 <div className="max-h-[360px] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:networking.policies.region")}>
                     <table className="tbl">
@@ -213,7 +214,7 @@ function PacketWolfPanel() {
                         </div>
                     )}
                     {!flowsError && items && items.length === 0 && (
-                        <div className="empty">{t("pages:networking.packetwolf.noFlows")}</div>
+                        <div className="empty"><EmptyState art="network">{t("pages:networking.packetwolf.noFlows")}</EmptyState></div>
                     )}
                     {!flowsError && flows && !items && (
                         <CodeEditor

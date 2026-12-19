@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HELM_CATALOG as T, OCI, REGCRED } from "@/constants/testIds";
 import RegistryLogins, { RegistryLoginsButton } from "@/components/RegistryLogins";
+import { EmptyState } from "@/components/Viz";
 
 const errText = (e) => e?.response?.data?.error || e?.message || i18n.t("errors:helmCatalog.generic");
 
@@ -436,7 +437,7 @@ export default function HelmCatalog({ onInstalled }) {
 
                     {loading && !result ? <Skeleton className="h-40 rounded-2xl bg-muted" /> : null}
                     {result && result.charts.length === 0 && !loading ? (
-                        <div className="card"><div className="empty" data-testid={T.empty}>{t("pages:helmCatalog.noMatch")}</div></div>
+                        <div className="card"><div className="empty" data-testid={T.empty}><EmptyState art="search">{t("pages:helmCatalog.noMatch")}</EmptyState></div></div>
                     ) : null}
                     {result && result.charts.length > 0 && (
                         <>

@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Network } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
+import { EmptyState } from "@/components/Viz";
 
 function labelsMatch(podLabels, selector) {
     if (!selector || !Object.keys(selector).length) return false;
@@ -65,7 +66,9 @@ export default function ServiceDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("pages:services.title")}
                 </button>
                 <GlassCard className="empty">
+<EmptyState art="search" compact title="">
                     <Trans i18nKey="pages:serviceDetail.notFound" values={{ name: `${ns}/${nm}` }} components={{ mono: <span className="mono text-foreground" /> }} />
+</EmptyState>
                 </GlassCard>
             </div>
         );
@@ -139,7 +142,7 @@ export default function ServiceDetail() {
                     <h2 className="text-[15px]">{t("pages:serviceDetail.matchingPods", { n: matchingPods.length })}</h2>
                 </div>
                 {matchingPods.length === 0 ? (
-                    <div className="empty">{t("pages:serviceDetail.noMatchingPods")}</div>
+                    <div className="empty"><EmptyState art="search">{t("pages:serviceDetail.noMatchingPods")}</EmptyState></div>
                 ) : (
                     <table className="tbl">
                         <thead>

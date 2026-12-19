@@ -352,7 +352,7 @@ function FleetSearch({ currentName }) {
                         </div>
                     )}
                     {res.results.length === 0 ? (
-                        <div className="empty" data-testid={FLEET.searchNone}>{t("pages:fleet.search.noMatches", { count: res.clusters.searched })}</div>
+                        <div className="empty" data-testid={FLEET.searchNone}><EmptyState art="search">{t("pages:fleet.search.noMatches", { count: res.clusters.searched })}</EmptyState></div>
                     ) : (
                         <div className="max-h-[50vh] overflow-auto" tabIndex={0} role="region" aria-label={t("pages:fleet.search.results")} data-testid={FLEET.searchResults}>
                             <table className="tbl">

@@ -27,6 +27,7 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { VpaPanel, KedaPanel, KarpenterPanel } from "@/components/AutoscalingPanels";
 import { AUTOSCALE } from "@/constants/testIds";
+import { EmptyState } from "@/components/Viz";
 
 function CreateHPADialog({ open, onOpenChange, workloads, onCreated }) {
     const { t } = useTranslation();
@@ -194,7 +195,7 @@ function HpaTab() {
                     <span className="r text-[12.5px] text-ink-3">{hpas.length}</span>
                 </div>
                 {hpas.length === 0 ? (
-                    <div className="empty">{t("pages:autoscaling.empty")}</div>
+                    <div className="empty"><EmptyState art="cluster">{t("pages:autoscaling.empty")}</EmptyState></div>
                 ) : (
                     <div className="max-h-[65vh] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:autoscaling.region")}>
                         <table className="tbl">
