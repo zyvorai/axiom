@@ -496,9 +496,9 @@ func demoEventHistory(now time.Time) []Event {
 	rows := []h{
 		{25 * time.Minute, "payments", "Normal", "Pulled", "Pod/payments-api-7c9f", "Successfully pulled image payments-api:1.42", 1},
 		{41 * time.Minute, "payments", "Normal", "Started", "Pod/payments-api-7c9f", "Started container api", 1},
-		{58 * time.Minute, "observability", "Warning", "BackOff", "Pod/otel-collector-69d8", "Back-off restarting failed container collector", 6},
+		{58 * time.Minute, "observability", "Warning", "Unhealthy", "Pod/otel-collector-69d8", "Liveness probe failed: HTTP probe failed with statuscode: 500", 6},
 		{1*time.Hour + 20*time.Minute, "default", "Normal", "Scheduled", "Pod/web-5d8b", "Successfully assigned default/web-5d8b to axiom-02", 1},
-		{2*time.Hour + 5*time.Minute, "observability", "Warning", "BackOff", "Pod/otel-collector-69d8", "Back-off restarting failed container collector", 9},
+		{2*time.Hour + 5*time.Minute, "observability", "Warning", "Unhealthy", "Pod/otel-collector-69d8", "Readiness probe failed: context deadline exceeded", 9},
 		{3*time.Hour + 10*time.Minute, "payments", "Normal", "ScalingReplicaSet", "Deployment/payments-api", "Scaled up replica set payments-api to 10", 1},
 		{3*time.Hour + 40*time.Minute, "data", "Warning", "FailedMount", "Pod/pg-0", "MountVolume.SetUp failed for volume data: timeout", 2},
 		{4*time.Hour + 30*time.Minute, "default", "Normal", "Pulled", "Pod/web-5d8b", "Container image already present on machine", 1},
@@ -509,7 +509,7 @@ func demoEventHistory(now time.Time) []Event {
 		{13*time.Hour + 45*time.Minute, "data", "Normal", "Created", "Pod/pg-0", "Created container postgres", 1},
 		{15*time.Hour + 10*time.Minute, "payments", "Normal", "ScalingReplicaSet", "Deployment/payments-api", "Scaled up replica set payments-api to 8", 1},
 		{18*time.Hour + 30*time.Minute, "ml", "Normal", "Scheduled", "Pod/trainer-0", "Successfully assigned ml/trainer-0 to gpu-01", 1},
-		{21*time.Hour + 55*time.Minute, "default", "Warning", "BackOff", "Pod/batch-91", "Back-off restarting failed container job", 2},
+		{21*time.Hour + 55*time.Minute, "default", "Warning", "Failed", "Pod/batch-91", "Error: container job exited with code 1", 2},
 	}
 	out := make([]Event, 0, len(rows))
 	for _, r := range rows {
