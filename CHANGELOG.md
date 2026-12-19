@@ -4,6 +4,8 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-19
+
 ### Added
 
 - **Docs and website refreshed.** New README and a fifteen-minute [Get started tutorial](docs/TUTORIAL.md) (also on the Pages site), new light and dark screenshots of the redesigned console in the README, tutorial and website, and a new social preview image. Removed outdated material: the old-design PDFs (client overview, field sheet, customer PDFs), the old social posts and hero GIF/video, the rename map and the competitor research note.
