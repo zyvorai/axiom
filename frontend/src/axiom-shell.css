@@ -59,15 +59,16 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 48px;
+  height: 52px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 clamp(14px, 2vw, 24px);
-  background: var(--bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--line);
+  padding: 0 clamp(12px, 2vw, 24px);
+  /* translucent: page content shows through the blur as it scrolls underneath */
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
 }
 .brand {
   display: flex;
@@ -103,6 +104,10 @@
   color: var(--ink-2);
   background: var(--hover);
   white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
 }
 .cluster i {
@@ -174,8 +179,8 @@
   background: var(--hover);
   font-size: 13px;
   color: var(--ink-3);
-  min-width: 150px;
-  transition: background 0.2s var(--ease-apple);
+  min-width: 168px;
+  transition: background 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
 }
 .search:hover {
   background: var(--active);
@@ -321,14 +326,14 @@
   width: 248px;
   flex: none;
   position: sticky;
-  top: 48px;
-  height: calc(100vh - 48px);
+  top: 52px;
+  height: calc(100vh - 52px);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--line);
-  padding: 16px 12px 12px;
+  border-right: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  padding: 18px 12px 12px;
   transition: width 0.22s var(--ease-apple);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg-2) 55%, var(--bg));
 }
 .side.min {
   width: 64px;
@@ -340,18 +345,21 @@
   scrollbar-color: var(--ink-4) transparent;
 }
 .grp {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 .grp-h {
   display: flex;
   align-items: center;
   gap: 4px;
   width: 100%;
-  height: 26px;
-  padding: 0 10px;
+  height: 24px;
+  padding: 0 12px;
+  margin-bottom: 2px;
+  flex-direction: row-reverse;
+  justify-content: space-between;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
   border-radius: var(--radius-xs);
@@ -382,9 +390,10 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 36px;
+  height: 34px;
   padding: 0 12px;
-  border-radius: var(--radius-sm);
+  margin-bottom: 1px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   color: var(--ink-2);
   white-space: nowrap;
@@ -401,26 +410,16 @@
   color: var(--ink);
 }
 .item[aria-current="page"] {
-  background: var(--active);
-  color: var(--ink);
-  font-weight: 500;
-}
-/* 2px blue rail, echoing netra's blue nav underline */
-.item[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--blue-btn);
+  background: color-mix(in srgb, var(--blue-btn) 13%, transparent);
+  color: var(--blue);
+  font-weight: 600;
 }
 .item[aria-current="page"] svg {
   color: var(--blue);
 }
 .item .lbl {
   flex: 1;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -429,11 +428,21 @@
   font-size: 12px;
 }
 .item .cnt {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--hover);
+  text-align: center;
   font-size: 11.5px;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
+.item[aria-current="page"] .cnt {
+  background: color-mix(in srgb, var(--blue-btn) 14%, transparent);
+  color: var(--blue);
+}
 .item .cnt.warn {
+  background: color-mix(in srgb, var(--accent-amber) 18%, transparent);
   color: var(--orange);
   font-weight: 600;
 }
@@ -560,7 +569,7 @@
 .page {
   max-width: 1800px;
   margin: 0 auto;
-  padding: 28px clamp(20px, 3.5vw, 64px) 96px;
+  padding: 32px clamp(18px, 3.5vw, 64px) 96px;
 }
 .page > * {
   animation: ax-fade-rise 0.45s var(--ease-apple) both;
@@ -578,8 +587,8 @@
 /* ── page head (netra page-hero: eyebrow + h1 + lede over a soft glow) ── */
 .head {
   position: relative;
-  margin-bottom: 32px;
-  padding: 28px 0 8px;
+  margin-bottom: 36px;
+  padding: 24px 0 8px;
   isolation: isolate;
 }
 .head::before,
@@ -598,15 +607,15 @@
 }
 .head h1 {
   font-family: var(--font-hero);
-  font-size: clamp(22px, 2.2vw, 28px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
 }
 .head p {
-  font-size: 14px;
+  font-size: clamp(15px, 1.3vw, 17px);
   color: var(--ink-2);
-  margin-top: 8px;
+  margin-top: 12px;
   max-width: 640px;
   line-height: 1.42;
 }

@@ -133,5 +133,23 @@
   "clusterSwitcher": {
     "title": "在设置中打开集群",
     "label": "集群"
+  },
+  "dash": {
+    "readyAria": "{{pct}}% 的节点、Pod 和虚拟机已就绪",
+    "ready": "就绪",
+    "readyCaption": "{{total}} 个节点、Pod 和虚拟机中有 {{ready}} 个已就绪",
+    "peak": "峰值 {{value}}%",
+    "trendAria": "{{name}}使用率趋势",
+    "noHistory": "暂无使用历史。",
+    "workloadStatus": "工作负载状态",
+    "viewAll": "查看全部",
+    "capacity": "容量",
+    "nodes": "节点",
+    "pods": "Pod",
+    "vms": "虚拟机",
+    "notReady": "未就绪",
+    "otherPods": "未运行",
+    "storageAria": "已使用 {{pct}}% 的存储",
+    "timeline": "时间线"
   }
 }

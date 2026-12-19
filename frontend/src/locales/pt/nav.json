@@ -134,5 +134,23 @@
   "clusterSwitcher": {
     "title": "Abrir clusters em Configurações",
     "label": "Cluster"
+  },
+  "dash": {
+    "readyAria": "{{pct}}% dos nós, pods e VMs estão prontos",
+    "ready": "Pronto",
+    "readyCaption": "{{ready}} de {{total}} nós, pods e VMs estão prontos",
+    "peak": "Pico {{value}}%",
+    "trendAria": "Uso de {{name}} ao longo do tempo",
+    "noHistory": "Ainda não há histórico de uso.",
+    "workloadStatus": "Status das cargas de trabalho",
+    "viewAll": "Ver tudo",
+    "capacity": "Capacidade",
+    "nodes": "Nós",
+    "pods": "Pods",
+    "vms": "Máquinas virtuais",
+    "notReady": "Não prontos",
+    "otherPods": "Não em execução",
+    "storageAria": "{{pct}}% do armazenamento em uso",
+    "timeline": "Linha do tempo"
   }
 }

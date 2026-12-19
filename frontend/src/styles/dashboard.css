@@ -1,0 +1,516 @@
+/*
+ * Overview dashboard. Colours come from tokens.css only (via --dash-* aliases and color-mix);
+ * chart fills use the accent tokens, which stay vivid in both themes.
+ */
+.ax {
+  --dash-blue: var(--apple-blue);
+  --dash-green: var(--accent-green);
+  --dash-amber: var(--accent-amber);
+  --dash-red: var(--danger);
+  --dash-cyan: var(--accent-cyan);
+  --dash-purple: var(--accent-purple);
+  --dash-muted: color-mix(in srgb, var(--ink) 30%, transparent);
+  --dash-track: color-mix(in srgb, var(--ink) 9%, transparent);
+  --dash-grid: color-mix(in srgb, var(--ink) 9%, transparent);
+  --dash-grid-strong: color-mix(in srgb, var(--ink) 28%, transparent);
+  --dash-card: var(--bg-2);
+  --dash-card-line: color-mix(in srgb, var(--ink) 8%, transparent);
+  --dash-gap: clamp(14px, 1.6vw, 22px);
+}
+
+.page.dash {
+  max-width: 1320px;
+  padding-top: 20px;
+}
+.page.dash > * {
+  animation: none;
+}
+.dash-sec {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.dash-sec-h {
+  margin-bottom: 18px;
+}
+.dash-sec-h h2 {
+  font-family: var(--font-hero);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.dash-sec-h p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* hero */
+.dash-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 56px) 0 8px;
+}
+.dash-hero::before {
+  content: "";
+  position: absolute;
+  inset: -60px -12% -20px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 70% at 20% 30%, var(--hero-glow-a), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 85% 40%, var(--hero-glow-b), transparent 70%);
+}
+.dash-hero .eyebrow {
+  margin-bottom: 14px;
+}
+.dash-hero h1 {
+  font-family: var(--font-hero);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+.dash-hero p.lede {
+  margin-top: 16px;
+  max-width: 520px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+.dash-hero .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  align-items: center;
+}
+.dash-hero-ring {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.dash-hero-ring .cap {
+  max-width: 190px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* ring + donut centre */
+.dash-ring,
+.dash-donut-ring {
+  position: relative;
+  flex: none;
+}
+.dash-ring-c {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.dash-ring-c b {
+  font-family: var(--font-hero);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dash-ring-c b small {
+  font-size: 0.5em;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-left: 1px;
+}
+.dash-ring-c span {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* surfaces */
+.dash-card {
+  position: relative;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: var(--radius-3xl);
+  background: var(--dash-card);
+  border: 1px solid var(--dash-card-line);
+  box-shadow: var(--card-shadow), var(--card-inset, none);
+  min-width: 0;
+  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+}
+.dash-card-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.dash-card-h h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.dash-card-h a,
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--blue);
+}
+.dash-card-h a:hover,
+.dash-link:hover {
+  text-decoration: underline;
+}
+
+/* inventory tiles */
+.dash-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--dash-gap);
+  margin-top: clamp(28px, 3.5vw, 48px);
+}
+.dash-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 22px 20px;
+}
+.dash-tile .ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+}
+.dash-tile b {
+  font-family: var(--font-hero);
+  font-size: clamp(34px, 3.4vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.dash-tile b small {
+  font-size: 0.45em;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0;
+  margin-left: 2px;
+}
+.dash-tile > span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.dash-tile .bar-mini {
+  margin-top: 14px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--dash-track);
+  overflow: hidden;
+}
+.dash-tile .bar-mini i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--tint);
+  transform-origin: left;
+}
+
+/* layout grids */
+.dash-grid {
+  display: grid;
+  gap: var(--dash-gap);
+  margin-top: var(--dash-gap);
+}
+.dash-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dash-grid.three {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+/* trend cards */
+.dash-trend-now {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.dash-trend-now b {
+  font-family: var(--font-hero);
+  font-size: clamp(34px, 3.4vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dash-trend-now b small {
+  font-size: 0.5em;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.dash-trend-now span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.dash-trend-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* donut + legend */
+.dash-donut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.dash-legend,
+.dash-sbar-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-legend {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+}
+.dash-legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--dash-card-line);
+}
+.dash-legend li:first-child {
+  border-top: 0;
+}
+.dash-legend i,
+.dash-sbar-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.dash-legend span {
+  flex: 1;
+  color: var(--ink-2);
+}
+.dash-legend b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* stacked status bars */
+.dash-sbars {
+  display: grid;
+  gap: 26px;
+}
+.dash-sbar-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.dash-sbar-h b {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dash-sbar-track {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--dash-track);
+}
+.dash-sbar-track i {
+  display: block;
+  min-width: 6px;
+  border-radius: 99px;
+  transform-origin: left;
+}
+.dash-sbar-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.dash-sbar-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dash-sbar-key b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* recent changes */
+.dash-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-feed li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--dash-card-line);
+}
+.dash-feed li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.dash-feed i {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.dash-feed p {
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.dash-feed small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.dash-empty {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* storage meter (inside capacity card) */
+.dash-storage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--dash-card-line);
+}
+.dash-storage p {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.dash-storage p b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* health + CTA restyle */
+.dash-sec .card.media {
+  border-radius: var(--radius-3xl);
+}
+.dash-cta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dash-gap);
+}
+.dash-cta a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: var(--radius-3xl);
+  background: var(--dash-card);
+  border: 1px solid var(--dash-card-line);
+  transition: transform 0.35s var(--ease-apple), border-color 0.2s;
+}
+.dash-cta a b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dash-cta a span {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.dash-cta a svg {
+  color: var(--blue);
+  transition: transform 0.25s var(--ease-apple);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dash-card:hover,
+  .dash-cta a:hover {
+    transform: translateY(-2px);
+  }
+  .dash-cta a:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dash-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid.three > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 720px) {
+  .dash-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-hero-ring {
+    justify-items: start;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: start;
+    text-align: left;
+  }
+  .dash-grid.two,
+  .dash-grid.three,
+  .dash-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-tile {
+    padding: 18px;
+  }
+  .dash-tiles {
+    gap: 12px;
+  }
+}
