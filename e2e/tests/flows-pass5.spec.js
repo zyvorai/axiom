@@ -2,7 +2,7 @@
 // Pass 5: Overview story, trend charts (takeaway, summary, legend, keyboard readout, empty state),
 // pod load per node, guided first run. Written for a demo-mode server like the other specs.
 const { test, expect } = require("@playwright/test");
-const { signIn } = require("./helpers");
+const { signIn, openPalette } = require("./helpers");
 
 test.beforeEach(async ({ page }) => {
   await signIn(page);
@@ -171,9 +171,8 @@ test.describe("pass 5b: type size, storage labels, palette search, bulk confirm"
 
   test("palette finds a node by kind and name, arrow keys move, Enter opens it", async ({ page }) => {
     await page.goto("/overview");
-    await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+    await openPalette(page);
     const dlg = page.getByTestId("command-palette");
-    await expect(dlg).toBeVisible();
     await expect(page.getByTestId("palette-hint")).toContainText("pod api or node axiom");
     await dlg.getByRole("combobox").fill("node axiom-02");
     await expect(page.getByTestId("palette-item-node-axiom-02")).toBeVisible();
@@ -186,7 +185,7 @@ test.describe("pass 5b: type size, storage labels, palette search, bulk confirm"
 
   test("palette searches pods, workloads, services, VMs and namespaces too", async ({ page }) => {
     await page.goto("/overview");
-    await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+    await openPalette(page);
     const dlg = page.getByTestId("command-palette");
     for (const [q, kind] of [["pod checkout", "Pods"], ["workload checkout", "Workloads"], ["namespace commerce", "Namespaces"], ["vm edge", "Virtual machines"]]) {
       await dlg.getByRole("combobox").fill(q);

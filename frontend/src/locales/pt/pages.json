@@ -2287,7 +2287,9 @@
     },
     "alerts": {
       "title": "Avisos, últimas 24 horas",
-      "allClear": "Nada está disparando e não há avisos recentes."
+      "allClear": "Nada está disparando e não há avisos recentes.",
+      "summary_one": "{{count}} aviso nas últimas 24 horas. O tamanho do marcador mostra quantos por hora; a lista está abaixo.",
+      "summary_other": "{{count}} avisos nas últimas 24 horas. O tamanho do marcador mostra quantos por hora; a lista está abaixo."
     },
     "gitops": {
       "title": "Status de sincronização do GitOps"

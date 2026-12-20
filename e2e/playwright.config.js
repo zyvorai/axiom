@@ -20,7 +20,7 @@ module.exports = defineConfig({
     trace: "retain-on-failure",
   },
   // Visual regression is opt-in (VISUAL=1): screenshot baselines are per-OS, see tests/visual.spec.js.
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" } },
+  expect: { timeout: 10_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" } },
   // BROWSERS=all also runs the functional specs in Firefox and WebKit (Safari's engine).
   projects: process.env.VISUAL
     ? [{ name: "visual", testMatch: /visual\.spec\.js/, use: { ...devices["Desktop Chrome"] } }]

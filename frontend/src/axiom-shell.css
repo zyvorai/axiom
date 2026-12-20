@@ -1318,6 +1318,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+/* a wrapped second row fills its width instead of leaving one orphan button */
+.vm-acts > .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
 
 /* cards stacked directly on the page get a gap (they had none) */
 .page > .card + .card,
@@ -1469,6 +1474,25 @@
   border-bottom: 1px solid var(--line);
   margin: 36px 0 20px;
   overflow-x: auto;
+}
+/* edge fade on the side that still has hidden tabs (set by components/ui/tabs.jsx) */
+.tabs[data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+}
+.tabs[data-more-start] {
+  -webkit-mask-image: linear-gradient(to left, black calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to left, black calc(100% - 32px), transparent);
+}
+.tabs[data-more-start][data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent);
+}
+.tabs {
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 .tabs button {
   display: flex;

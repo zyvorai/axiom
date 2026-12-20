@@ -124,6 +124,9 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
 
+      # Functional specs only. tests/visual.spec.js is NOT run here by design: its baselines are
+      # macOS-only (*-darwin.png), so on this Linux runner they would be missing, and it needs
+      # VISUAL=1 to even be selected. Run it locally on a Mac: npm run test:visual (e2e/README.md).
       - name: Run E2E smoke tests
         working-directory: e2e
         run: npm test

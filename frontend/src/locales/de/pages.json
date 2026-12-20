@@ -2287,7 +2287,9 @@
     },
     "alerts": {
       "title": "Warnungen, letzte 24 Stunden",
-      "allClear": "Nichts löst aus und es gibt keine aktuellen Warnungen."
+      "allClear": "Nichts löst aus und es gibt keine aktuellen Warnungen.",
+      "summary_one": "{{count}} Warnung in den letzten 24 Stunden. Die Markergröße zeigt die Anzahl pro Stunde; die Liste folgt unten.",
+      "summary_other": "{{count}} Warnungen in den letzten 24 Stunden. Die Markergröße zeigt die Anzahl pro Stunde; die Liste folgt unten."
     },
     "gitops": {
       "title": "GitOps-Sync-Status"

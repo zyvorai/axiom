@@ -2287,7 +2287,9 @@
     },
     "alerts": {
       "title": "Warnings, last 24 hours",
-      "allClear": "Nothing is firing and there are no recent warnings."
+      "allClear": "Nothing is firing and there are no recent warnings.",
+      "summary_one": "{{count}} warning in the last 24 hours. Marker size shows how many fell in each hour; the list is below.",
+      "summary_other": "{{count}} warnings in the last 24 hours. Marker size shows how many fell in each hour; the list is below."
     },
     "gitops": {
       "title": "GitOps sync status"

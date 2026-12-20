@@ -1,6 +1,6 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
-const { gotoNav } = require("./helpers");
+const { gotoNav, openPalette } = require("./helpers");
 
 // Smoke tests replacing this project's previously-manual Chrome-based
 // verification with something that runs unattended in CI. Deliberately
@@ -41,8 +41,7 @@ test("top-bar navigation reaches the Nodes page", async ({ page }) => {
 
 test("command palette opens and navigates", async ({ page }) => {
   await signIn(page);
-  await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
-  await expect(page.getByTestId("command-palette")).toBeVisible();
+  await openPalette(page);
   await page.getByTestId("command-palette-input").fill("Workloads");
   await page.getByTestId("palette-item-workloads").click();
   await expect(page).toHaveURL(/\/workloads$/);

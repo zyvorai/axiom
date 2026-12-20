@@ -5,17 +5,13 @@
 // moves into the menu below 1180px. Same contract as the other flows-*.spec.js; written for a
 // demo-mode server (31 pods, 3 nodes, a long Timeline).
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend, toastText } = require("./helpers");
+const { signIn, openPalette, track, apiGet, apiSend, toastText } = require("./helpers");
 
 test.beforeEach(async ({ page }) => {
   await signIn(page);
 });
 
 const palette = (page) => page.getByTestId("command-palette");
-const openPalette = async (page) => {
-  await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
-  await expect(palette(page)).toBeVisible();
-};
 const cells = (page, col) => page.locator("tbody tr:not([hidden])").evaluateAll((rows, i) => rows.map((r) => /** @type {HTMLTableRowElement} */ (r).cells[i].innerText.trim()), col);
 const ipNum = (s) => s.split(".").reduce((a, o) => a * 256 + Number(o), 0);
 

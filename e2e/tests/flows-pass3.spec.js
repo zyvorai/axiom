@@ -3,7 +3,7 @@
 // palette's extra actions, the `?` overlay and `g` shortcuts, Undo toasts for scale / rollout pause /
 // taints, scale-dialog validation, and the demo's finding links. Demo-mode server, serial.
 const { test, expect } = require("@playwright/test");
-const { signIn, track, apiGet, apiSend } = require("./helpers");
+const { signIn, openPalette, track, apiGet, apiSend } = require("./helpers");
 
 test.beforeEach(async ({ page }) => {
   await signIn(page);
@@ -12,10 +12,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 const palette = (page) => page.getByTestId("command-palette");
-const openPalette = async (page) => {
-  await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
-  await expect(palette(page)).toBeVisible();
-};
 const toast = (page) => page.locator("[data-sonner-toast]");
 const tab = (page, id) => page.getByTestId(`nav-section-${id}`);
 const focusedTestId = (page) => page.evaluate(() => /** @type {HTMLElement} */ (document.activeElement)?.dataset?.testid || document.activeElement?.getAttribute("href") || "");

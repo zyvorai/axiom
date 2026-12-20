@@ -1,3 +1,4 @@
+import { bucketEvents } from "@/lib/chartData.mjs";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
@@ -145,7 +146,10 @@ export default function Alerts() {
                         <p className="text-ink-2">{t("pages:charts.alerts.allClear")}</p>
                     </div>
                 ) : (
-                    <EventLane events={warnings} lanes={["Warning"]} />
+                    <>
+                        <p className="mb-2 text-[13px] text-ink-2" data-testid="alerts-lane-summary">{t("pages:charts.alerts.summary", { count: bucketEvents(warnings, new Date(), 24, 24).reduce((n, b) => n + b.warning, 0) })}</p>
+                        <EventLane events={warnings} lanes={["Warning"]} />
+                    </>
                 )}
             </GlassCard>
 

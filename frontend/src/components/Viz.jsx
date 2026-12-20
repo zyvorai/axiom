@@ -191,7 +191,9 @@ const ART = {
 export function EmptyState({ art = "list", title, children, className, compact, action }) {
     const id = useId();
     const { t } = useTranslation();
-    if (title === undefined) title = t(`common:empty.art.${ART[art] ? art : "list"}`);
+    // The key picture is shared by Users, External Secrets and cert-manager panels, so its old
+    // "No secrets or certificates" default title was wrong on most of them: use the neutral one.
+    if (title === undefined) title = t(`common:empty.art.${ART[art] && art !== "key" ? art : "list"}`);
     return (
         <div className={cn("ui-empty", compact && "ui-empty-compact", className)} data-art={art} aria-labelledby={title ? id : undefined}>
             <svg viewBox="0 0 148 104" fill="none" aria-hidden="true" focusable="false">

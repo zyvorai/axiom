@@ -462,7 +462,7 @@ export default function Settings() {
                                                     <span title={c.error || undefined}>
                                                         <StatusBadge status={c.state === "degraded" ? "Degraded" : c.state === "unknown" ? "Pending" : c.healthy ? "Healthy" : "NotReady"} />
                                                     </span>
-                                                    {c.state && c.state !== "unknown" && <small>{c.state === "unreachable" ? t("pages:settings.clusters.unreachable") : t("pages:settings.clusters.latency", { ms: c.latencyMs })}</small>}
+                                                    {c.state && c.state !== "unknown" && <small className="ml-2 align-middle">{c.state === "unreachable" ? t("pages:settings.clusters.unreachable") : t("pages:settings.clusters.latency", { ms: c.latencyMs })}</small>}
                                                 </td>
                                                 <td>
                                                     {!isActive && (

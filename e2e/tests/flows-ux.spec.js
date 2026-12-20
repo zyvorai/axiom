@@ -315,6 +315,9 @@ test("workload YAML tab: Save opens a diff review showing the edit and the forei
   await expect(page.getByRole("heading", { name: "payments-api" })).toBeVisible();
   await page.getByRole("tab", { name: /YAML/ }).click();
   const editor = page.getByRole("textbox").first();
+  // the manifest arrives with the detail request: filling or parsing the editor before that
+  // reads "" (parse error) or is overwritten when the response lands
+  await expect(editor).toHaveValue(/"kind": "Deployment"/, { timeout: 15_000 });
   const manifest = JSON.parse(await editor.inputValue());
   manifest.metadata.labels = { edited: "yes" };
   await editor.fill(JSON.stringify(manifest, null, 2));

@@ -18,7 +18,23 @@ async function signIn(page) {
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in to Axiom" }).click();
-  await expect(page.getByTestId("global-nav")).toBeVisible();
+  // 20 s: the first paint after sign-in competes with the session probe and every list fetch
+  await expect(page.getByTestId("global-nav")).toBeVisible({ timeout: 20_000 });
+  await paletteReady(page);
+}
+
+// The Cmd/Ctrl+K listener is attached by an effect inside the shell, which can run a moment after
+// the top bar is visible. A key pressed in that gap is lost (the flake this replaces), so wait for
+// the marker the palette sets once its listener is attached.
+async function paletteReady(page) {
+  await page.waitForFunction(() => document.documentElement.dataset.paletteReady === "1", null, { timeout: 20_000 });
+}
+
+// Opens the command palette with the keyboard shortcut once it can hear it.
+async function openPalette(page) {
+  await paletteReady(page);
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+  await expect(page.getByTestId("command-palette")).toBeVisible();
 }
 
 // The top-bar section each page lives under (frontend/src/constants/navItems.js).
@@ -117,4 +133,4 @@ async function toastText(page, re) {
   await expect(page.locator("[data-sonner-toast]").filter({ hasText: re }).first()).toBeVisible();
 }
 
-module.exports = { navLink, gotoNav, signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, USERNAME, PASSWORD };
+module.exports = { paletteReady, openPalette, navLink, gotoNav, signIn, track, apiGet, apiSend, waitMutation, confirmDialog, toastText, USERNAME, PASSWORD };
