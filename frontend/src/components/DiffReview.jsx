@@ -105,7 +105,7 @@ export default function DiffReview({ review }) {
                     <DiffView before={o.live} after={o.proposed} label={t("pages:diffReview.changesTo", { kind: o.kind, name: o.name })} />
                 </section>
             ))}
-            {message && <p className="text-[11.5px] text-ink-3">{message}</p>}
+            {message && <p className="text-[12px] text-ink-3">{message}</p>}
         </div>
     );
 }

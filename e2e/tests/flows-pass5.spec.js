@@ -138,3 +138,97 @@ test.describe("nodes and first run", () => {
     await expect(next).toHaveAttribute("aria-current", "step");
   });
 });
+
+test.describe("pass 5b: type size, storage labels, palette search, bulk confirm", () => {
+  test("no text under 12px on the main pages", async ({ page }) => {
+    for (const r of ["overview", "cloud", "storage", "quotas", "autoscaling", "settings", "nodes", "workloads", "pods"]) {
+      await page.goto(`/${r}`);
+      await page.waitForTimeout(500);
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("main *")]
+          .filter((e) => e.children.length === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 12)
+          .map((e) => `${e.tagName} ${getComputedStyle(e).fontSize} ${e.textContent.trim().slice(0, 20)}`)
+      );
+      expect(small, r).toEqual([]);
+    }
+  });
+
+  test("storage bar labels show the full class name, never an ellipsis", async ({ page }) => {
+    for (const w of [1440, 320]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto("/storage");
+      const labels = page.getByTestId("storage-capacity-bars").locator(".cg-hb-l");
+      await expect(labels.first()).toBeVisible();
+      await expect(labels.first()).toContainText("zyvor-cephfs-shared");
+      for (const l of await labels.all()) {
+        const cut = await l.evaluate((e) => e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === "ellipsis");
+        expect(cut).toBe(false);
+      }
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("palette finds a node by kind and name, arrow keys move, Enter opens it", async ({ page }) => {
+    await page.goto("/overview");
+    await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+    const dlg = page.getByTestId("command-palette");
+    await expect(dlg).toBeVisible();
+    await expect(page.getByTestId("palette-hint")).toContainText("pod api or node axiom");
+    await dlg.getByRole("combobox").fill("node axiom-02");
+    await expect(page.getByTestId("palette-item-node-axiom-02")).toBeVisible();
+    const target = page.getByTestId("palette-item-node-axiom-02");
+    for (let i = 0; i < 12 && (await target.getAttribute("aria-selected")) !== "true"; i++) await page.keyboard.press("ArrowDown");
+    await expect(target).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/nodes\/axiom-02$/);
+  });
+
+  test("palette searches pods, workloads, services, VMs and namespaces too", async ({ page }) => {
+    await page.goto("/overview");
+    await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+    const dlg = page.getByTestId("command-palette");
+    for (const [q, kind] of [["pod checkout", "Pods"], ["workload checkout", "Workloads"], ["namespace commerce", "Namespaces"], ["vm edge", "Virtual machines"]]) {
+      await dlg.getByRole("combobox").fill(q);
+      await expect(dlg.getByRole("option").first()).toBeVisible();
+      expect(await dlg.getByRole("option").count(), q).toBeGreaterThan(0);
+    }
+  });
+
+  test("cancelling a bulk confirm touches nothing and the dialog names the objects", async ({ page }) => {
+    const posts = [];
+    page.on("request", (r) => r.method() === "POST" && /\/(restart|evict)$/.test(r.url()) && posts.push(r.url()));
+    await page.goto("/pods");
+    await page.getByRole("checkbox", { name: /^Select pod / }).first().click();
+    await page.getByRole("checkbox", { name: /^Select pod / }).nth(1).click();
+    await page.getByText("2 selected").locator("..").getByRole("button", { name: "Evict" }).click();
+    await expect(page.getByTestId("confirm-items").getByRole("listitem")).toHaveCount(2);
+    await page.getByRole("button", { name: "Cancel" }).click();
+    expect(posts).toEqual([]);
+    await expect(page.getByText("2 selected")).toBeVisible();
+  });
+
+  test("detail pages at 320 have no page overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const r of ["/pods/commerce/checkout-01", "/nodes/axiom-01", "/workloads/commerce/Deployment/checkout", "/vms/default/edge-api-vm", "/namespaces/commerce"]) {
+      await page.goto(r);
+      await page.waitForTimeout(400);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over, r).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("a viewer cannot select rows for bulk actions (the server also refuses writes)", async ({ page }) => {
+    await page.route("**/api/v1/session", async (route) => {
+      const res = await route.fetch();
+      const body = await res.json();
+      await route.fulfill({ response: res, json: { ...body, role: "Viewer" } });
+    });
+    for (const r of ["/pods", "/workloads"]) {
+      await page.goto(r);
+      const boxes = page.getByRole("checkbox", { name: /^Select (pod|workload) / });
+      await expect(boxes.first()).toBeVisible();
+      await expect(boxes.first()).toBeDisabled();
+    }
+  });
+});

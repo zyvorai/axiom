@@ -25,7 +25,7 @@ export default function Stepper({ steps, active, onSelect, className }) {
                     >
                         <span
                             className={cn(
-                                "mono text-[11px] tabular-nums",
+                                "mono text-[12px] tabular-nums",
                                 isActive ? "text-tone-link" : "text-muted-foreground"
                             )}
                         >

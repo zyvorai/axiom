@@ -167,7 +167,7 @@ export default function Ingresses() {
                                         <div className="flex flex-wrap gap-1">
                                             {(i.hosts || []).map((h) => (
                                                 <span key={h} className="inline-flex items-center">
-                                                    <Badge variant="outline" className="mono text-[11px] bg-muted/30">
+                                                    <Badge variant="outline" className="mono text-[12px] bg-muted/30">
                                                         {h}
                                                     </Badge>
                                                     <CopyButton value={h} />
@@ -238,7 +238,7 @@ export default function Ingresses() {
                                         <td>
                                             <div className="flex flex-wrap gap-1">
                                                 {(g.hosts || []).map((h) => (
-                                                    <Badge key={h} variant="outline" className="mono text-[11px] bg-muted/30">
+                                                    <Badge key={h} variant="outline" className="mono text-[12px] bg-muted/30">
                                                         {h}
                                                     </Badge>
                                                 ))}

@@ -38,7 +38,7 @@
   top: 0;
   z-index: 2;
   padding: 12px 14px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   font-weight: 600;
   color: var(--ink-3);
@@ -132,7 +132,7 @@
   height: 24px;
   padding: 0 11px 0 9px;
   gap: 7px;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   background: color-mix(in srgb, var(--c, var(--ink-3)) 12%, var(--bg-3));
   color: color-mix(in srgb, var(--c, var(--ink-3)) 78%, var(--ink));
@@ -258,7 +258,7 @@
   color: var(--ink);
 }
 .ui-ring .ui-ring-label small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 .ui-bar {
@@ -351,7 +351,7 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -527,7 +527,7 @@
 .ui-buckets-axis {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 .ui-barlist {
@@ -631,7 +631,7 @@
   align-items: center;
   gap: 5px;
   min-width: 72px;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-3);

@@ -98,8 +98,8 @@ export default function GitOpsCredentials({ open, onOpenChange }) {
                             {rows.map((r) => (
                                 <li key={`${r.engine}/${r.namespace}/${r.name}`} className="flex items-center justify-between gap-3 px-3 py-2" data-testid={T.row(r.name)}>
                                     <div className="min-w-0">
-                                        <div className="text-sm font-medium">{r.name} <span className="pill soft ml-1 text-[10px]">{r.engine}</span> <span className="pill soft text-[10px]">{r.authType}</span></div>
-                                        <div className="mono truncate text-[11.5px] text-ink-3">{r.url} · {r.namespace}</div>
+                                        <div className="text-sm font-medium">{r.name} <span className="pill soft ml-1 text-[12px]">{r.engine}</span> <span className="pill soft text-[12px]">{r.authType}</span></div>
+                                        <div className="mono truncate text-[12px] text-ink-3">{r.url} · {r.namespace}</div>
                                     </div>
                                     {r.managedByAxiom && (
                                         <button type="button" className="btn btn-danger btn-sm" data-testid={T.remove(r.name)} aria-label={t("dialogs:gitopsCredentials.deleteAria", { name: r.name })} onClick={() => remove(r)}>
@@ -119,7 +119,7 @@ export default function GitOpsCredentials({ open, onOpenChange }) {
                         }}
                     >
                         <div className="text-sm font-medium">{t("dialogs:gitopsCredentials.add")}</div>
-                        <p className="text-[11.5px] text-muted-foreground" data-testid={T.writeOnly}>
+                        <p className="text-[12px] text-muted-foreground" data-testid={T.writeOnly}>
                             {t("dialogs:gitopsCredentials.writeOnly")}
                         </p>
                         <div className="grid gap-3 sm:grid-cols-3">

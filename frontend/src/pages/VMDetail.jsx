@@ -50,7 +50,7 @@ function ConsolePanel({ vm }) {
         <div className="space-y-4 border-y border-border bg-muted p-6">
             <div className="text-sm font-medium">{info.ready ? t("pages:vmDetail.console.ready") : t("pages:vmDetail.console.notReady")}</div>
             <div>
-                <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vmDetail.console.runLocally")}</div>
+                <div className="mb-1 text-[12px] uppercase tracking-widest text-muted-foreground">{t("pages:vmDetail.console.runLocally")}</div>
                 <div className="flex items-center gap-2 rounded-lg border border-border bg-background/40 px-3 py-2">
                     <code className="mono flex-1 truncate text-xs">{info.virtctl}</code>
                     <CopyButton value={info.virtctl} what={t("pages:vmDetail.console.copyVirtctl")} />
@@ -58,8 +58,8 @@ function ConsolePanel({ vm }) {
             </div>
             {info.vncPath && (
                 <div>
-                    <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vmDetail.console.subresource")}</div>
-                    <code className="mono block truncate text-[11px] text-muted-foreground">{info.vncPath}</code>
+                    <div className="mb-1 text-[12px] uppercase tracking-widest text-muted-foreground">{t("pages:vmDetail.console.subresource")}</div>
+                    <code className="mono block truncate text-[12px] text-muted-foreground">{info.vncPath}</code>
                 </div>
             )}
         </div>

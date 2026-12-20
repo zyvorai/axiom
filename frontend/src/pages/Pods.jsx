@@ -35,6 +35,7 @@ import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
 import { useNamespaceFilter } from "@/lib/namespace";
 import { EmptyState } from "@/components/Viz";
+import { useAuth } from "@/lib/auth";
 
 function ExecDialog({ pod, onOpenChange }) {
     const { t } = useTranslation();
@@ -108,6 +109,7 @@ function ExecDialog({ pod, onOpenChange }) {
 export default function Pods() {
     const { t } = useTranslation();
     const confirm = useConfirm();
+    const { isViewer } = useAuth();
     const [data, setData] = useState(null);
     const [q, setQ] = useUrlState("q", "");
     const [ns, setNs, knownNamespaces, globalNs] = useNamespaceFilter();
@@ -177,6 +179,7 @@ export default function Pods() {
             title: t("dialogs:pods.bulkEvict.title", { count: targets.length }),
             description: t("dialogs:pods.evict.description"),
             confirmLabel: t("dialogs:pods.evict.confirm"),
+            items: targets.map((p) => `${p.namespace}/${p.name}`),
         });
         if (!ok) return;
         setBulkBusy(true);
@@ -210,7 +213,7 @@ export default function Pods() {
                 title={t("pages:pods.title")}
                 description={t("pages:pods.description")}
                 action={
-                    selected.size > 0 && (
+                    selected.size > 0 && !isViewer && (
                         <div className="flex items-center gap-3 border-y border-border px-3 py-1.5">
                             <span className="text-xs text-muted-foreground">{t("common:count.selected", { count: selected.size })}</span>
                             <Button size="sm" variant="outline" disabled={bulkBusy} onClick={bulkEvict} className="h-7 rounded-lg border-soft-danger-border bg-soft-danger text-xs text-tone-red hover:bg-soft-danger">
@@ -257,6 +260,7 @@ export default function Pods() {
                                 <th className="w-10">
                                     <Checkbox
                                         aria-label={t("pages:pods.selectAll")}
+                                        disabled={isViewer}
                                         checked={rows.length > 0 && selected.size === rows.length}
                                         onCheckedChange={toggleAll}
                                     />
@@ -276,7 +280,7 @@ export default function Pods() {
                             {rows.map((p) => (
                                 <tr key={`${p.namespace}/${p.name}`}>
                                     <td>
-                                        <Checkbox aria-label={t("pages:pods.selectOne", { name: p.name })} checked={selected.has(key(p))} onCheckedChange={(v) => toggle(p, v)} />
+                                        <Checkbox aria-label={t("pages:pods.selectOne", { name: p.name })} disabled={isViewer} checked={selected.has(key(p))} onCheckedChange={(v) => toggle(p, v)} />
                                     </td>
                                     <td className="name">
                                         <Link to={`/pods/${p.namespace}/${encodeURIComponent(p.name)}`} className="hover:underline">

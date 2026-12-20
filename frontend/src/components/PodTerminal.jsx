@@ -243,7 +243,7 @@ export default function PodTerminal({ namespace, name, containers, wsPath, label
             <MacTerm
                 title={`${display} — ${shell}`}
                 actions={
-                    <span className="mono text-[11px] text-term-dim">
+                    <span className="mono text-[12px] text-term-dim">
                         <span className={`status-dot mr-1.5 inline-block align-middle ${status === "connected" ? "ok animate-pulse" : status === "error" ? "err" : "info"}`} />
                         {t(STATUS_KEYS[status])}
                     </span>

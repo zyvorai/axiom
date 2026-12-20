@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "确定吗？",
-    "description": "此操作无法撤销。"
+    "description": "此操作无法撤销。",
+    "objects": "受影响的对象",
+    "more": "另外 {{count}} 个"
   },
   "users": {
     "deleteTitle": "删除用户 {{name}}？",
@@ -429,6 +431,10 @@
       "validate": "验证",
       "applyTitle": "应用工作负载清单",
       "receipt": "回执"
+    },
+    "bulkRestart": {
+      "title_other": "重启 {{count}} 个工作负载？",
+      "description": "每个工作负载会逐个重启其 Pod。"
     }
   },
   "autoscalingCreate": {

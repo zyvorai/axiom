@@ -151,7 +151,9 @@
       "move": "mover",
       "select": "selecionar",
       "close": "fechar"
-    }
+    },
+    "nodes": "Nós",
+    "hint": "Dica: digite um tipo e um nome, por exemplo pod api ou node axiom. Cima e baixo movem, Enter abre, Escape fecha."
   },
   "shortcuts": {
     "title": "Atalhos de teclado",

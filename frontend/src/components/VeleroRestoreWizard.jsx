@@ -31,7 +31,7 @@ function Field({ label, hint, testId, ...props }) {
         <div className="space-y-1.5">
             <Label htmlFor={id} className="text-xs text-muted-foreground">{label}</Label>
             <Input id={id} data-testid={testId} className="bg-muted/30" {...props} />
-            {hint && <p className="text-[11px] text-ink-3">{hint}</p>}
+            {hint && <p className="text-[12px] text-ink-3">{hint}</p>}
         </div>
     );
 }

@@ -60,7 +60,7 @@ function Conditions({ items }) {
     const bad = (items || []).filter((c) => c.status === "False" && c.type !== "Active");
     if (bad.length === 0) return null;
     return (
-        <ul className="mt-1 space-y-0.5 text-[11.5px] text-tone-amber">
+        <ul className="mt-1 space-y-0.5 text-[12px] text-tone-amber">
             {bad.map((c) => (
                 <li key={c.type}>
                     {c.type}: {c.message || c.reason}
@@ -243,7 +243,7 @@ export function KedaPanel() {
                                     <td data-testid={T.kedaTriggers(s.namespace, s.name)}>
                                         <div className="flex flex-wrap gap-1">
                                             {(s.triggers || []).map((tr, i) => (
-                                                <span key={`${tr.type}-${i}`} className="pill soft mono text-[11px]">
+                                                <span key={`${tr.type}-${i}`} className="pill soft mono text-[12px]">
                                                     {tr.type}
                                                     {tr.name ? ` · ${tr.name}` : ""}
                                                 </span>

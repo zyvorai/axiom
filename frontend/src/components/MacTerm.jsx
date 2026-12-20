@@ -22,7 +22,7 @@ export default function MacTerm({
                     <span className="macos-term-dot macos-term-dot-max" />
                 </div>
                 <div className="min-w-0 flex-1 text-center">
-                    <span className="macos-term-title mono truncate text-[11px]">{title}</span>
+                    <span className="macos-term-title mono truncate text-[12px]">{title}</span>
                 </div>
                 <div className="flex min-w-[4.5rem] shrink-0 items-center justify-end gap-1">
                     {actions}

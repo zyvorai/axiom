@@ -134,29 +134,29 @@ function ContainerSpecCard({ c }) {
             </div>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3 text-xs md:grid-cols-4">
                 <div>
-                    <div className="text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.cpu")}</div>
+                    <div className="text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.cpu")}</div>
                     <div className="mono mt-0.5 text-sm">
                         {resources.requests?.cpu || "—"} / {resources.limits?.cpu || "—"}
                     </div>
                 </div>
                 <div>
-                    <div className="text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.memory")}</div>
+                    <div className="text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.memory")}</div>
                     <div className="mono mt-0.5 text-sm">
                         {resources.requests?.memory || "—"} / {resources.limits?.memory || "—"}
                     </div>
                 </div>
                 <div>
-                    <div className="text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.liveness")}</div>
+                    <div className="text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.liveness")}</div>
                     <div className="mono mt-0.5 truncate text-sm">{probeSummary(c.livenessProbe) || "—"}</div>
                 </div>
                 <div>
-                    <div className="text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.readiness")}</div>
+                    <div className="text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.readiness")}</div>
                     <div className="mono mt-0.5 truncate text-sm">{probeSummary(c.readinessProbe) || "—"}</div>
                 </div>
             </div>
             {(c.env || []).length > 0 && (
                 <div className="mt-4">
-                    <div className="mb-1.5 text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.environment")}</div>
+                    <div className="mb-1.5 text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.environment")}</div>
                     <div className="flex flex-wrap gap-x-3 gap-y-1">
                         {c.env.map((e, i) => (
                             <KvChip
@@ -171,7 +171,7 @@ function ContainerSpecCard({ c }) {
             )}
             {(c.volumeMounts || []).length > 0 && (
                 <div className="mt-4">
-                    <div className="mb-1.5 text-[11px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.mounts")}</div>
+                    <div className="mb-1.5 text-[12px] tracking-[-0.01em] text-muted-foreground">{t("pages:podDetail.container.mounts")}</div>
                     <div className="space-y-1">
                         {(c.volumeMounts || []).map((m, i) => (
                             <div key={i} className="mono text-[12px] text-muted-foreground">
@@ -498,7 +498,7 @@ export default function PodDetail() {
             )}
 
             <div className="card p-4">
-                <div className="mb-2 text-[11px] uppercase tracking-widest text-ink-3">{t("pages:metrics.title")}</div>
+                <div className="mb-2 text-[12px] uppercase tracking-widest text-ink-3">{t("pages:metrics.title")}</div>
                 <MetricHistoryChart namespace={namespace} name={name} window="1h" />
             </div>
 
@@ -577,7 +577,7 @@ export default function PodDetail() {
                                         return (
                                             <div key={i} className="flex items-center justify-between border-b border-border px-4 py-3 text-xs last:border-none">
                                                 <span className="mono text-tone-purple">{v.name}</span>
-                                                <Badge variant="outline" className="border-border bg-muted text-[11px] text-tone-purple">
+                                                <Badge variant="outline" className="border-border bg-muted text-[12px] text-tone-purple">
                                                     {kind}
                                                 </Badge>
                                             </div>
@@ -595,7 +595,7 @@ export default function PodDetail() {
                                         <div className="text-sm font-medium">{t("pages:podDetail.resize.title")}</div>
                                         {conds.map((c) => (
                                             <div key={c.type} className="text-xs" data-testid={c.type === "PodResizePending" ? POD_RESIZE.pending : POD_RESIZE.inProgress}>
-                                                <Badge variant="outline" className="border-border bg-muted text-[11px] text-tone-amber">
+                                                <Badge variant="outline" className="border-border bg-muted text-[12px] text-tone-amber">
                                                     {t(c.type === "PodResizePending" ? "pages:podDetail.resize.pending" : "pages:podDetail.resize.inProgress")}
                                                 </Badge>
                                                 {c.reason || c.message ? <span className="ml-2 text-muted-foreground">{[c.reason, c.message].filter(Boolean).join(": ")}</span> : null}
@@ -658,7 +658,7 @@ export default function PodDetail() {
                                         <div key={i} className="flex items-center justify-between border-b px-4 py-3 last:border-none">
                                             <div className="mono text-sm">
                                                 {info.name}
-                                                {info.init && <Badge variant="outline" className="ml-2 bg-muted/30 text-[11px]">init</Badge>}
+                                                {info.init && <Badge variant="outline" className="ml-2 bg-muted/30 text-[12px]">init</Badge>}
                                             </div>
                                             {info.state && <StatusBadge status={info.ready ? "Running" : info.state} />}
                                         </div>

@@ -87,7 +87,7 @@ export default function GitOpsDeleteDialog({ app, onClose, onDeleted }) {
                             <div>
                                 <p>{preview.consequence}</p>
                                 {(preview.detail || []).length > 0 && (
-                                    <ul className="mono mt-1 text-[11.5px] text-ink-3">
+                                    <ul className="mono mt-1 text-[12px] text-ink-3">
                                         {preview.detail.map((d) => (
                                             <li key={d}>{d}</li>
                                         ))}

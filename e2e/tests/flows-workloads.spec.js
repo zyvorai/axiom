@@ -553,6 +553,10 @@ test("bulk: select workloads -> Restart then Delete hit every selected workload"
   await expect(page.getByText("2 selected")).toBeVisible();
 
   await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await expect(page.getByRole("alertdialog")).toContainText("Restart 2 workloads?");
+  await expect(page.getByTestId("confirm-items")).toContainText(`default/Deployment/${a}`);
+  await expect(page.getByTestId("confirm-items")).toContainText(`default/Deployment/${b}`);
+  await confirmDialog(page, "Restart");
   await toastText(page, /Restarted 2 workloads/);
   expect(t.find("POST", /\/restart$/).map((c) => c.url).sort()).toEqual([
     `/api/v1/workloads/default/Deployment/${a}/restart`,
@@ -564,6 +568,7 @@ test("bulk: select workloads -> Restart then Delete hit every selected workload"
   await page.getByRole("checkbox", { name: `Select workload ${b}` }).click();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page.getByRole("alertdialog")).toContainText("Delete 2 workloads?");
+  await expect(page.getByTestId("confirm-items")).toContainText(a);
   await confirmDialog(page);
   await toastText(page, /Deleted 2 workloads/);
   await expect(wlRow(page, a)).toHaveCount(0);
@@ -691,6 +696,8 @@ test("pods list: bulk Evict removes every selected pod", async ({ page }) => {
   await expect(page.getByText("2 selected")).toBeVisible();
   await page.getByText("2 selected").locator("..").getByRole("button", { name: "Evict" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("Evict 2 pods?");
+  await expect(page.getByTestId("confirm-items")).toContainText(`default/${name}-01`);
+  await expect(page.getByTestId("confirm-items")).toContainText(`default/${name}-03`);
   await confirmDialog(page, "Evict");
   await toastText(page, /Evicted 2 pods/);
   expect(t.find("POST", /\/evict$/).map((c) => c.status)).toEqual([200, 200]);

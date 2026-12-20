@@ -26,7 +26,7 @@ export default function ShortcutsDialog() {
                 <div className="max-h-[60vh] space-y-4 overflow-y-auto pr-1" tabIndex={0} role="region" aria-label={t("nav:shortcuts.title")}>
                     {groups.map((g) => (
                         <section key={g} aria-label={t(`nav:shortcuts.groups.${g}`)}>
-                            <h3 className="mb-1.5 text-[11.5px] font-medium uppercase tracking-wide text-ink-3">{t(`nav:shortcuts.groups.${g}`)}</h3>
+                            <h3 className="mb-1.5 text-[12px] font-medium uppercase tracking-wide text-ink-3">{t(`nav:shortcuts.groups.${g}`)}</h3>
                             <ul className="space-y-1">
                                 {SHORTCUTS.filter((s) => s.group === g).map((s) => (
                                     <li key={s.label} className="flex items-center justify-between gap-4 text-[13px]">
@@ -36,7 +36,7 @@ export default function ShortcutsDialog() {
                                                 <span key={k} className="flex items-center gap-1">
                                                     {i > 0 && s.group !== "General" && <span className="text-ink-3">{t("nav:shortcuts.then")}</span>}
                                                     {i > 0 && s.group === "General" && <span className="text-ink-3">{t("nav:shortcuts.or")}</span>}
-                                                    <kbd className="mono rounded-md border border-border px-1.5 py-0.5 text-[11.5px]">{k}</kbd>
+                                                    <kbd className="mono rounded-md border border-border px-1.5 py-0.5 text-[12px]">{k}</kbd>
                                                 </span>
                                             ))}
                                         </span>

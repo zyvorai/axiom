@@ -11,10 +11,10 @@ export default function KvChip({ name, value, tone = "sky", className }) {
         muted: "text-muted-foreground",
     };
     return (
-        <span className={cn("inline-flex max-w-full items-baseline gap-0.5 mono text-[11px]", tones[tone] || tones.sky, className)}>
-            <span className="shrink-0">{name}</span>
+        <span className={cn("inline-flex max-w-full items-baseline gap-0.5 mono text-[12px]", tones[tone] || tones.sky, className)}>
+            <span className="min-w-0 shrink break-all">{name}</span>
             <span className="text-muted-foreground">=</span>
-            <span className="min-w-0 truncate font-medium text-foreground">{value}</span>
+            <span className="min-w-0 truncate font-medium text-foreground" title={String(value)}>{value}</span>
         </span>
     );
 }

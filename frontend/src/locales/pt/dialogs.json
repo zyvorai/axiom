@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "Tem certeza?",
-    "description": "Esta ação não pode ser desfeita."
+    "description": "Esta ação não pode ser desfeita.",
+    "objects": "Objetos afetados",
+    "more": "+{{count}} mais"
   },
   "users": {
     "deleteTitle": "Excluir o usuário {{name}}?",
@@ -431,6 +433,11 @@
       "validate": "Validar",
       "applyTitle": "Aplicar manifesto do workload",
       "receipt": "recibo"
+    },
+    "bulkRestart": {
+      "title_one": "Reiniciar {{count}} carga de trabalho?",
+      "title_other": "Reiniciar {{count}} cargas de trabalho?",
+      "description": "Cada uma reinicia seus pods um a um."
     }
   },
   "autoscalingCreate": {

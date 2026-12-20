@@ -44,7 +44,7 @@ function NoVncEmbed({ wsPath, ready }) {
     return (
         <div className="overflow-hidden rounded-xl border border-border bg-[var(--terminal-bg)]" data-testid={VMS.consoleCanvas}>
             <iframe title={t("pages:vms.console.novncTitle")} src={src} className="h-72 w-full bg-[var(--terminal-bg)]" referrerPolicy="no-referrer" />
-            <div className="truncate border-t border-border px-2 py-1 font-mono text-[10px] text-muted-foreground">{url}</div>
+            <div className="truncate border-t border-border px-2 py-1 font-mono text-[12px] text-muted-foreground">{url}</div>
         </div>
     );
 }
@@ -82,21 +82,21 @@ function ConsolePanel({ vm }) {
             </div>
             {info.wsPath && (
                 <div className="space-y-2">
-                    <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.wsProxy")}</div>
-                    <code className="mono block truncate text-[11px] text-tone-green">{info.wsPath}</code>
+                    <div className="mb-1 text-[12px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.wsProxy")}</div>
+                    <code className="mono block truncate text-[12px] text-tone-green">{info.wsPath}</code>
                     <NoVncEmbed wsPath={info.wsPath} ready={info.ready} />
                 </div>
             )}
             <div>
-                <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.runLocally")}</div>
+                <div className="mb-1 text-[12px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.runLocally")}</div>
                 <div className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2">
                     <code className="mono flex-1 truncate text-xs text-tone-green">{info.virtctl}</code>
                     <CopyButton value={info.virtctl} what={t("pages:vms.console.copyVirtctl")} />
                 </div>
             </div>
             <div>
-                <div className="mb-1 text-[11px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.subresource")}</div>
-                <code className="mono block truncate text-[11px] text-muted-foreground">{info.vncPath}</code>
+                <div className="mb-1 text-[12px] uppercase tracking-widest text-muted-foreground">{t("pages:vms.console.subresource")}</div>
+                <code className="mono block truncate text-[12px] text-muted-foreground">{info.vncPath}</code>
             </div>
         </div>
     );
@@ -228,7 +228,7 @@ function VmProtection() {
                             render: (r) => (
                                 <>
                                     <div className="mono truncate text-sm">{r.name}</div>
-                                    <div className="text-[11px] text-muted-foreground">
+                                    <div className="text-[12px] text-muted-foreground">
                                         {r.namespace} · {r.vm}
                                     </div>
                                 </>
@@ -258,7 +258,7 @@ function VmProtection() {
                             render: (r) => (
                                 <>
                                     <div className="mono truncate text-sm">{r.name}</div>
-                                    <div className="text-[11px] text-muted-foreground">{r.namespace}</div>
+                                    <div className="text-[12px] text-muted-foreground">{r.namespace}</div>
                                 </>
                             ),
                         },
@@ -289,7 +289,7 @@ function VmProtection() {
                             render: (r) => (
                                 <>
                                     <div className="mono truncate text-sm">{r.name}</div>
-                                    <div className="text-[11px] text-muted-foreground">
+                                    <div className="text-[12px] text-muted-foreground">
                                         {r.namespace} · {r.source}
                                     </div>
                                 </>
@@ -319,7 +319,7 @@ function VmProtection() {
                             render: (r) => (
                                 <>
                                     <div className="mono truncate text-sm">{r.name}</div>
-                                    <div className="text-[11px] text-muted-foreground">{r.namespace}</div>
+                                    <div className="text-[12px] text-muted-foreground">{r.namespace}</div>
                                 </>
                             ),
                         },

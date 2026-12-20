@@ -23,5 +23,8 @@ if [ -n "$fn" ]; then echo "✗ rgb()/hsl() colour literals (add/use a token in 
 pal=$(grep -rnE "\b(bg|text|border|ring|fill|stroke|from|to|via|divide|outline|accent|shadow)-(slate|zinc|gray|neutral|stone|red|rose|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink)-[0-9]{2,3}\b|\b(bg|text|border|ring)-(white|black)(/[0-9]+|\b)" src/pages src/components --include='*.jsx' || true)
 if [ -n "$pal" ]; then echo "✗ raw Tailwind palette classes (use tone-*, soft-*, term-*, ink-* or shadcn tokens):"; echo "$pal"; fail=1; fi
 
+small=$(grep -rnE "font-size:[[:space:]]*([0-9]|10|11)(\.[0-9]+)?px|text-\[([0-9]|10|11)(\.[0-9]+)?px\]|fontSize=\{([0-9]|10|11)(\.[0-9]+)?\}" src --include='*.css' --include='*.jsx' | grep -vE "$not_comment" || true)
+if [ -n "$small" ]; then echo "✗ text under 12px (the minimum type size is 12px, see styles/type-scale.css):"; echo "$small"; fail=1; fi
+
 if [ "$fail" -eq 0 ]; then echo "✓ design lint clean"; fi
 exit "$fail"

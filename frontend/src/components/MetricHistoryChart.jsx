@@ -43,7 +43,7 @@ function Spark({ title, series, scale = (v) => v, unit = "" }) {
     if (pts.length < 2) {
         return (
             <div className="rounded-xl border border-border p-3">
-                <div className="mb-2 text-[11px] uppercase tracking-widest text-ink-3">{title}</div>
+                <div className="mb-2 text-[12px] uppercase tracking-widest text-ink-3">{title}</div>
                 <div className="text-[12.5px] text-ink-3">—</div>
             </div>
         );
@@ -64,7 +64,7 @@ function Spark({ title, series, scale = (v) => v, unit = "" }) {
     return (
         <div className="rounded-xl border border-border p-3">
             <div className="mb-2 flex items-baseline justify-between">
-                <div className="text-[11px] uppercase tracking-widest text-ink-3">{title}</div>
+                <div className="text-[12px] uppercase tracking-widest text-ink-3">{title}</div>
                 <div className="mono text-[12px]">{last.toFixed(unit === "MiB" ? 0 : 3)}{unit ? ` ${unit}` : ""}</div>
             </div>
             <svg viewBox={`0 0 ${w} ${h}`} className="h-14 w-full text-tone-link" aria-hidden="true">

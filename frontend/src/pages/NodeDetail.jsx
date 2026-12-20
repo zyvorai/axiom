@@ -384,7 +384,7 @@ export default function NodeDetail() {
 
                 <TabsContent value="metrics" className="mt-4 space-y-4">
                     <GlassCard className="p-4">
-                        <div className="mb-2 text-[11px] uppercase tracking-widest text-ink-3">{t("pages:metrics.title")}</div>
+                        <div className="mb-2 text-[12px] uppercase tracking-widest text-ink-3">{t("pages:metrics.title")}</div>
                         <MetricHistoryChart name={node.name} kind="node" window="1h" />
                     </GlassCard>
                     <MetricsPanel name={node.name} />

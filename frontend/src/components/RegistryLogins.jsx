@@ -86,7 +86,7 @@ export default function RegistryLogins({ open, onOpenChange, onChanged }) {
                                 <li key={r.name} className="flex items-center justify-between gap-3 px-3 py-2" data-testid={T.row(r.name)}>
                                     <div className="min-w-0">
                                         <div className="text-sm font-medium">{r.name}</div>
-                                        <div className="mono truncate text-[11.5px] text-ink-3">{r.username}@{r.registry}{(r.inUse || []).length ? t("dialogs:registryLogins.usedBy", { list: r.inUse.join(", ") }) : ""}</div>
+                                        <div className="mono truncate text-[12px] text-ink-3">{r.username}@{r.registry}{(r.inUse || []).length ? t("dialogs:registryLogins.usedBy", { list: r.inUse.join(", ") }) : ""}</div>
                                     </div>
                                     <button type="button" className="btn btn-danger btn-sm" data-testid={T.remove(r.name)} aria-label={t("dialogs:registryLogins.deleteAria", { name: r.name })} onClick={() => remove(r)}>
                                         <Trash2 size={13} />
@@ -103,7 +103,7 @@ export default function RegistryLogins({ open, onOpenChange, onChanged }) {
                         }}
                     >
                         <div className="text-sm font-medium">{t("dialogs:registryLogins.addTitle")}</div>
-                        <p className="text-[11.5px] text-muted-foreground" data-testid={T.writeOnly}>
+                        <p className="text-[12px] text-muted-foreground" data-testid={T.writeOnly}>
                             {t("dialogs:registryLogins.writeOnly")}
                         </p>
                         <div className="grid gap-3 sm:grid-cols-2">

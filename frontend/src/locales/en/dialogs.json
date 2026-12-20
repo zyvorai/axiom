@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "Are you sure?",
-    "description": "This action cannot be undone."
+    "description": "This action cannot be undone.",
+    "objects": "Objects affected",
+    "more": "+{{count}} more"
   },
   "users": {
     "deleteTitle": "Delete user {{name}}?",
@@ -431,6 +433,11 @@
       "validate": "Validate",
       "applyTitle": "Apply workload manifest",
       "receipt": "receipt"
+    },
+    "bulkRestart": {
+      "title_one": "Restart {{count}} workload?",
+      "title_other": "Restart {{count}} workloads?",
+      "description": "Each one rolls its pods one by one."
     }
   },
   "autoscalingCreate": {

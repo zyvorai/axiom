@@ -24,6 +24,7 @@ import {
     Terminal,
     Rows3,
     Star,
+    Server,
 } from "lucide-react";
 import {
     CommandDialog,
@@ -206,7 +207,7 @@ export default function CommandPalette() {
                         >
                             <Icon className="mr-2 h-4 w-4 text-tone-link" />
                             {label}
-                            {goHint(to) && <kbd className="mono ml-auto rounded border border-border px-1.5 text-[11px] text-ink-3">{goHint(to)}</kbd>}
+                            {goHint(to) && <kbd className="mono ml-auto rounded border border-border px-1.5 text-[12px] text-ink-3">{goHint(to)}</kbd>}
                         </CommandItem>
                     ))}
                 </CommandGroup>
@@ -243,6 +244,25 @@ export default function CommandPalette() {
                                     <span className="ml-auto text-xs text-muted-foreground">
                                         {w.namespace} · {w.kind}
                                     </span>
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
+                    </>
+                )}
+                {nodes.length > 0 && (
+                    <>
+                        <CommandSeparator />
+                        <CommandGroup heading={t("nav:palette.nodes")}>
+                            {nodes.map((n) => (
+                                <CommandItem
+                                    key={`open-node-${n.name}`}
+                                    value={`node ${n.name} ${n.internalIp || ""} ${n.role || ""}`}
+                                    data-testid={PALETTE.item(`node-${n.name}`)}
+                                    onSelect={() => run(() => navigate(`/nodes/${encodeURIComponent(n.name)}`))}
+                                >
+                                    <Server className="mr-2 h-4 w-4 text-tone-link" />
+                                    {n.name}
+                                    <span className="ml-auto text-xs text-muted-foreground">{[n.role, n.status].filter(Boolean).join(" · ")}</span>
                                 </CommandItem>
                             ))}
                         </CommandGroup>
@@ -518,6 +538,9 @@ export default function CommandPalette() {
                     </CommandItem>
                 </CommandGroup>
             </CommandList>
+            <p className="border-t border-border px-4 py-2 text-[12px] text-ink-2" data-testid="palette-hint">
+                {t("nav:palette.hint")}
+            </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[12px] text-ink-3" data-testid="palette-hints">
                 {[
                     ["↑↓", "move"],
@@ -525,7 +548,7 @@ export default function CommandPalette() {
                     ["esc", "close"],
                 ].map(([k, id]) => (
                     <span key={id} className="flex items-center gap-1.5">
-                        <kbd className="mono rounded border border-border px-1.5 text-[11px]">{k}</kbd> {t(`nav:palette.hints.${id}`)}
+                        <kbd className="mono rounded border border-border px-1.5 text-[12px]">{k}</kbd> {t(`nav:palette.hints.${id}`)}
                     </span>
                 ))}
             </div>

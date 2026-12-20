@@ -28,7 +28,7 @@ function AllowList({ title, isolated, allows }) {
     const { t } = useTranslation();
     return (
         <div>
-            <div className="mb-1 text-[11px] font-[500] uppercase tracking-widest text-ink-3">{title}</div>
+            <div className="mb-1 text-[12px] font-[500] uppercase tracking-widest text-ink-3">{title}</div>
             {!isolated ? (
                 <div className="text-[12.5px] text-ink-3">{t("pages:networkPolicy.notIsolated")}</div>
             ) : allows.length === 0 ? (

@@ -40,7 +40,7 @@ export default function SegmentedProgress({ segments, className }) {
                     );
                 })}
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
                 {segments.map((s) => (
                     <span key={s.key} className="inline-flex items-center gap-1.5">
                         <span

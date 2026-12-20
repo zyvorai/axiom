@@ -64,8 +64,8 @@ export default function PlatformIntents() {
                                     <td className="name mono">{r.name}</td>
                                     <td className="mono">{r.namespace}</td>
                                     <td><StatusBadge status={r.drift} /></td>
-                                    <td className="mono text-[11.5px]">{r.placeIntent || "—"}</td>
-                                    <td className="mono text-[11.5px]">{r.platformIntent || "—"}</td>
+                                    <td className="mono text-[12px]">{r.placeIntent || "—"}</td>
+                                    <td className="mono text-[12px]">{r.platformIntent || "—"}</td>
                                 </tr>
                             ))}
                         </tbody>

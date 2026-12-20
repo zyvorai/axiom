@@ -49,7 +49,7 @@ function Meter({ label, value }) {
 function Metric({ label, value, of }) {
     return (
         <div>
-            <div className="text-[11px] uppercase tracking-wider text-ink-3">{label}</div>
+            <div className="text-[12px] uppercase tracking-wider text-ink-3">{label}</div>
             <div className="mono text-sm">
                 {value}
                 {of != null ? <span className="text-ink-3"> / {of}</span> : null}
@@ -99,13 +99,13 @@ function OutageNarrativeTip({ cluster, from, state }) {
     }, [cluster, from, state]);
     if (!n?.summary) {
         return (
-            <div className="text-[11px] text-ink-3">
+            <div className="text-[12px] text-ink-3">
                 {t("pages:fleet.history.narrative")}
             </div>
         );
     }
     return (
-        <div className="mt-0.5 space-y-0.5 text-[11px] text-ink-3" data-testid={`fleet-outage-narrative-${cluster}`}>
+        <div className="mt-0.5 space-y-0.5 text-[12px] text-ink-3" data-testid={`fleet-outage-narrative-${cluster}`}>
             <div>{n.summary}</div>
             {(n.whoPoked || []).slice(0, 3).map((w) => (
                 <div key={w} className="mono">who: {w}</div>
@@ -135,9 +135,9 @@ function HistoryBlock({ h }) {
             </div>
             <HistoryStrip cluster={h.cluster} samples={h.samples} />
             {incidents.length === 0 ? (
-                <p className="text-[11.5px] text-ink-3" data-testid={H.none(h.cluster)}>{t("pages:fleet.history.noIncidents")}</p>
+                <p className="text-[12px] text-ink-3" data-testid={H.none(h.cluster)}>{t("pages:fleet.history.noIncidents")}</p>
             ) : (
-                <ul className="space-y-0.5 text-[11.5px]" data-testid={H.incidents(h.cluster)}>
+                <ul className="space-y-0.5 text-[12px]" data-testid={H.incidents(h.cluster)}>
                     {incidents.map((inc, i) => (
                         <li key={`${inc.from}-${i}`} data-testid={H.incident(h.cluster, i)} className={inc.state === "unreachable" ? "text-tone-red" : "text-tone-amber"}>
                             {t(inc.state === "unreachable" ? "pages:fleet.history.unreachableFor" : "pages:fleet.history.degradedFor", { duration: fmtDuration(inc.durationSeconds) })}
@@ -165,7 +165,7 @@ function ClusterCard({ c, onSwitch, history }) {
                         <h2 className="truncate text-[15px] font-semibold">{c.label || c.name}</h2>
                         {c.current && <span className="pill soft">{t("pages:fleet.active")}</span>}
                     </div>
-                    <div className="mono mt-0.5 truncate text-[11.5px] text-ink-3" title={c.server || c.name}>
+                    <div className="mono mt-0.5 truncate text-[12px] text-ink-3" title={c.server || c.name}>
                         {c.server || c.name}
                     </div>
                 </div>
@@ -310,7 +310,7 @@ function FleetSearch({ currentName }) {
                     <option value="Namespace">{t("pages:fleet.search.namespaces")}</option>
                 </select>
             </div>
-            <p className="text-[11.5px] text-ink-3">{t("pages:fleet.search.hintSealed")}</p>
+            <p className="text-[12px] text-ink-3">{t("pages:fleet.search.hintSealed")}</p>
             {error ? <div className="notice danger" role="alert">{error}</div> : null}
             {res && (
                 <>
@@ -321,7 +321,7 @@ function FleetSearch({ currentName }) {
                     )}
                     {twins.length > 0 && (
                         <div className="space-y-2" data-testid="fleet-search-twins">
-                            <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:fleet.search.twins")}</div>
+                            <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:fleet.search.twins")}</div>
                             {twins.map((group) => (
                                 <div key={`${group[0].kind}/${group[0].namespace}/${group[0].name}`} className="rounded-xl border border-border p-3">
                                     <div className="mb-2 text-[13px]">
@@ -338,12 +338,12 @@ function FleetSearch({ currentName }) {
                                             >
                                                 <div className="mono text-[12px]">{h.clusterLabel || h.cluster}</div>
                                                 <div className="text-[12px]">{h.status}{h.sealed ? " · sealed" : ""}</div>
-                                                <div className="text-[11px] text-ink-3 mono">
+                                                <div className="text-[12px] text-ink-3 mono">
                                                     {h.desired != null ? `${h.ready ?? 0}/${h.desired}` : null}
                                                     {h.image ? ` · ${h.image}` : ""}
                                                     {h.signed ? ` · ${h.signed}` : ""}
                                                 </div>
-                                                <div className="text-[11px] text-ink-3">{h.detail || h.clusterState}</div>
+                                                <div className="text-[12px] text-ink-3">{h.detail || h.clusterState}</div>
                                             </button>
                                         ))}
                                     </div>
@@ -378,7 +378,7 @@ function FleetSearch({ currentName }) {
                                                 </span>{" "}
                                                 <b>{h.name}</b>
                                                 {h.namespace ? <small className="ml-1 text-ink-3">{h.namespace}</small> : null}
-                                                {h.detail ? <div className="text-[11.5px] text-ink-3">{h.detail}</div> : null}
+                                                {h.detail ? <div className="text-[12px] text-ink-3">{h.detail}</div> : null}
                                             </td>
                                             <td className="text-[12.5px]">{h.status}</td>
                                             <td>

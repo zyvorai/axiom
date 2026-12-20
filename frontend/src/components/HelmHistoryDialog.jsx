@@ -22,7 +22,7 @@ function DiffBlock({ lines, testId, title }) {
             {!changed ? (
                 <p className="text-xs text-ink-3">{t("dialogs:helmHistory.noChanges")}</p>
             ) : (
-                <pre className="mono max-h-56 overflow-auto rounded-lg border border-border p-2 text-[11.5px] leading-[1.5]" tabIndex={0}>
+                <pre className="mono max-h-56 overflow-auto rounded-lg border border-border p-2 text-[12px] leading-[1.5]" tabIndex={0}>
                     {lines
                         .filter((l) => l.op !== " ")
                         .map((l, i) => (
@@ -190,7 +190,7 @@ export default function HelmHistoryDialog({ release, onClose, onChanged }) {
                                         {t("dialogs:helmHistory.compare")}
                                     </button>
                                 </div>
-                                <p className="text-[11px] text-ink-3">{t("dialogs:helmHistory.redactNote")}</p>
+                                <p className="text-[12px] text-ink-3">{t("dialogs:helmHistory.redactNote")}</p>
                                 {diff && (
                                     <div className="space-y-3">
                                         <DiffBlock lines={diff.values} testId={T.diffValues} title={t("dialogs:helmHistory.values")} />

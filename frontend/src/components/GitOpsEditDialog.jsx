@@ -184,9 +184,9 @@ export default function GitOpsEditDialog({ app, onClose, onSaved }) {
                             </ul>
                         )}
                         {(preview.warnings || []).map((w) => (
-                            <p key={w} className="text-[11.5px] text-tone-amber">{w}</p>
+                            <p key={w} className="text-[12px] text-tone-amber">{w}</p>
                         ))}
-                        {!current && <p className="text-[11.5px] text-ink-3">{t("dialogs:gitopsEdit.staleChange")}</p>}
+                        {!current && <p className="text-[12px] text-ink-3">{t("dialogs:gitopsEdit.staleChange")}</p>}
                     </div>
                 )}
 

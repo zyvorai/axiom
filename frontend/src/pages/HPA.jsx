@@ -103,7 +103,7 @@ function CreateHPADialog({ open, onOpenChange, workloads, onCreated }) {
                             <Input id="hpa-stabilization" data-testid={AUTOSCALE.createStabilization} type="number" min={0} max={3600} value={form.scaleDownStabilizationSeconds} onChange={(e) => set({ scaleDownStabilizationSeconds: e.target.value })} placeholder={t("dialogs:autoscaling.create.stabilizationPlaceholder")} className="bg-muted/30" />
                         </div>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-muted-foreground">
                         {t("dialogs:autoscaling.create.bothNote")}
                     </p>
                 </div>
@@ -267,7 +267,7 @@ function HpaTab() {
                                             {(h.metrics || []).length > 0 ? (
                                                 <div className="flex flex-wrap gap-1">
                                                     {h.metrics.map((m, k) => (
-                                                        <span key={k} className="pill soft mono text-[11px]">{metricLabel(m)}</span>
+                                                        <span key={k} className="pill soft mono text-[12px]">{metricLabel(m)}</span>
                                                     ))}
                                                 </div>
                                             ) : (

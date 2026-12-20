@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "Êtes-vous sûr ?",
-    "description": "Cette action est irréversible."
+    "description": "Cette action est irréversible.",
+    "objects": "Objets concernés",
+    "more": "+{{count}} de plus"
   },
   "users": {
     "deleteTitle": "Supprimer l'utilisateur {{name}} ?",
@@ -431,6 +433,11 @@
       "validate": "Valider",
       "applyTitle": "Appliquer le manifeste de la charge de travail",
       "receipt": "reçu"
+    },
+    "bulkRestart": {
+      "title_one": "Redémarrer {{count}} charge de travail ?",
+      "title_other": "Redémarrer {{count}} charges de travail ?",
+      "description": "Chacune redémarre ses pods un par un."
     }
   },
   "autoscalingCreate": {

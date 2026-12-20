@@ -47,7 +47,7 @@ function renderColumnValue(row, col) {
     if (col.type === "status") return <StatusBadge status={String(raw ?? "unknown")} />;
     if (col.type === "badge") {
         return (
-            <Badge variant="outline" className="text-[11px]">
+            <Badge variant="outline" className="text-[12px]">
                 {formatValue(raw)}
             </Badge>
         );

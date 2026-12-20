@@ -35,7 +35,7 @@ export default function UserMenu() {
             <DropdownMenuTrigger asChild>
                 <button
                     data-testid={USER_MENU.trigger}
-                    className="grid h-8 w-8 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground transition-transform hover:scale-105"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-primary text-[12px] font-semibold text-primary-foreground transition-transform hover:scale-105"
                 >
                     {user.initials}
                 </button>
@@ -45,7 +45,7 @@ export default function UserMenu() {
                     <div className="text-sm font-medium">{user.name}</div>
                     <div className="text-xs font-normal text-muted-foreground">{sessionRoleLabel(t, user.role)}</div>
                 </DropdownMenuLabel>
-                <div className="mx-2 mb-1 flex items-center gap-1.5 rounded-lg bg-muted px-2 py-1 text-[11px] uppercase tracking-widest text-muted-foreground">
+                <div className="mx-2 mb-1 flex items-center gap-1.5 rounded-lg bg-muted px-2 py-1 text-[12px] uppercase tracking-widest text-muted-foreground">
                     <ShieldCheck className="h-3 w-3 text-tone-green" />
                     {user.authMethod === "oidc" ? t("nav:userMenu.sso") : t("nav:userMenu.local")} · {user.mode}
                 </div>

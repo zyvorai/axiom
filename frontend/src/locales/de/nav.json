@@ -151,7 +151,9 @@
       "move": "bewegen",
       "select": "auswählen",
       "close": "schließen"
-    }
+    },
+    "nodes": "Nodes",
+    "hint": "Tipp: Art und Name eingeben, zum Beispiel pod api oder node axiom. Auf und Ab bewegen, Enter öffnet, Escape schließt."
   },
   "shortcuts": {
     "title": "Tastenkürzel",
