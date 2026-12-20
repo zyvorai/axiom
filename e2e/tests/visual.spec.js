@@ -6,6 +6,12 @@
 // After an intentional UI change, review the diff images and refresh with `--update-snapshots`.
 const { test, expect } = require("@playwright/test");
 
+// Baselines are macOS-only (file names end in -darwin.png). Linux CI never runs this file (the
+// "visual" project exists only with VISUAL=1), and if someone runs it on another OS it is skipped
+// with this reason instead of writing new baselines or failing on missing ones. Set
+// VISUAL_ANY_OS=1 only to record a new platform's baselines on purpose.
+test.skip(process.platform !== "darwin" && !process.env.VISUAL_ANY_OS, "visual baselines exist for macOS only (see e2e/README.md)");
+
 const PAGES = [
   ["overview", "/overview"],
   ["getting-started", "/getting-started"],

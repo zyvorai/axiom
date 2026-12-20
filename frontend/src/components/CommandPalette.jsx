@@ -85,7 +85,11 @@ export default function CommandPalette() {
         const onOpen = () => setOpen(true);
         window.addEventListener("keydown", onKey);
         window.addEventListener("axiom:palette", onOpen);
+        // Readiness marker for tests and tooling: the shortcut only works once this effect has run,
+        // which can be a moment after the top bar is painted on a loaded machine.
+        document.documentElement.dataset.paletteReady = "1";
         return () => {
+            delete document.documentElement.dataset.paletteReady;
             window.removeEventListener("keydown", onKey);
             window.removeEventListener("axiom:palette", onOpen);
         };

@@ -29,8 +29,11 @@ default local demo instance.
 ## Visual regression (opt-in)
 
 `tests/visual.spec.js` compares screenshots of the key screens, in both themes, with committed
-baselines. It is **not** part of `npm test` or CI: baselines are recorded on macOS and font
-rendering differs on Linux runners. Run it against a fresh demo server:
+baselines. It is **not** part of `npm test` or CI: baselines are recorded on macOS (the files end in
+`-darwin.png`) and font rendering differs on Linux runners. The CI `e2e` job runs only the functional
+specs (the `visual` project exists only with `VISUAL=1`), and on any OS other than macOS the spec
+skips itself with a reason rather than writing or failing on baselines (`VISUAL_ANY_OS=1` overrides,
+to record a new platform's baselines on purpose). Run it against a fresh demo server:
 
 ```bash
 npm run test:visual           # compare
@@ -55,6 +58,7 @@ uniquely named resources and cleans up.
 | `flows-ops` | VMs, backups / Velero, Atlas, Helm, GitOps, agent runs, RBAC |
 | `flows-admin` | Users (incl. real sign-in of created users), Settings integrations + Test buttons, clusters |
 | `flows-ux` | Namespace selector + URL filters, saved views, keyboard shortcuts / `?` dialog, system theme, YAML diff gate before apply, relationship graph, notification inbox |
+| `flows-pass6` | phone tab strips (edge fade, active tab in view), honest empty-state titles, Alerts takeaway, palette readiness |
 | `flows-integrations` | PacketWolf (mock server), plugin page, OIDC / SAML / LDAP against in-process mock IdPs |
 
 ```sh

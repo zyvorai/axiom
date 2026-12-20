@@ -82,6 +82,9 @@ export default function RecentChanges({ namespace, workload, at, className }) {
                     {t("pages:recentChanges.empty")}
                 </div>
             )}
+            {changes.length > 0 && (
+                <div className="hidden justify-end border-b border-border px-4 py-1.5 text-xs uppercase tracking-wide text-muted-foreground md:flex">{t("pages:recentChanges.relevance")}</div>
+            )}
             {changes.map((c, i) => (
                 <div
                     key={`${c.time}-${i}`}

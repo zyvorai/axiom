@@ -2287,7 +2287,9 @@
     },
     "alerts": {
       "title": "Avertissements, 24 dernières heures",
-      "allClear": "Rien ne se déclenche et il n’y a pas d’avertissement récent."
+      "allClear": "Rien ne se déclenche et il n’y a pas d’avertissement récent.",
+      "summary_one": "{{count}} avertissement ces dernières 24 heures. La taille du repère indique le nombre par heure ; la liste suit.",
+      "summary_other": "{{count}} avertissements ces dernières 24 heures. La taille du repère indique le nombre par heure ; la liste suit."
     },
     "gitops": {
       "title": "État de synchronisation GitOps"

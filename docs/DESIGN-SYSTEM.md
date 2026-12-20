@@ -336,7 +336,7 @@ Shared, dependency-free SVG/HTML components live in `frontend/src/components/cha
 
 ## Visual regression
 
-`e2e/tests/visual.spec.js` screenshots the key screens (overview, getting started, nodes, pods, workloads, VM detail, settings, 404, the Run-workload dialog, and the login hero/password step) in **both themes** at 1280×800 with reduced motion, against baselines committed in `e2e/tests/visual.spec.js-snapshots/`. It is **opt-in and not part of `npm test`/CI**: baselines are per-OS (font rendering differs between macOS and Linux), so they are recorded on macOS.
+`e2e/tests/visual.spec.js` screenshots the key screens (overview, getting started, nodes, pods, workloads, VM detail, settings, 404, the Run-workload dialog, and the login hero/password step) in **both themes** at 1280×800 with reduced motion, against baselines committed in `e2e/tests/visual.spec.js-snapshots/`. It is **opt-in and not part of `npm test`/CI**: baselines are per-OS (font rendering differs between macOS and Linux), so they are recorded on macOS. CI never runs this spec (the `visual` project needs `VISUAL=1`), and on a non-macOS machine the spec skips itself with a stated reason instead of writing baselines.
 
 ```bash
 cd e2e
