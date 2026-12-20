@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "Sind Sie sicher?",
-    "description": "Diese Aktion kann nicht rückgängig gemacht werden."
+    "description": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "objects": "Betroffene Objekte",
+    "more": "+{{count}} weitere"
   },
   "users": {
     "deleteTitle": "Benutzer {{name}} löschen?",
@@ -431,6 +433,11 @@
       "validate": "Validieren",
       "applyTitle": "Workload-Manifest anwenden",
       "receipt": "Beleg"
+    },
+    "bulkRestart": {
+      "title_one": "{{count}} Workload neu starten?",
+      "title_other": "{{count}} Workloads neu starten?",
+      "description": "Jeder Workload rollt seine Pods nacheinander neu."
     }
   },
   "autoscalingCreate": {

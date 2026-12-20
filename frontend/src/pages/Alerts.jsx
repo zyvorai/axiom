@@ -153,8 +153,8 @@ export default function Alerts() {
                 <GlassCard className="overflow-hidden p-0">
                     <div className="panel-h flex items-center justify-between gap-2">
                         <span>{t("pages:alerts.firingTitle")}</span>
-                        {!am.available && <span className="text-[11px] font-normal text-ink-3">{am.note || t("pages:alerts.amNotConfigured")}</span>}
-                        {am.error && <span className="text-[11px] font-normal text-tone-orange">{am.error}</span>}
+                        {!am.available && <span className="text-[12px] font-normal text-ink-3">{am.note || t("pages:alerts.amNotConfigured")}</span>}
+                        {am.error && <span className="text-[12px] font-normal text-tone-orange">{am.error}</span>}
                     </div>
                     <div className="max-h-[400px] overflow-y-auto scrollbar-thin overflow-x-auto" tabIndex={0} role="region" aria-label={t("pages:alerts.firingTitle")}>
                         <table className="tbl">
@@ -175,7 +175,7 @@ export default function Alerts() {
                                                 <span className="mono text-tone-link">{labels.alertname || a.summary || "alert"}</span>
                                                 <div className="text-[12px] text-ink-3">{a.summary || a.annotations?.description || a.annotations?.summary || ""}</div>
                                                 {labels.namespace && (
-                                                    <div className="mono text-[11px] text-ink-3">{labels.namespace}{labels.pod ? `/${labels.pod}` : ""}</div>
+                                                    <div className="mono text-[12px] text-ink-3">{labels.namespace}{labels.pod ? `/${labels.pod}` : ""}</div>
                                                 )}
                                             </td>
                                             <td className="mono">{labels.severity || a.status || "—"}</td>

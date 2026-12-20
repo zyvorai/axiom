@@ -105,11 +105,11 @@ function GraphNodeShape({ node, p, isRoot, href, onNavigate }) {
                 className={`${isRoot ? "fill-soft-info" : "fill-card"} ${tone(node.status)}`}
                 strokeWidth={isRoot ? 2 : 1.25}
             />
-            <text x={10} y={14} className="fill-ink-3" fontSize={9.5} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            <text x={10} y={14} className="fill-ink-3" fontSize={12} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 {node.kind === "HorizontalPodAutoscaler" ? "HPA" : node.kind === "PersistentVolumeClaim" ? "PVC" : node.kind}
                 {node.status ? ` · ${clip(node.status, 22)}` : ""}
             </text>
-            <text x={10} y={28} className="fill-foreground" fontSize={11.5} fontWeight={500}>
+            <text x={10} y={28} className="fill-foreground" fontSize={12} fontWeight={500}>
                 {clip(node.name, 24)}
             </text>
         </>
@@ -189,7 +189,7 @@ export default function ResourceGraph({ namespace, kind, name }) {
                         </marker>
                     </defs>
                     {layout.lanes.map((lane) => (
-                        <text key={lane.id} x={PAD + layout.pos[lane.nodes[0].id].col * (NODE_W + COL_GAP)} y={PAD + 8} className="fill-ink-3" fontSize={10.5} fontWeight={600}>
+                        <text key={lane.id} x={PAD + layout.pos[lane.nodes[0].id].col * (NODE_W + COL_GAP)} y={PAD + 8} className="fill-ink-3" fontSize={12} fontWeight={600}>
                             {laneLabel(t, lane)}
                         </text>
                     ))}
@@ -203,7 +203,7 @@ export default function ResourceGraph({ namespace, kind, name }) {
                                 <g key={i}>
                                     <path d={d} fill="none" className="stroke-ink-4" strokeWidth={1.25} markerEnd="url(#graph-arrow)" />
                                     {e.relation !== "owns" && (
-                                        <text x={mx} y={my - 4} textAnchor="middle" fontSize={9.5} className="fill-ink-3">
+                                        <text x={mx} y={my - 4} textAnchor="middle" fontSize={12} className="fill-ink-3">
                                             {e.relation}
                                         </text>
                                     )}

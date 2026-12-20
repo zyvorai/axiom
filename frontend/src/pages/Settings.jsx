@@ -76,7 +76,7 @@ function ProbeMatrixPanel({ defaultUrl }) {
     return (
         <div className="mt-4 space-y-2 rounded-xl border border-border p-3">
             <div className="text-[12px] font-medium">{t("pages:settings.probe.matrixTitle")}</div>
-            <p className="text-[11.5px] text-ink-3">{t("pages:settings.probe.matrixHint")}</p>
+            <p className="text-[12px] text-ink-3">{t("pages:settings.probe.matrixHint")}</p>
             <Textarea
                 className="bg-muted/30 min-h-[56px] text-[12px]"
                 placeholder={t("pages:settings.probe.matrixUrlsPlaceholder")}
@@ -105,8 +105,8 @@ function ProbeMatrixPanel({ defaultUrl }) {
                     <tbody>
                         {cells.map((c, i) => (
                             <tr key={i}>
-                                <td className="mono text-[11.5px]">{c.from}</td>
-                                <td className="mono text-[11px] max-w-[14rem] truncate">{c.url}</td>
+                                <td className="mono text-[12px]">{c.from}</td>
+                                <td className="mono text-[12px] max-w-[14rem] truncate">{c.url}</td>
                                 <td className={c.ok ? "text-tone-green" : "text-tone-red"}>{c.ok ? "ok" : c.error || "fail"}</td>
                                 <td className="mono">{c.latencyMs}</td>
                             </tr>

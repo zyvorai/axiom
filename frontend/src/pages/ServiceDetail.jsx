@@ -130,7 +130,7 @@ export default function ServiceDetail() {
                 ) : (
                     <div className="flex flex-wrap gap-2 p-4">
                         {(svc.endpoints || []).map((ep) => (
-                            <Badge key={ep} variant="outline" className="mono text-[11px]">
+                            <Badge key={ep} variant="outline" className="mono text-[12px]">
                                 {ep}
                             </Badge>
                         ))}

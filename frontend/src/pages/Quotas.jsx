@@ -50,7 +50,7 @@ function ResourceMap({ map }) {
     return (
         <div className="flex flex-wrap gap-1">
             {entries.map(([k, v]) => (
-                <Badge key={k} variant="outline" className="mono text-[11px] bg-muted/30">
+                <Badge key={k} variant="outline" className="mono text-[12px] bg-muted/30">
                     {k}={v}
                 </Badge>
             ))}
@@ -159,7 +159,7 @@ export default function Quotas() {
                 rows={quotas}
                 empty={t("pages:quotas.resourceQuotas.empty")}
                 columns={[
-                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[11px] text-muted-foreground">{r.namespace}</div></> },
+                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[12px] text-muted-foreground">{r.namespace}</div></> },
                     { key: "hard", label: t("pages:quotas.columns.hard"), render: (r) => <ResourceMap map={r.hard} /> },
                     { key: "used", label: t("pages:quotas.columns.used"), render: (r) => <ResourceMap map={r.used} /> },
                     { key: "age", label: t("common:fields.age"), render: (r) => <span className="mono num">{r.age}</span> },
@@ -173,7 +173,7 @@ export default function Quotas() {
                     rows={limitRanges || []}
                     empty={t("pages:quotas.limitRanges.empty")}
                     columns={[
-                        { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[11px] text-muted-foreground">{r.namespace}</div></> },
+                        { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[12px] text-muted-foreground">{r.namespace}</div></> },
                         {
                             key: "limits",
                             label: t("pages:quotas.columns.limits"),
@@ -181,11 +181,11 @@ export default function Quotas() {
                                 <div className="space-y-1.5">
                                     {(r.limits || []).map((l, i) => (
                                         <div key={i} className="flex flex-wrap items-center gap-1.5">
-                                            <Badge className="text-[11px] bg-muted text-foreground border-none">{l.type}</Badge>
-                                            {l.default && <span className="mono text-[11px] text-muted-foreground">default: {l.default}</span>}
-                                            {l.defaultRequest && <span className="mono text-[11px] text-muted-foreground">request: {l.defaultRequest}</span>}
-                                            {l.max && <span className="mono text-[11px] text-muted-foreground">max: {l.max}</span>}
-                                            {l.min && <span className="mono text-[11px] text-muted-foreground">min: {l.min}</span>}
+                                            <Badge className="text-[12px] bg-muted text-foreground border-none">{l.type}</Badge>
+                                            {l.default && <span className="mono text-[12px] text-muted-foreground">default: {l.default}</span>}
+                                            {l.defaultRequest && <span className="mono text-[12px] text-muted-foreground">request: {l.defaultRequest}</span>}
+                                            {l.max && <span className="mono text-[12px] text-muted-foreground">max: {l.max}</span>}
+                                            {l.min && <span className="mono text-[12px] text-muted-foreground">min: {l.min}</span>}
                                         </div>
                                     ))}
                                 </div>
@@ -202,7 +202,7 @@ export default function Quotas() {
                     rows={pdbs || []}
                     empty={t("pages:quotas.pdbs.empty")}
                     columns={[
-                        { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[11px] text-muted-foreground">{r.namespace}</div></> },
+                        { key: "name", label: t("common:fields.name"), render: (r) => <><div className="mono">{r.name}</div><div className="text-[12px] text-muted-foreground">{r.namespace}</div></> },
                         { key: "minAvailable", label: t("pages:quotas.columns.minAvailable"), render: (r) => <span className="mono text-muted-foreground">{r.minAvailable || "—"}</span> },
                         { key: "maxUnavailable", label: t("pages:quotas.columns.maxUnavailable"), render: (r) => <span className="mono text-muted-foreground">{r.maxUnavailable || "—"}</span> },
                         { key: "healthy", label: t("pages:quotas.columns.healthy"), render: (r) => <span className="mono">{r.currentHealthy}/{r.desiredHealthy}</span> },
@@ -227,10 +227,10 @@ export default function Quotas() {
                                     <div className="mono">
                                         {r.name}
                                         {r.globalDefault && (
-                                            <Badge className="ml-2 text-[11px] bg-muted text-foreground border-none">default</Badge>
+                                            <Badge className="ml-2 text-[12px] bg-muted text-foreground border-none">default</Badge>
                                         )}
                                     </div>
-                                    {r.description && <div className="text-[11px] text-muted-foreground">{r.description}</div>}
+                                    {r.description && <div className="text-[12px] text-muted-foreground">{r.description}</div>}
                                 </>
                             ),
                         },

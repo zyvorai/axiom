@@ -74,7 +74,7 @@
 }
 .cg-gauge small {
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 12px;
 }
 .cg-gauges {
   display: grid;
@@ -92,7 +92,7 @@
 }
 .cg-hb-row {
   display: grid;
-  grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 12em) minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: 5px 6px;
@@ -112,14 +112,15 @@ a.cg-hb-row:focus-visible,
   outline-offset: 1px;
 }
 .cg-hb-l {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* full names always: long ones wrap (any break point) instead of being cut with an ellipsis */
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 .cg-hb-l small {
-  margin-left: 6px;
+  display: block;
+  margin-left: 0;
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 12px;
 }
 .cg-hb-track {
   height: 8px;
@@ -205,7 +206,7 @@ a.cg-hb-row:focus-visible,
   align-items: center;
   gap: 4px;
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 .cg-heat-key i {
@@ -255,7 +256,7 @@ a.cg-hb-row:focus-visible,
   border: 0;
   background: none;
   color: var(--on-accent);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
   cursor: default;
 }
@@ -301,7 +302,7 @@ a.cg-hb-row:focus-visible,
   display: flex;
   justify-content: space-between;
   margin-left: calc(4.6em + 8px);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -322,7 +323,7 @@ a.cg-hb-row:focus-visible,
   border-radius: 6px;
   background: var(--c);
   color: var(--on-accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .cg-strip li[data-tone="amber"] { color: var(--bg-2); }
@@ -378,11 +379,11 @@ a.cg-hb-row:focus-visible,
 }
 .cg-brand small {
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 12px;
 }
 .cg-brands-note {
   margin: 12px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -427,4 +428,204 @@ a.cg-hb-row:focus-visible,
   margin-left: auto;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* trend chart (components/charts/TrendChart.jsx) */
+.tc {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.tc-take {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tc-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  margin-top: 12px;
+}
+.tc-y {
+  position: relative;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.tc-y span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.tc-y span:last-child {
+  transform: translateY(-85%);
+}
+.tc-area {
+  position: relative;
+  border-radius: 8px;
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+.tc-area svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tc-grid {
+  stroke: var(--dash-grid);
+  stroke-dasharray: 3 5;
+}
+.tc-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--dash-grid-strong);
+  opacity: 0;
+}
+.tc-cursor[data-active="true"] {
+  opacity: 1;
+}
+.tc-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--tc);
+  border: 2px solid var(--bg-elevated);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.tc-dot.tc-sq {
+  border-radius: 2px;
+}
+.tc-x {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 38px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.tc-read {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.tc-sum {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.tc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.tc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-keys {
+  color: var(--ink-2);
+}
+
+/* Overview story (components/OverviewStory.jsx) */
+.story {
+  display: grid;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  margin: 0 0 20px;
+}
+.story h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.story[data-state="clear"] h2 svg {
+  color: var(--green);
+}
+.story[data-state="attention"] h2 svg {
+  color: var(--amber);
+}
+.story[data-state="first-run"] h2 svg {
+  color: var(--blue-btn);
+}
+.story p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.story .btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+.story-list {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--blue);
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.story-list a:hover {
+  text-decoration: underline;
+}
+.story-more {
+  font-size: 13px !important;
+}
+
+/* guided first run: the next required step stands out by more than colour (the "Next" pill) */
+.check[data-next="true"] .n {
+  background: var(--blue-btn);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+/* bulk confirm: the objects an action will touch */
+.confirm-items {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  max-height: 11rem;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.confirm-items li + li {
+  margin-top: 2px;
 }

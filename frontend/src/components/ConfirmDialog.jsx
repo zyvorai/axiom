@@ -31,6 +31,7 @@ export function ConfirmProvider({ children }) {
                 confirmLabel: opts.confirmLabel || i18n.t("common:actions.delete"),
                 cancelLabel: opts.cancelLabel || i18n.t("common:actions.cancel"),
                 danger: opts.danger !== false,
+                items: Array.isArray(opts.items) ? opts.items : null,
             });
         });
     }, []);
@@ -49,6 +50,16 @@ export function ConfirmProvider({ children }) {
                     <AlertDialogHeader>
                         <AlertDialogTitle>{state?.title}</AlertDialogTitle>
                         <AlertDialogDescription>{state?.description}</AlertDialogDescription>
+                        {state?.items && state.items.length > 0 && (
+                            <ul className="confirm-items scrollbar-thin" data-testid="confirm-items" aria-label={i18n.t("dialogs:confirm.objects")}>
+                                {state.items.slice(0, 8).map((x) => (
+                                    <li key={x} className="mono">
+                                        {x}
+                                    </li>
+                                ))}
+                                {state.items.length > 8 && <li data-testid="confirm-more">{i18n.t("dialogs:confirm.more", { count: state.items.length - 8 })}</li>}
+                            </ul>
+                        )}
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel onClick={() => settle(false)}>
@@ -69,7 +80,8 @@ export function ConfirmProvider({ children }) {
 
 // Returns confirm(opts) => Promise<boolean>. opts: { title, description,
 // confirmLabel, cancelLabel, danger }. Resolves true only if the user
-// clicked the (by default destructive-styled) confirm action.
+// clicked the (by default destructive-styled) confirm action. `items` (names)
+// are listed in the dialog, the first 8 and a count of the rest.
 export function useConfirm() {
     const ctx = useContext(ConfirmContext);
     if (!ctx) {

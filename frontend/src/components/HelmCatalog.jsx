@@ -104,10 +104,10 @@ function RepoManager({ repos, onChanged, canWrite }) {
                             <div className="min-w-0">
                                 <div className="text-sm font-medium">
                                     {r.name}
-                                    {r.kind === "oci" ? <span className="pill soft ml-2 text-[10px]">OCI</span> : null}
-                                    {r.authenticated ? <span className="pill soft ml-1 text-[10px]" data-testid={REGCRED.locked(r.name)} title={t("pages:helmCatalog.privateTitle", { name: r.credentialsSecret })}>{t("pages:helmCatalog.private")}</span> : null}
+                                    {r.kind === "oci" ? <span className="pill soft ml-2 text-[12px]">OCI</span> : null}
+                                    {r.authenticated ? <span className="pill soft ml-1 text-[12px]" data-testid={REGCRED.locked(r.name)} title={t("pages:helmCatalog.privateTitle", { name: r.credentialsSecret })}>{t("pages:helmCatalog.private")}</span> : null}
                                 </div>
-                                <div className="mono truncate text-[11.5px] text-ink-3" title={r.url}>{r.url}</div>
+                                <div className="mono truncate text-[12px] text-ink-3" title={r.url}>{r.url}</div>
                                 {r.error ? <div className="text-xs text-tone-red">{r.error}</div> : null}
                             </div>
                             <div className="flex shrink-0 items-center gap-2 text-xs text-ink-3">
@@ -262,7 +262,7 @@ function ChartDialog({ chart, repo, onClose, onInstalled }) {
                     <DialogDescription>
                         {chart.description || t("pages:helmCatalog.noDescription")} · <Trans i18nKey="dialogs:helmCatalog.chart.from" values={{ repo: chart.repo }} components={{ code: <span className="mono" /> }} />
                         {chart.kind === "oci" && chart.ref ? (
-                            <span className="mono mt-1 block text-[11.5px]" data-testid={OCI.ref}>{chart.ref}</span>
+                            <span className="mono mt-1 block text-[12px]" data-testid={OCI.ref}>{chart.ref}</span>
                         ) : null}
                     </DialogDescription>
                 </DialogHeader>
@@ -329,7 +329,7 @@ function ChartDialog({ chart, repo, onClose, onInstalled }) {
                             ) : null}
                         </div>
                     ) : null}
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-muted-foreground">
                         {t("dialogs:helmCatalog.chart.permissionsNote")}
                     </p>
                 </div>
@@ -455,7 +455,7 @@ export default function HelmCatalog({ onInstalled }) {
                                             <span className="mono shrink-0 text-xs text-ink-3">{c.version}</span>
                                         </div>
                                         <p className="line-clamp-2 text-[12.5px] text-ink-3">{c.description || t("pages:helmCatalog.noDescription")}</p>
-                                        <div className="mt-auto flex items-center gap-2 pt-1 text-[11.5px] text-ink-3">
+                                        <div className="mt-auto flex items-center gap-2 pt-1 text-[12px] text-ink-3">
                                             <span className="pill soft">{c.repo}</span>
                                             {c.kind === "oci" ? <span className="pill soft" data-testid={OCI.badge(c.repo, c.name)}>OCI</span> : null}
                                             {c.appVersion ? <span>{t("pages:helmCatalog.appVersion", { version: c.appVersion })}</span> : null}

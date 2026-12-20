@@ -150,7 +150,9 @@
       "move": "移动",
       "select": "选择",
       "close": "关闭"
-    }
+    },
+    "nodes": "节点",
+    "hint": "提示：输入类型和名称，例如 pod api 或 node axiom。上下键移动，回车打开，Esc 关闭。"
   },
   "shortcuts": {
     "title": "键盘快捷键",

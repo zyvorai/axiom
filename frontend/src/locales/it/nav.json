@@ -151,7 +151,9 @@
       "move": "muovi",
       "select": "seleziona",
       "close": "chiudi"
-    }
+    },
+    "nodes": "Nodi",
+    "hint": "Suggerimento: digita un tipo e un nome, ad esempio pod api o node axiom. Su e giù spostano, Invio apre, Esc chiude."
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",

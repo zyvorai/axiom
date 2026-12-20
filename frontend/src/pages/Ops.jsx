@@ -202,7 +202,7 @@ function InstallChartDialog({ open, onOpenChange, onInstalled }) {
                             <Textarea id="ops-values-yaml" value={form.values} onChange={(e) => set({ values: e.target.value })} className="macos-term-body mono min-h-[100px] resize-none rounded-none border-none px-4 py-3 text-xs leading-[1.55] focus-visible:ring-0" spellCheck={false} />
                         </MacTerm>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-muted-foreground">
                         {t("dialogs:ops.installChart.note")}
                     </p>
                 </div>
@@ -515,7 +515,7 @@ function AgentRunRow({ r, onChanged }) {
                     {r.plan.summary}
                 </div>
             )}
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-3">
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-ink-3">
                 <span>{t("pages:ops.agents.autonomy", { value: r.autonomy })}</span>
                 <span>·</span>
                 <span>{t("pages:ops.agents.risk", { value: r.risk || r.plan?.risk || "—" })}</span>
@@ -529,13 +529,13 @@ function AgentRunRow({ r, onChanged }) {
                     {r.plan?.rootCause && <div><span className="text-ink-3">{t("pages:ops.agents.rootCause")}: </span>{r.plan.rootCause}</div>}
                     {(r.plan?.actions || []).map((a) => (
                         <div key={a.id} className="flex gap-2">
-                            <code className="mono text-[11px] text-tone-link">{a.type}</code>
+                            <code className="mono text-[12px] text-tone-link">{a.type}</code>
                             <span>{a.description}</span>
                         </div>
                     ))}
                     {(r.executed || []).length > 0 && (
                         <div className="border-t border-line pt-2">
-                            <div className="mb-1 text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.agents.executed")}</div>
+                            <div className="mb-1 text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.agents.executed")}</div>
                             {r.executed.map((e) => (
                                 <div key={e.id} className={e.ok ? "text-tone-green" : "text-tone-danger"}>
                                     {e.type}: {e.message || (e.ok ? "ok" : "failed")}
@@ -1085,7 +1085,7 @@ function WebhooksTab() {
                                             {w.webhookName}
                                             <small>{w.configName}</small>
                                         </td>
-                                        <td className="mono wrap text-[11.5px] text-ink-3">{(w.rules || []).join(", ") || "—"}</td>
+                                        <td className="mono wrap text-[12px] text-ink-3">{(w.rules || []).join(", ") || "—"}</td>
                                         <td>
                                             <span className="pill" style={{ "--c": w.failurePolicy === "Fail" ? "var(--amber)" : "var(--ink-3)" }}>
                                                 <i aria-hidden="true" />
@@ -1149,7 +1149,7 @@ function CostTab() {
                         <b>${idle}</b>
                         <span>{t("pages:ops.cost.idle")}</span>
                         {efficiency != null && (
-                            <div className="mt-1 text-[11px] text-ink-3">{t("pages:ops.cost.efficiency", { pct: efficiency })}</div>
+                            <div className="mt-1 text-[12px] text-ink-3">{t("pages:ops.cost.efficiency", { pct: efficiency })}</div>
                         )}
                     </div>
                 ) : (
@@ -1209,7 +1209,7 @@ function CostTab() {
                                         <td className="text-[12.5px] text-ink-3">{t("pages:ops.cost.cores", { n: n.cpuCores })}</td>
                                         <td className="text-[12.5px] text-ink-3">{n.memoryGi} GiB</td>
                                         {(actual || n.gpuUsd != null) && (
-                                            <td className="mono text-[11.5px] text-ink-3" data-testid={OPENCOST.breakdown(n.namespace)}>
+                                            <td className="mono text-[12px] text-ink-3" data-testid={OPENCOST.breakdown(n.namespace)}>
                                                 {actual ? (
                                                     <>
                                                         cpu ${n.cpuUsd ?? 0} · mem ${n.memoryUsd ?? 0} · storage ${n.storageUsd ?? 0} · net ${n.networkUsd ?? 0}
@@ -1296,7 +1296,7 @@ function DRABrowser() {
                             <td className="mono name">{o.namespace ? `${o.namespace}/` : ""}{o.name}</td>
                             <td className="mono text-[12px]">{o.driver || "—"}</td>
                             <td><StatusBadge status={o.status || "Unknown"} /></td>
-                            <td className="mono text-[11.5px] text-ink-3">{o.detail || "—"}</td>
+                            <td className="mono text-[12px] text-ink-3">{o.detail || "—"}</td>
                             <td className="num">{o.age || "—"}</td>
                         </tr>
                     ))}
@@ -1364,47 +1364,47 @@ function AcceleratorsTab() {
         <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.status")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.status")}</div>
                     <div className="mt-1 flex items-center gap-2">
                         <StatusBadge status={rep.status || "missing"} />
                         <span className="mono text-[12.5px]">{rep.provider || "none"}</span>
                     </div>
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.gpus")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.gpus")}</div>
                     <div className="mt-1 mono text-lg">{rep.counts?.gpus ?? 0}</div>
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.nodes")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.nodes")}</div>
                     <div className="mt-1 mono text-lg">{rep.counts?.nodes ?? 0}</div>
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.util")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.util")}</div>
                     <div className="mt-1 mono text-lg">{rep.metrics?.available ? `${Math.round(rep.metrics.gpuUtil || 0)}%` : "—"}</div>
-                    {rep.metrics?.idleHint && <div className="mt-1 text-[11.5px] text-tone-amber">{rep.metrics.idleHint}</div>}
+                    {rep.metrics?.idleHint && <div className="mt-1 text-[12px] text-tone-amber">{rep.metrics.idleHint}</div>}
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.fb")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.fb")}</div>
                     <div className="mt-1 mono text-lg">
                         {rep.metrics?.fbUsedBytes
                             ? `${(rep.metrics.fbUsedBytes / (1024 * 1024 * 1024)).toFixed(1)}G`
                             : "—"}
                     </div>
                     {rep.metrics?.fbFreeBytes > 0 && (
-                        <div className="mt-1 text-[11px] text-ink-3">
+                        <div className="mt-1 text-[12px] text-ink-3">
                             {(rep.metrics.fbFreeBytes / (1024 * 1024 * 1024)).toFixed(1)}G free
                         </div>
                     )}
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.temp")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.temp")}</div>
                     <div className="mt-1 mono text-lg">{rep.metrics?.tempC ? `${Math.round(rep.metrics.tempC)}°C` : "—"}</div>
                 </div>
                 <div className="card p-4">
-                    <div className="text-[11px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.power")}</div>
+                    <div className="text-[12px] uppercase tracking-widest text-ink-3">{t("pages:ops.accelerators.power")}</div>
                     <div className="mt-1 mono text-lg">{rep.metrics?.powerW ? `${Math.round(rep.metrics.powerW)}W` : "—"}</div>
                     {rep.metrics?.xid > 0 && (
-                        <div className="mt-1 text-[11.5px] text-tone-amber">XID {Math.round(rep.metrics.xid)}</div>
+                        <div className="mt-1 text-[12px] text-tone-amber">XID {Math.round(rep.metrics.xid)}</div>
                     )}
                 </div>
             </div>
@@ -1517,7 +1517,7 @@ function AcceleratorsTab() {
                                         <td className="mono">{w.gpuRecommend}</td>
                                         <td>
                                             <StatusBadge status={w.verdict} />
-                                            {w.note && <div className="text-[11.5px] text-ink-3">{w.note}</div>}
+                                            {w.note && <div className="text-[12px] text-ink-3">{w.note}</div>}
                                         </td>
                                         <td className="text-right whitespace-nowrap">
                                             {canApply && (
@@ -1566,8 +1566,8 @@ function AcceleratorsTab() {
                                 <tr key={`${q.namespace}/${q.name}`}>
                                     <td className="mono text-[12px]">{q.namespace}</td>
                                     <td>{q.name}</td>
-                                    <td className="mono text-[11.5px]">{Object.entries(q.hard || {}).map(([k, v]) => `${k}=${v}`).join(", ")}</td>
-                                    <td className="mono text-[11.5px]">{Object.entries(q.used || {}).map(([k, v]) => `${k}=${v}`).join(", ")}</td>
+                                    <td className="mono text-[12px]">{Object.entries(q.hard || {}).map(([k, v]) => `${k}=${v}`).join(", ")}</td>
+                                    <td className="mono text-[12px]">{Object.entries(q.used || {}).map(([k, v]) => `${k}=${v}`).join(", ")}</td>
                                 </tr>
                             ))}
                         </tbody>

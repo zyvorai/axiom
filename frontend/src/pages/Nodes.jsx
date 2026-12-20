@@ -4,6 +4,8 @@ import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
 import NodeHeatmap from "@/components/NodeHeatmap";
+import HBars from "@/components/charts/HBars";
+import { podLoadByNode } from "@/lib/chartData.mjs";
 import Spark from "@/components/charts/Spark";
 import { useNodeSeries } from "@/lib/nodeHeat";
 import "@/styles/dashboard.css";
@@ -30,6 +32,36 @@ function nodeActionFailed(t, action) {
     if (action === "cordon") return t("toasts:nodes.cordonFailed");
     if (action === "uncordon") return t("toasts:nodes.uncordonFailed");
     return t("toasts:nodes.drainFailed");
+}
+
+/** Pods per node against what each node allows, busiest first; the takeaway names the busiest. */
+function PodLoad({ nodes }) {
+    const { t } = useTranslation();
+    const rows = podLoadByNode(nodes);
+    const top = rows[0];
+    return (
+        <>
+            <p className="cg-sub" data-testid="pod-load-takeaway">
+                {t("pages:insight.nodes.takeaway", { name: top.name, used: top.used, cap: top.cap, pct: Math.round(top.pct) })}
+            </p>
+            <HBars
+                focusable
+                max={100}
+                ariaLabel={t("pages:insight.nodes.title")}
+                rows={rows.map((r) => ({
+                    key: r.name,
+                    label: r.name,
+                    value: r.pct,
+                    text: t("pages:insight.nodes.text", { used: r.used, cap: r.cap, pct: Math.round(r.pct) }),
+                    tone: r.pct >= 90 ? "red" : r.pct >= 75 ? "amber" : "blue",
+                    flag: r.pct >= 75,
+                    to: `/nodes/${encodeURIComponent(r.name)}`,
+                    tip: t("pages:insight.nodes.tip", { name: r.name, used: r.used, cap: r.cap, pct: Math.round(r.pct) }),
+                }))}
+            />
+            <p className="cg-sub">{t("pages:insight.nodes.axis")}</p>
+        </>
+    );
 }
 
 export default function Nodes() {
@@ -93,6 +125,15 @@ export default function Nodes() {
             {nodes.length > 0 && (
                 <section aria-label={t("nav:dash.heat.title")} className="dash-card mb-5">
                     <NodeHeatmap nodes={nodes} compact />
+                </section>
+            )}
+
+            {podLoadByNode(nodes).length > 0 && (
+                <section className="dash-card mb-5" data-testid="chart-pod-load" aria-labelledby="pod-load-h">
+                    <div className="dash-card-h">
+                        <h2 id="pod-load-h">{t("pages:insight.nodes.title")}</h2>
+                    </div>
+                    <PodLoad nodes={nodes} />
                 </section>
             )}
 

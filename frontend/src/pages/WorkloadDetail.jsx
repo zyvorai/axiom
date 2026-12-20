@@ -205,7 +205,7 @@ export default function WorkloadDetail() {
                             <div className="mb-3 text-sm font-medium">{t("pages:workloadDetail.containerPorts")}</div>
                             <div className="flex flex-wrap gap-1.5">
                                 {detail.containerPorts.map((p, i) => (
-                                    <Badge key={i} variant="outline" className="mono text-[11px] bg-muted/30">
+                                    <Badge key={i} variant="outline" className="mono text-[12px] bg-muted/30">
                                         {p.name ? `${p.name}: ` : ""}
                                         {p.containerPort}/{p.protocol || "TCP"}
                                     </Badge>

@@ -150,7 +150,9 @@
       "move": "移動",
       "select": "選択",
       "close": "閉じる"
-    }
+    },
+    "nodes": "ノード",
+    "hint": "ヒント: 種類と名前を入力します（例: pod api、node axiom）。上下キーで移動、Enterで開く、Escapeで閉じます。"
   },
   "shortcuts": {
     "title": "キーボードショートカット",

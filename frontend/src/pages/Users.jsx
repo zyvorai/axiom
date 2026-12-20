@@ -352,7 +352,7 @@ export default function Users() {
                                         {u.namespaces && u.namespaces.length > 0 ? (
                                             <div className="flex flex-wrap gap-1.5">
                                                 {u.namespaces.map((ns) => (
-                                                    <span key={ns} className="pill soft mono text-[11px]">
+                                                    <span key={ns} className="pill soft mono text-[12px]">
                                                         {ns}
                                                     </span>
                                                 ))}

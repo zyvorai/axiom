@@ -298,7 +298,7 @@ function ApplyRightsizingDialog({ item, windowSel, onClose, onApplied }) {
                     <input type="checkbox" data-testid={T.applyInPlace} checked={inPlace} onChange={(e) => setInPlace(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-border accent-primary" />
                     <span>
                         {t("dialogs:costPanels.apply.inPlace")}
-                        <span className="block text-[11.5px] text-ink-3">{t("dialogs:costPanels.apply.inPlaceHint")}</span>
+                        <span className="block text-[12px] text-ink-3">{t("dialogs:costPanels.apply.inPlaceHint")}</span>
                     </span>
                 </label>
                 {error ? <div className="notice danger" role="alert" data-testid={T.applyError}>{error}</div> : null}
@@ -310,7 +310,7 @@ function ApplyRightsizingDialog({ item, windowSel, onClose, onApplied }) {
                                 <li key={`${c.resource}/${c.field}`} className="px-3 py-2 text-sm">
                                     <span className="font-medium">{c.resource} {c.field}</span>{" "}
                                     <span className="mono">{c.from || t("dialogs:costPanels.apply.none")} → {c.to}</span>
-                                    {c.note ? <div className="text-[11.5px] text-tone-amber">{c.note}</div> : null}
+                                    {c.note ? <div className="text-[12px] text-tone-amber">{c.note}</div> : null}
                                 </li>
                             ))}
                         </ul>

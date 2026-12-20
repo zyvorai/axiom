@@ -151,7 +151,9 @@
       "move": "move",
       "select": "select",
       "close": "close"
-    }
+    },
+    "nodes": "Nodes",
+    "hint": "Tip: type a kind and a name, for example pod api or node axiom. Up and Down move, Enter opens, Escape closes."
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

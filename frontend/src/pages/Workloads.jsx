@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useAuth } from "@/lib/auth";
 import {
     Select,
     SelectContent,
@@ -132,7 +133,7 @@ function RolloutDialog({ workload, onOpenChange }) {
                                 ["available", t("dialogs:workloads.rollout.available"), status.available],
                             ].map(([id, label, value]) => (
                                 <div key={id} className="border-y border-border p-2.5">
-                                    <div className="text-[11px] uppercase tracking-widest text-muted-foreground">{label}</div>
+                                    <div className="text-[12px] uppercase tracking-widest text-muted-foreground">{label}</div>
                                     <div className="mono mt-1 truncate text-sm">{value}</div>
                                 </div>
                             ))}
@@ -539,7 +540,7 @@ function LaunchWizard({ open, onOpenChange, onLaunched }) {
                         {intentPreview && (
                             <MacTerm
                                 title={t("dialogs:workloads.launch.receipt")}
-                                bodyClassName="max-h-40 overflow-auto whitespace-pre-wrap px-4 py-3 text-[11px] leading-[1.55] text-term-punct"
+                                bodyClassName="max-h-40 overflow-auto whitespace-pre-wrap px-4 py-3 text-[12px] leading-[1.55] text-term-punct"
                             >
                                 {intentPreview.receipt}
                             </MacTerm>
@@ -605,6 +606,7 @@ function LaunchWizard({ open, onOpenChange, onLaunched }) {
 export default function Workloads() {
     const { t } = useTranslation();
     const confirm = useConfirm();
+    const { isViewer } = useAuth();
     const [data, setData] = useState(null);
     const [q, setQ] = useUrlState("q", "");
     const [ns, setNs, knownNamespaces, globalNs] = useNamespaceFilter();
@@ -675,11 +677,14 @@ export default function Workloads() {
         // gap explicitly rather than silently acting on fewer items than
         // the user actually selected.
         const skipped = selected.size - targets.length;
-        if (action === "delete") {
+        {
+            const del = action === "delete";
             const ok = await confirm({
-                title: t("dialogs:workloads.bulkDelete.title", { count: targets.length }),
-                description: t("dialogs:workloads.bulkDelete.description"),
-                confirmLabel: t("common:actions.delete"),
+                title: del ? t("dialogs:workloads.bulkDelete.title", { count: targets.length }) : t("dialogs:workloads.bulkRestart.title", { count: targets.length }),
+                description: del ? t("dialogs:workloads.bulkDelete.description") : t("dialogs:workloads.bulkRestart.description"),
+                confirmLabel: del ? t("common:actions.delete") : t("pages:workloads.menu.restart"),
+                danger: del,
+                items: targets.map((w) => `${w.namespace}/${w.kind}/${w.name}`),
             });
             if (!ok) return;
         }
@@ -729,7 +734,7 @@ export default function Workloads() {
                 description={t("pages:workloads.description")}
                 action={
                     <>
-                        {selected.size > 0 && (
+                        {selected.size > 0 && !isViewer && (
                             <div className="flex items-center gap-2 border-y border-border px-3 py-1.5">
                                 <span className="text-xs text-muted-foreground">{t("common:count.selected", { count: selected.size })}</span>
                                 <Button size="sm" variant="outline" disabled={bulkBusy} onClick={() => bulkAction("restart")} className="h-7 rounded-lg bg-muted/30 text-xs">
@@ -797,6 +802,7 @@ export default function Workloads() {
                                 <TableHead className="w-10">
                                     <Checkbox
                                         aria-label={t("pages:workloads.selectAll")}
+                                        disabled={isViewer}
                                         checked={rows.length > 0 && selected.size === rows.length}
                                         onCheckedChange={toggleAll}
                                     />
@@ -819,7 +825,7 @@ export default function Workloads() {
                                     className="hover:bg-muted"
                                 >
                                     <TableCell>
-                                        <Checkbox aria-label={t("pages:workloads.selectOne", { name: w.name })} checked={selected.has(key(w))} onCheckedChange={(v) => toggle(w, v)} />
+                                        <Checkbox aria-label={t("pages:workloads.selectOne", { name: w.name })} disabled={isViewer} checked={selected.has(key(w))} onCheckedChange={(v) => toggle(w, v)} />
                                     </TableCell>
                                     <TableCell className="max-w-xs">
                                         <Link
@@ -829,7 +835,7 @@ export default function Workloads() {
                                         >
                                             {w.name}
                                         </Link>
-                                        <div className="mono truncate text-[11px] text-muted-foreground" title={w.image}>{w.image}<CopyButton value={w.image} what={t("pages:podDetail.copyImage")} /></div>
+                                        <div className="mono truncate text-[12px] text-muted-foreground" title={w.image}>{w.image}<CopyButton value={w.image} what={t("pages:podDetail.copyImage")} /></div>
                                     </TableCell>
                                     <TableCell className="mono text-xs">{w.namespace}</TableCell>
                                     <TableCell className="text-xs">{w.kind}</TableCell>

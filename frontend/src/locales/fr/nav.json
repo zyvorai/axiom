@@ -151,7 +151,9 @@
       "move": "naviguer",
       "select": "choisir",
       "close": "fermer"
-    }
+    },
+    "nodes": "Nœuds",
+    "hint": "Astuce : saisissez un type et un nom, par exemple pod api ou node axiom. Haut et bas déplacent, Entrée ouvre, Échap ferme."
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

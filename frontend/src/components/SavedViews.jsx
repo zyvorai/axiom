@@ -61,7 +61,7 @@ export default function SavedViews({ pageKey, filters, onApply }) {
                                     }}
                                 >
                                     <div className="truncate text-[13px]">{v.name}</div>
-                                    <div className="mono truncate text-[11px] text-ink-3">{summary(v.filters, t)}</div>
+                                    <div className="mono truncate text-[12px] text-ink-3">{summary(v.filters, t)}</div>
                                 </button>
                                 <button
                                     type="button"

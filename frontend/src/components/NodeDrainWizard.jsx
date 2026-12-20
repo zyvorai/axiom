@@ -26,7 +26,7 @@ function Section({ id, title, children }) {
 
 function RefList({ items, extra }) {
     return (
-        <ul className="mono text-[11.5px] text-ink-3">
+        <ul className="mono text-[12px] text-ink-3">
             {items.map((p) => (
                 <li key={`${p.namespace}/${p.name}`}>
                     {p.namespace}/{p.name}
@@ -153,7 +153,7 @@ export default function NodeDrainWizard({ node, open, onClose, onChanged }) {
 
                         {preview.pdbBlocked.length > 0 && (
                             <Section id={T.pdbBlocked} title={t("dialogs:nodeDrain.pdbBlocked")}>
-                                <ul className="mono text-[11.5px] text-ink-3">
+                                <ul className="mono text-[12px] text-ink-3">
                                     {preview.pdbBlocked.map((b) => (
                                         <li key={`${b.namespace}/${b.pdb}`}>
                                             {b.namespace}/{b.pdb} ({t("dialogs:nodeDrain.pdbAllows", { n: b.disruptionsAllowed })}): {b.pods.join(", ")}
@@ -163,7 +163,7 @@ export default function NodeDrainWizard({ node, open, onClose, onChanged }) {
                             </Section>
                         )}
                         <Section id={T.evict} title={t("dialogs:nodeDrain.evict", { n: preview.evictCount })}>
-                            <ul className="mono text-[11.5px] text-ink-3">
+                            <ul className="mono text-[12px] text-ink-3">
                                 {preview.evict.map((g) => (
                                     <li key={`${g.namespace}/${g.owner}`}>
                                         {g.namespace} · {g.owner} · {g.pods.length}
@@ -207,7 +207,7 @@ export default function NodeDrainWizard({ node, open, onClose, onChanged }) {
                                     needMem: gib(rs.needMemBytes),
                                 })}
                             </p>
-                            <p className="text-[11px] text-ink-3">{t("dialogs:nodeDrain.approximate")}</p>
+                            <p className="text-[12px] text-ink-3">{t("dialogs:nodeDrain.approximate")}</p>
                         </Section>
                     </div>
                 )}

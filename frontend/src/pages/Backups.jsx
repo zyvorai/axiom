@@ -291,7 +291,7 @@ export default function Backups() {
                 rows={snapshots}
                 empty={t("pages:backups.snapshots.empty")}
                 columns={[
-                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[11px] text-ink-3">{r.namespace} · {r.pvc}</div></> },
+                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[12px] text-ink-3">{r.namespace} · {r.pvc}</div></> },
                     { key: "volumeSnapshotClass", label: "VolumeSnapshotClass", render: (r) => <span className="mono num">{r.volumeSnapshotClass}</span> },
                     { key: "status", label: t("common:fields.status"), render: (r) => <StatusBadge status={r.status} /> },
                     { key: "age", label: t("common:fields.age"), render: (r) => <span className="mono num">{r.age}</span> },
@@ -304,7 +304,7 @@ export default function Backups() {
                 rows={veleroBackups || []}
                 empty={t("pages:backups.veleroBackups.empty")}
                 columns={[
-                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[11px] text-ink-3">{r.namespace}</div></> },
+                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[12px] text-ink-3">{r.namespace}</div></> },
                     { key: "namespaces", label: t("pages:backups.columns.namespaces"), render: (r) => <span className="mono num">{r.namespaces}</span> },
                     { key: "phase", label: t("pages:backups.columns.phase"), render: (r) => <StatusBadge status={r.phase} /> },
                     { key: "age", label: t("common:fields.age"), render: (r) => <span className="mono num">{r.age}</span> },
@@ -322,7 +322,7 @@ export default function Backups() {
                     </button>
                 }
                 columns={[
-                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[11px] text-ink-3">{r.namespace}</div></> },
+                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[12px] text-ink-3">{r.namespace}</div></> },
                     { key: "schedule", label: t("pages:backups.columns.schedule"), render: (r) => <span className="mono num">{r.schedule}</span> },
                     { key: "paused", label: t("common:fields.status"), render: (r) => <StatusBadge status={r.paused ? "Paused" : "Running"} /> },
                     { key: "lastBackup", label: t("pages:backups.columns.lastBackup"), render: (r) => <span className="mono num">{r.lastBackup ? formatDate(r.lastBackup) : "—"}</span> },
@@ -341,7 +341,7 @@ export default function Backups() {
                     </button>
                 }
                 columns={[
-                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[11px] text-ink-3">{r.namespace}</div></> },
+                    { key: "name", label: t("common:fields.name"), render: (r) => <><div className="name mono">{r.name}</div><div className="text-[12px] text-ink-3">{r.namespace}</div></> },
                     { key: "backup", label: t("pages:backups.veleroRestores.backup"), render: (r) => <span className="mono">{r.backup}</span> },
                     { key: "policy", label: t("pages:backups.veleroRestores.policy"), render: (r) => <span className="mono">{r.existingResourcePolicy || "none"}</span> },
                     { key: "phase", label: t("pages:backups.columns.phase"), render: (r) => <StatusBadge status={r.phase} /> },

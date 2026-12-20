@@ -71,7 +71,7 @@ export default function NotificationInbox() {
                                             <div className={w.read ? "text-ink-2" : "font-medium"}>
                                                 <span className="mono text-tone-link">{w.reason}</span> — {w.message}
                                             </div>
-                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11.5px] text-ink-3">
+                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-3">
                                                 {href ? (
                                                     <Link to={href} className="mono text-tone-link hover:underline" onClick={() => markRead(w.id)}>
                                                         {w.namespace}/{w.object}

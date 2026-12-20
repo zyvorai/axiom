@@ -185,7 +185,7 @@
 }
 .login-wordmark {
   margin: 0;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -439,7 +439,7 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
 }
-.login-preview-label { margin: 0; font-size: 0.6875rem; color: var(--text-tertiary); }
+.login-preview-label { margin: 0; font-size: 0.75rem; color: var(--text-tertiary); }
 .login-preview-value { margin: 0.125rem 0 0.25rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text-primary); }
 .login-preview-spark { display: block; width: 100%; height: 2.25rem; }
 .login-preview-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
@@ -496,7 +496,7 @@
   flex-shrink: 0;
   padding: 0.75rem 0 1rem;
   text-align: center;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--text-tertiary);
 }
 

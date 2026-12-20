@@ -77,7 +77,7 @@ function Field({ id, label, testId, value, onChange, placeholder, hint, ...rest 
         <div className="space-y-1.5">
             <Label htmlFor={id} className="text-xs text-muted-foreground">{label}</Label>
             <Input id={id} data-testid={testId} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="bg-muted/30" {...rest} />
-            {hint ? <p className="text-[11px] text-muted-foreground">{hint}</p> : null}
+            {hint ? <p className="text-[12px] text-muted-foreground">{hint}</p> : null}
         </div>
     );
 }
@@ -174,7 +174,7 @@ export default function GitOpsCreateDialog({ open, onOpenChange, onCreated }) {
                             className={`rounded-xl border p-3 text-left text-sm transition-colors ${f.engine === e.key ? "border-primary bg-muted/60" : "border-border hover:bg-muted/30"}`}
                         >
                             <div className="font-medium">{t(e.labelKey)}</div>
-                            <div className="mt-0.5 text-[11.5px] text-muted-foreground">{t(e.hintKey)}</div>
+                            <div className="mt-0.5 text-[12px] text-muted-foreground">{t(e.hintKey)}</div>
                         </button>
                     ))}
                 </div>

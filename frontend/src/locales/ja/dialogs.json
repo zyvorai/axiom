@@ -1,7 +1,9 @@
 {
   "confirm": {
     "title": "よろしいですか？",
-    "description": "この操作は元に戻せません。"
+    "description": "この操作は元に戻せません。",
+    "objects": "対象オブジェクト",
+    "more": "ほか{{count}}件"
   },
   "users": {
     "deleteTitle": "ユーザー {{name}} を削除しますか？",
@@ -429,6 +431,10 @@
       "validate": "検証",
       "applyTitle": "ワークロードマニフェストを適用",
       "receipt": "受領書"
+    },
+    "bulkRestart": {
+      "title_other": "{{count}}件のワークロードを再起動しますか？",
+      "description": "各ワークロードはPodを1つずつ再起動します。"
     }
   },
   "autoscalingCreate": {

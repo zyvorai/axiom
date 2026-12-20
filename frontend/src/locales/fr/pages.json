@@ -2323,5 +2323,53 @@
       "reserved": "Les clés de Kubernetes ou d'Axiom ne peuvent pas être modifiées ici",
       "tooBig": "Les annotations sont limitées à 256 Kio au total"
     }
+  },
+  "insight": {
+    "trend": {
+      "now": "Maintenant",
+      "emptyTitle": "{{name}} : pas encore de tendance",
+      "empty_one": "Seulement {{count}} mesure pour l'instant. Une tendance en demande au moins 2.",
+      "empty_other": "Seulement {{count}} mesures pour l'instant. Une tendance en demande au moins 2.",
+      "steady": "{{name}} est resté stable entre {{min}} % et {{max}} %, actuellement {{last}} %",
+      "peak": "{{name}} a atteint {{max}} % ({{at}}) et est à {{last}} %",
+      "summary": "Minimum {{min}} %, moyenne {{avg}} %, maximum {{max}} %, dernière {{last}} %, sur {{n}} mesures.",
+      "readout": "{{at}} : {{value}} %",
+      "aria": "Graphique d'utilisation de {{name}}. {{take}}",
+      "legend": "Légende du graphique",
+      "legendItem": "{{name}} : ligne {{style}}, {{shape}} marque la dernière mesure",
+      "circle": "cercle",
+      "square": "carré",
+      "solid": "continue",
+      "dashed": "en pointillés",
+      "keys": "Placez le focus sur le graphique, puis utilisez les flèches gauche et droite pour lire chaque mesure. Échap revient à la dernière."
+    },
+    "story": {
+      "node": "Le nœud {{name}} est {{status}}",
+      "pod": "Le pod {{ns}}/{{name}} est {{status}}",
+      "restarts": "{{ns}}/{{name}} a redémarré {{count}} fois",
+      "vms": "{{count}} VM sur {{total}} ne tournent pas",
+      "warnings": "{{count}} événements d'avertissement ces 24 dernières heures, surtout {{reason}}",
+      "factNodes": "{{ready}} nœuds prêts sur {{total}}",
+      "factPods": "{{running}} pods en cours sur {{total}}",
+      "factWorkloads": "{{count}} charges de travail",
+      "firstRunTitle": "Ce cluster est vide",
+      "firstRunBody": "Pas encore de pods ni de charges de travail. Lancez votre première charge pour voir ici l'usage, la santé et les événements.",
+      "firstRunCta": "Lancer une charge",
+      "clear": "Tout fonctionne comme prévu",
+      "attention": "À examiner : {{count}}",
+      "more": "{{count}} de plus non affichés. Consultez Événements et Pods pour la liste complète."
+    },
+    "nodes": {
+      "title": "Charge en pods par nœud",
+      "takeaway": "{{name}} porte le plus de pods : {{used}} sur {{cap}} ({{pct}} %)",
+      "text": "{{used}} sur {{cap}} pods ({{pct}} %)",
+      "tip": "{{name}} : {{used}} pods sur {{cap}} autorisés, {{pct}} % utilisé",
+      "axis": "La longueur de la barre est la part de la limite de pods de chaque nœud utilisée. Un nœud plein ne peut plus planifier de pods."
+    },
+    "firstRun": {
+      "left": "Encore {{count}} étapes obligatoires",
+      "allRequired": "Les étapes obligatoires sont faites. Le reste est facultatif.",
+      "next": "Suivante"
+    }
   }
 }
