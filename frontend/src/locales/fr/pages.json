@@ -1449,6 +1449,123 @@
     "private": "privé",
     "privateTitle": "Utilise l'identifiant {{name}}"
   },
+  "cloud": {
+    "title": "Cloud",
+    "description": "Où tournent les nœuds et les volumes de ce cluster, lu dans les métadonnées de nœuds et de volumes que Kubernetes détient déjà. Aucune API cloud n'est appelée, aucun identifiant n'est utilisé et aucun prix n'est affiché.",
+    "loadFailed": "La vue cloud n'a pas pu être chargée.",
+    "sample": "Données d'exemple : ce cluster de démonstration est un mélange fictif d'AWS, de Google Cloud, d'Azure et d'un site autogéré, pour montrer ce que la page déduit.",
+    "empty": {
+      "title": "Aucune métadonnée cloud sur ces nœuds",
+      "none": "Aucun nœud ne porte d'ID de fournisseur, de label de région, de zone ou de type d'instance, ni de label de pool de nœuds. Les services Kubernetes gérés et les cloud controller managers les posent ; un cluster autogéré n'en a généralement pas, et Axiom ne devine pas.",
+      "noNodes": "Aucun nœud n'a été renvoyé.",
+      "coverage": "Sur {{nodes}} nœuds : {{providerId}} avec un ID de fournisseur, {{zone}} avec une zone, {{instanceType}} avec un type d'instance, {{pool}} avec un label de pool de nœuds."
+    },
+    "provider": {
+      "onprem": "Autogéré",
+      "unknown": "Sans ID de fournisseur",
+      "inferred": "d'après les labels"
+    },
+    "stats": {
+      "aria": "Chiffres cloud",
+      "providers": "Fournisseurs cloud",
+      "regions": "Régions",
+      "zones": "Zones",
+      "nodes": "Nœuds",
+      "spot": "Nœuds spot"
+    },
+    "gaps": "Certains des {{nodes}} nœuds n'ont pas de {{missing}} ; les chiffres ne portent que sur ceux qui en ont.",
+    "gap": {
+      "providerId": "ID de fournisseur",
+      "region": "région",
+      "zone": "zone",
+      "instanceType": "type d'instance",
+      "pool": "pool de nœuds"
+    },
+    "places": {
+      "title": "Fournisseurs, régions et zones",
+      "lead": "Lu dans spec.providerID et les labels topology.kubernetes.io de chaque nœud."
+    },
+    "providers": {
+      "title": "Nœuds par fournisseur",
+      "aria": "Nœuds par fournisseur : {{summary}}",
+      "tip": "{{name}} : {{nodes}} nœuds, {{ready}} prêts"
+    },
+    "zones": {
+      "title": "Nœuds par zone",
+      "aria": "Nœuds par zone : {{summary}}",
+      "tip": "{{zone}} ({{provider}}) : {{nodes}} nœuds, {{pods}} pods en cours",
+      "noZone": "sans label de zone",
+      "table": "Fournisseurs, régions et zones"
+    },
+    "columns": {
+      "provider": "Fournisseur",
+      "region": "Région",
+      "zone": "Zone",
+      "zones": "Zones",
+      "nodes": "Nœuds",
+      "pods": "Pods",
+      "volumes": "Volumes",
+      "pool": "Pool",
+      "instanceTypes": "Types d'instance",
+      "driver": "Provisioner",
+      "classes": "StorageClasses",
+      "workload": "Workload",
+      "kind": "Type",
+      "replicas": "Réplicas",
+      "why": "Raison",
+      "volume": "Volume",
+      "finding": "Constat",
+      "volumeZone": "Zone du volume",
+      "claim": "Claim",
+      "podsInOtherZone": "Pods ailleurs"
+    },
+    "pools": {
+      "title": "Pools de nœuds et capacité",
+      "lead": "Les pools viennent des labels de node group, node pool et Karpenter ; le spot vient des labels de capacity-type. Un nœud sans ce label est compté comme non étiqueté, jamais comme à la demande.",
+      "table": "Pools de nœuds",
+      "noPool": "(sans label de pool)"
+    },
+    "capacity": {
+      "title": "Spot et à la demande",
+      "spot": "Spot",
+      "onDemand": "À la demande",
+      "unlabelled": "Sans label de capacité",
+      "summary": "{{spot}} spot ({{pct}} %), {{onDemand}} à la demande, {{unlabelled}} sans label de capacité, sur {{total}} nœuds cloud",
+      "aria": "Nœuds cloud par capacité : {{summary}}"
+    },
+    "instances": {
+      "title": "Types d'instance",
+      "other": "{{count}} autres types",
+      "none": "Aucun nœud ne signale de type d'instance.",
+      "aria": "Nœuds par type d'instance : {{summary}}"
+    },
+    "storage": {
+      "title": "Provisioners de stockage",
+      "lead": "Issu des StorageClasses et des PersistentVolumes. Les zones sont celles où un volume peut être attaché.",
+      "table": "Provisioners de stockage",
+      "empty": "Aucune StorageClass ni aucun PersistentVolume ne nomme de provisioner.",
+      "other": "Autre",
+      "notZonal": "non zonal"
+    },
+    "single": {
+      "title": "Workloads dans une seule zone",
+      "lead": "Deployments et StatefulSets avec au moins deux réplicas en cours, tous dans une seule zone alors que d'autres zones ont des nœuds. Axiom lit où tournent les pods, pas les topology spread constraints ni l'anti-affinité ; vérifiez-les avant de changer quoi que ce soit.",
+      "table": "Workloads dans une seule zone",
+      "none": "Aucun workload n'a tous ses réplicas dans une seule zone.",
+      "needsZones": "La comparaison demande des nœuds Ready dans au moins deux zones ; ce cluster en a {{count}}.",
+      "pinned": "Un volume est dans cette zone",
+      "free": "Aucun volume zonal ne la fixe"
+    },
+    "hints": {
+      "title": "Volumes et zones des pods",
+      "lead": "Un volume lié qui existe dans une zone ne peut être utilisé que par des pods de cette zone.",
+      "table": "Zones des volumes",
+      "none": "Aucun volume zonal ne contredit les pods qui l'utilisent.",
+      "mismatch": "Un pod tourne dans une autre zone",
+      "withoutNodes": "Aucun nœud dans la zone du volume"
+    },
+    "billing": "Les prix et les factures ne font pas partie de cette vue. Voir <cost>Coûts</cost> ; les sources de facture expérimentales se configurent dans les <settings>Paramètres</settings>."
+  },
   "storage": {
     "title": "Stockage",
     "description": "StorageClasses et PersistentVolumeClaims dans tous les namespaces.",

@@ -11,6 +11,7 @@ const Overview = lazy(() => import("@/pages/Overview"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const Nodes = lazy(() => import("@/pages/Nodes"));
 const NodeDetail = lazy(() => import("@/pages/NodeDetail"));
+const Cloud = lazy(() => import("@/pages/Cloud"));
 const Workloads = lazy(() => import("@/pages/Workloads"));
 const Pods = lazy(() => import("@/pages/Pods"));
 const Networking = lazy(() => import("@/pages/Networking"));
@@ -88,6 +89,7 @@ export default function App() {
                                 <Route path="/getting-started" element={<Onboarding />} />
                                 <Route path="/nodes" element={<Nodes />} />
                                 <Route path="/nodes/:name" element={<NodeDetail />} />
+                                <Route path="/cloud" element={<Cloud />} />
                                 <Route path="/workloads" element={<Workloads />} />
                                 <Route path="/workloads/:namespace/:kind/:name" element={<WorkloadDetail />} />
                                 <Route path="/pods" element={<Pods />} />

@@ -30,6 +30,7 @@ import {
     Stethoscope,
     ShieldAlert,
   Globe2,
+    Cloud,
 } from "lucide-react";
 
 // Fixed name -> lucide-react component lookup for plugin-declared icons.
@@ -56,6 +57,7 @@ export const NAV_ITEMS = [
     { to: "/getting-started", label: "Getting Started", icon: Rocket, key: "getting-started", section: "cluster" },
     { to: "/fleet", label: "Fleet", icon: Globe2, key: "fleet", section: "cluster" },
     { to: "/nodes", label: "Nodes", icon: Server, key: "nodes", section: "cluster" },
+    { to: "/cloud", label: "Cloud", icon: Cloud, key: "cloud", section: "cluster" },
     { to: "/namespaces", label: "Namespaces", icon: FolderTree, key: "namespaces", section: "cluster" },
     { to: "/workloads", label: "Workloads", icon: Boxes, key: "workloads", section: "workloads" },
     { to: "/jobs", label: "Jobs & CronJobs", icon: CalendarClock, key: "jobs", section: "workloads" },

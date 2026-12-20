@@ -701,6 +701,7 @@ func (k *KubernetesProvider) ListNodes(ctx context.Context) ([]Node, error) {
 			ContainerRuntime:  n.Status.NodeInfo.ContainerRuntimeVersion,
 			Conditions:        conditions,
 			Taints:            taints,
+			ProviderID:        n.Spec.ProviderID,
 			Unschedulable:     n.Spec.Unschedulable,
 			Age:               age(n.CreationTimestamp.Time),
 			Labels:            n.Labels,

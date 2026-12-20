@@ -1439,6 +1439,123 @@
     "private": "私有",
     "privateTitle": "使用登录凭据 {{name}}"
   },
+  "cloud": {
+    "title": "云",
+    "description": "根据 Kubernetes 已有的节点和卷元数据，显示此集群的节点和卷运行在哪里。不会调用任何云 API，不使用凭据，也不显示价格。",
+    "loadFailed": "无法加载云视图。",
+    "sample": "示例数据：此演示集群是 AWS、Google Cloud、Azure 和自建站点的虚构组合，用于展示该页面能推导出什么。",
+    "empty": {
+      "title": "这些节点没有云元数据",
+      "none": "没有节点带有提供商 ID、区域、可用区或实例类型标签，也没有节点池标签。这些由托管 Kubernetes 服务和云控制器管理器设置；自建集群通常没有，Axiom 不会猜测。",
+      "noNodes": "没有返回任何节点。",
+      "coverage": "在 {{nodes}} 个节点中：{{providerId}} 个有提供商 ID，{{zone}} 个有可用区，{{instanceType}} 个有实例类型，{{pool}} 个有节点池标签。"
+    },
+    "provider": {
+      "onprem": "自建",
+      "unknown": "无提供商 ID",
+      "inferred": "来自标签"
+    },
+    "stats": {
+      "aria": "云数据",
+      "providers": "云提供商",
+      "regions": "区域",
+      "zones": "可用区",
+      "nodes": "节点",
+      "spot": "Spot 节点"
+    },
+    "gaps": "{{nodes}} 个节点中有一部分没有{{missing}}；数字只统计有该信息的节点。",
+    "gap": {
+      "providerId": "提供商 ID",
+      "region": "区域",
+      "zone": "可用区",
+      "instanceType": "实例类型",
+      "pool": "节点池"
+    },
+    "places": {
+      "title": "提供商、区域和可用区",
+      "lead": "读取自每个节点的 spec.providerID 和 topology.kubernetes.io 标签。"
+    },
+    "providers": {
+      "title": "各提供商的节点数",
+      "aria": "各提供商的节点数：{{summary}}",
+      "tip": "{{name}}：{{nodes}} 个节点，{{ready}} 个就绪"
+    },
+    "zones": {
+      "title": "各可用区的节点数",
+      "aria": "各可用区的节点数：{{summary}}",
+      "tip": "{{zone}}（{{provider}}）：{{nodes}} 个节点，{{pods}} 个运行中的 Pod",
+      "noZone": "无可用区标签",
+      "table": "提供商、区域和可用区"
+    },
+    "columns": {
+      "provider": "提供商",
+      "region": "区域",
+      "zone": "可用区",
+      "zones": "可用区",
+      "nodes": "节点",
+      "pods": "Pod",
+      "volumes": "卷",
+      "pool": "节点池",
+      "instanceTypes": "实例类型",
+      "driver": "Provisioner",
+      "classes": "StorageClass",
+      "workload": "工作负载",
+      "kind": "类型",
+      "replicas": "副本",
+      "why": "原因",
+      "volume": "卷",
+      "finding": "发现",
+      "volumeZone": "卷所在可用区",
+      "claim": "Claim",
+      "podsInOtherZone": "其他可用区的 Pod"
+    },
+    "pools": {
+      "title": "节点池与容量",
+      "lead": "节点池来自 node group、node pool 和 Karpenter 标签；Spot 来自 capacity-type 标签。没有此类标签的节点计为“未标记”，绝不计为按需。",
+      "table": "节点池",
+      "noPool": "（无节点池标签）"
+    },
+    "capacity": {
+      "title": "Spot 与按需",
+      "spot": "Spot",
+      "onDemand": "按需",
+      "unlabelled": "无容量标签",
+      "summary": "{{total}} 个云节点中：{{spot}} 个 Spot（{{pct}}%），{{onDemand}} 个按需，{{unlabelled}} 个无容量标签",
+      "aria": "按容量划分的云节点：{{summary}}"
+    },
+    "instances": {
+      "title": "实例类型",
+      "other": "另有 {{count}} 种类型",
+      "none": "没有节点报告实例类型。",
+      "aria": "各实例类型的节点数：{{summary}}"
+    },
+    "storage": {
+      "title": "存储 Provisioner",
+      "lead": "来自 StorageClass 和 PersistentVolume。可用区是卷可以挂载的可用区。",
+      "table": "存储 Provisioner",
+      "empty": "没有 StorageClass 或 PersistentVolume 指明 Provisioner。",
+      "other": "其他",
+      "notZonal": "非分区"
+    },
+    "single": {
+      "title": "集中在一个可用区的工作负载",
+      "lead": "有两个或以上运行中副本、且全部位于同一可用区，而其他可用区有节点的 Deployment 和 StatefulSet。Axiom 只读取 Pod 运行的位置，不读取 topology spread constraints 或反亲和性，更改前请先检查它们。",
+      "table": "集中在一个可用区的工作负载",
+      "none": "没有工作负载的所有副本都在一个可用区。",
+      "needsZones": "比较需要至少两个可用区中有 Ready 节点；此集群有 {{count}} 个。",
+      "pinned": "卷在此可用区",
+      "free": "没有分区卷限制它"
+    },
+    "hints": {
+      "title": "卷与 Pod 的可用区",
+      "lead": "位于某个可用区的已绑定卷只能被该可用区的 Pod 使用。",
+      "table": "卷的可用区",
+      "none": "没有分区卷与使用它的 Pod 不一致。",
+      "mismatch": "Pod 运行在另一个可用区",
+      "withoutNodes": "卷所在可用区没有节点"
+    },
+    "billing": "价格和账单不属于此视图。请参阅<cost>成本</cost>；实验性的账单来源在<settings>设置</settings>中配置。"
+  },
   "storage": {
     "title": "存储",
     "description": "所有 Namespace 中的 StorageClass 和 PersistentVolumeClaim。",

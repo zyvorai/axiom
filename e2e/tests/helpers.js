@@ -23,7 +23,7 @@ async function signIn(page) {
 
 // The top-bar section each page lives under (frontend/src/constants/navItems.js).
 const NAV_SECTION = {
-  overview: "cluster", "getting-started": "cluster", fleet: "cluster", nodes: "cluster", namespaces: "cluster",
+  overview: "cluster", "getting-started": "cluster", fleet: "cluster", nodes: "cluster", cloud: "cluster", namespaces: "cluster",
   workloads: "workloads", pods: "workloads", jobs: "workloads", autoscaling: "workloads", "platform-intents": "workloads", vms: "workloads",
   networking: "network", services: "network", ingresses: "network",
   storage: "storage", atlas: "storage", backups: "storage",

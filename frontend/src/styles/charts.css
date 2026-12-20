@@ -102,10 +102,12 @@
   font-size: var(--fs-table, 13px);
   text-decoration: none;
 }
-a.cg-hb-row:hover {
+a.cg-hb-row:hover,
+.cg-hb-row[data-row]:hover {
   background: var(--ui-track);
 }
-a.cg-hb-row:focus-visible {
+a.cg-hb-row:focus-visible,
+.cg-hb-row[data-row]:focus-visible {
   outline: 2px solid var(--blue-btn);
   outline-offset: 1px;
 }

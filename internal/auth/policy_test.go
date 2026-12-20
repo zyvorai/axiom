@@ -121,6 +121,8 @@ func TestGuardPolicy(t *testing.T) {
 		{"restricted viewer cost invoice", "rviewer", "GET", "/api/v1/cost/invoice", 403},
 		{"restricted operator cost invoice", "roper", "GET", "/api/v1/cost/invoice", 403},
 		{"restricted operator cost invoice query smuggle", "roper", "GET", "/api/v1/cost/invoice?namespace=team-a", 403},
+		{"viewer cloud view", "viewer", "GET", "/api/v1/cloud", 204},
+		{"restricted viewer cloud view", "rviewer", "GET", "/api/v1/cloud", 403},
 		{"viewer billing test", "viewer", "POST", "/api/v1/integrations/billing/test", 403},
 		{"operator billing test", "oper", "POST", "/api/v1/integrations/billing/test", 403},
 		{"restricted operator billing test", "roper", "POST", "/api/v1/integrations/billing/test", 403},

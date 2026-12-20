@@ -43,3 +43,13 @@ func (sp *SwitchableProvider) WorkloadVolumes(ctx context.Context, ns, workload 
 	}
 	return nil, fmt.Errorf("workload volume lookup is not available on this provider")
 }
+
+// CloudSample forwards the demo provider's multi-cloud sample; any other provider reports ok=false
+// and the Cloud view reads its real nodes instead.
+func (sp *SwitchableProvider) CloudSample(ctx context.Context) (CloudInput, bool, error) {
+	// the demo clusters are wrapped (cluster label, simulated outage), so look through the wrappers
+	if dp := unwrapDemo(sp.current(ctx)); dp != nil {
+		return dp.CloudSample(ctx)
+	}
+	return CloudInput{}, false, nil
+}

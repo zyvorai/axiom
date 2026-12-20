@@ -32,3 +32,4 @@ export * from './rollouts';
 export * from './nodedrain';
 export * from './externalsecrets';
 export * from './helmhistory';
+export * from './cloud';

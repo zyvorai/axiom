@@ -333,10 +333,13 @@ type Node struct {
 	ContainerRuntime string            `json:"containerRuntime,omitempty"`
 	Conditions       []NodeCondition   `json:"conditions,omitempty"`
 	Taints           []TaintSummary    `json:"taints,omitempty"`
-	Unschedulable    bool              `json:"unschedulable,omitempty"`
-	Age              string            `json:"age"`
-	Labels           map[string]string `json:"labels,omitempty"`
-	Annotations      map[string]string `json:"annotations,omitempty"`
+	// ProviderID is spec.providerID (aws:///eu-west-1a/i-0abc, gce://..., azure://...); empty on
+	// clusters without a cloud provider. The Cloud view reads the provider from its scheme.
+	ProviderID    string            `json:"providerId,omitempty"`
+	Unschedulable bool              `json:"unschedulable,omitempty"`
+	Age           string            `json:"age"`
+	Labels        map[string]string `json:"labels,omitempty"`
+	Annotations   map[string]string `json:"annotations,omitempty"`
 }
 
 type RolloutRevision struct {
@@ -1187,7 +1190,11 @@ type PersistentVolumeSummary struct {
 	Status        string `json:"status"`
 	Claim         string `json:"claim,omitempty"`
 	StorageClass  string `json:"storageClass,omitempty"`
-	Age           string `json:"age"`
+	// Driver is the CSI driver (or the in-tree plugin's provisioner name) and Zone the zone(s) the
+	// volume can attach in, comma separated; both are empty when the PV does not say.
+	Driver string `json:"driver,omitempty"`
+	Zone   string `json:"zone,omitempty"`
+	Age    string `json:"age"`
 }
 
 type AdmissionWebhookSummary struct {
