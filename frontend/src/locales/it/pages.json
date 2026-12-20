@@ -1449,6 +1449,123 @@
     "private": "privato",
     "privateTitle": "Usa il login {{name}}"
   },
+  "cloud": {
+    "title": "Cloud",
+    "description": "Dove girano i nodi e i volumi di questo cluster, letto dai metadati di nodi e volumi che Kubernetes ha già. Non viene chiamata alcuna API cloud, non si usano credenziali e non si mostrano prezzi.",
+    "loadFailed": "Impossibile caricare la vista cloud.",
+    "sample": "Dati di esempio: questo cluster demo è un mix inventato di AWS, Google Cloud, Azure e un sito autogestito, per mostrare cosa ricava la pagina.",
+    "empty": {
+      "title": "Nessun metadato cloud su questi nodi",
+      "none": "Nessun nodo ha un ID provider, un'etichetta di regione, zona o tipo di istanza, né un'etichetta di pool di nodi. I servizi Kubernetes gestiti e i cloud controller manager le impostano; un cluster autogestito di solito non le ha, e Axiom non tira a indovinare.",
+      "noNodes": "Nessun nodo restituito.",
+      "coverage": "Su {{nodes}} nodi: {{providerId}} con ID provider, {{zone}} con zona, {{instanceType}} con tipo di istanza, {{pool}} con etichetta di pool di nodi."
+    },
+    "provider": {
+      "onprem": "Autogestito",
+      "unknown": "Senza ID provider",
+      "inferred": "dalle etichette"
+    },
+    "stats": {
+      "aria": "Cifre cloud",
+      "providers": "Provider cloud",
+      "regions": "Regioni",
+      "zones": "Zone",
+      "nodes": "Nodi",
+      "spot": "Nodi spot"
+    },
+    "gaps": "Alcuni dei {{nodes}} nodi non hanno {{missing}}; le cifre contano solo quelli che li hanno.",
+    "gap": {
+      "providerId": "ID provider",
+      "region": "regione",
+      "zone": "zona",
+      "instanceType": "tipo di istanza",
+      "pool": "pool di nodi"
+    },
+    "places": {
+      "title": "Provider, regioni e zone",
+      "lead": "Letto da spec.providerID e dalle etichette topology.kubernetes.io di ogni nodo."
+    },
+    "providers": {
+      "title": "Nodi per provider",
+      "aria": "Nodi per provider: {{summary}}",
+      "tip": "{{name}}: {{nodes}} nodi, {{ready}} pronti"
+    },
+    "zones": {
+      "title": "Nodi per zona",
+      "aria": "Nodi per zona: {{summary}}",
+      "tip": "{{zone}} ({{provider}}): {{nodes}} nodi, {{pods}} pod in esecuzione",
+      "noZone": "senza etichetta di zona",
+      "table": "Provider, regioni e zone"
+    },
+    "columns": {
+      "provider": "Provider",
+      "region": "Regione",
+      "zone": "Zona",
+      "zones": "Zone",
+      "nodes": "Nodi",
+      "pods": "Pod",
+      "volumes": "Volumi",
+      "pool": "Pool",
+      "instanceTypes": "Tipi di istanza",
+      "driver": "Provisioner",
+      "classes": "StorageClass",
+      "workload": "Workload",
+      "kind": "Tipo",
+      "replicas": "Repliche",
+      "why": "Motivo",
+      "volume": "Volume",
+      "finding": "Rilevamento",
+      "volumeZone": "Zona del volume",
+      "claim": "Claim",
+      "podsInOtherZone": "Pod altrove"
+    },
+    "pools": {
+      "title": "Pool di nodi e capacità",
+      "lead": "I pool vengono dalle etichette di node group, node pool e Karpenter; lo spot dalle etichette di capacity-type. Un nodo senza questa etichetta conta come non etichettato, mai come on-demand.",
+      "table": "Pool di nodi",
+      "noPool": "(senza etichetta di pool)"
+    },
+    "capacity": {
+      "title": "Spot e on-demand",
+      "spot": "Spot",
+      "onDemand": "On-demand",
+      "unlabelled": "Senza etichetta di capacità",
+      "summary": "{{spot}} spot ({{pct}} %), {{onDemand}} on-demand, {{unlabelled}} senza etichetta di capacità, su {{total}} nodi cloud",
+      "aria": "Nodi cloud per capacità: {{summary}}"
+    },
+    "instances": {
+      "title": "Tipi di istanza",
+      "other": "{{count}} altri tipi",
+      "none": "Nessun nodo riporta un tipo di istanza.",
+      "aria": "Nodi per tipo di istanza: {{summary}}"
+    },
+    "storage": {
+      "title": "Provisioner di storage",
+      "lead": "Da StorageClass e PersistentVolume. Le zone sono quelle in cui un volume può essere collegato.",
+      "table": "Provisioner di storage",
+      "empty": "Nessuna StorageClass né PersistentVolume indica un provisioner.",
+      "other": "Altro",
+      "notZonal": "non zonale"
+    },
+    "single": {
+      "title": "Workload in una sola zona",
+      "lead": "Deployment e StatefulSet con due o più repliche in esecuzione che stanno tutte in una zona mentre altre zone hanno nodi. Axiom legge dove girano i pod, non le topology spread constraint né l'anti-affinità; controllale prima di cambiare qualcosa.",
+      "table": "Workload in una sola zona",
+      "none": "Nessun workload ha tutte le repliche in una zona.",
+      "needsZones": "Il confronto richiede nodi Ready in almeno due zone; questo cluster ne ha {{count}}.",
+      "pinned": "Un volume è in questa zona",
+      "free": "Nessun volume zonale lo vincola"
+    },
+    "hints": {
+      "title": "Volumi e zone dei pod",
+      "lead": "Un volume associato che esiste in una zona può essere usato solo da pod di quella zona.",
+      "table": "Zone dei volumi",
+      "none": "Nessun volume zonale contraddice i pod che lo usano.",
+      "mismatch": "Un pod gira in un'altra zona",
+      "withoutNodes": "Nessun nodo nella zona del volume"
+    },
+    "billing": "Prezzi e fatture non fanno parte di questa vista. Vedi <cost>Costi</cost>; le fonti di fattura sperimentali si configurano nelle <settings>Impostazioni</settings>."
+  },
   "storage": {
     "title": "Storage",
     "description": "StorageClass e PersistentVolumeClaim in tutti i namespace.",

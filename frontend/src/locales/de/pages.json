@@ -1449,6 +1449,123 @@
     "private": "privat",
     "privateTitle": "Verwendet die Anmeldung {{name}}"
   },
+  "cloud": {
+    "title": "Cloud",
+    "description": "Wo die Nodes und Volumes dieses Clusters laufen, gelesen aus Node- und Volume-Metadaten, die Kubernetes bereits hat. Es wird keine Cloud-API aufgerufen, es werden keine Zugangsdaten verwendet und keine Preise angezeigt.",
+    "loadFailed": "Die Cloud-Ansicht konnte nicht geladen werden.",
+    "sample": "Beispieldaten: Dieser Demo-Cluster ist eine erfundene Mischung aus AWS, Google Cloud, Azure und einem selbst betriebenen Standort, um zu zeigen, was die Seite ableitet.",
+    "empty": {
+      "title": "Keine Cloud-Metadaten auf diesen Nodes",
+      "none": "Kein Node hat eine Provider-ID, ein Region-, Zonen- oder Instanztyp-Label oder ein Node-Pool-Label. Managed-Kubernetes-Dienste und Cloud Controller Manager setzen diese; ein selbst betriebener Cluster hat meist keine, und Axiom rät nicht.",
+      "noNodes": "Es wurden keine Nodes zurückgegeben.",
+      "coverage": "Von {{nodes}} Nodes: {{providerId}} mit Provider-ID, {{zone}} mit Zone, {{instanceType}} mit Instanztyp, {{pool}} mit Node-Pool-Label."
+    },
+    "provider": {
+      "onprem": "Selbst betrieben",
+      "unknown": "Keine Provider-ID",
+      "inferred": "aus Labels"
+    },
+    "stats": {
+      "aria": "Cloud-Kennzahlen",
+      "providers": "Cloud-Anbieter",
+      "regions": "Regionen",
+      "zones": "Zonen",
+      "nodes": "Nodes",
+      "spot": "Spot-Nodes"
+    },
+    "gaps": "Bei einem Teil der {{nodes}} Nodes fehlt: {{missing}}; die Zahlen umfassen nur Nodes, die es haben.",
+    "gap": {
+      "providerId": "Provider-ID",
+      "region": "Region",
+      "zone": "Zone",
+      "instanceType": "Instanztyp",
+      "pool": "Node-Pool"
+    },
+    "places": {
+      "title": "Anbieter, Regionen und Zonen",
+      "lead": "Gelesen aus spec.providerID und den topology.kubernetes.io-Labels jedes Nodes."
+    },
+    "providers": {
+      "title": "Nodes pro Anbieter",
+      "aria": "Nodes pro Anbieter: {{summary}}",
+      "tip": "{{name}}: {{nodes}} Nodes, {{ready}} bereit"
+    },
+    "zones": {
+      "title": "Nodes pro Zone",
+      "aria": "Nodes pro Zone: {{summary}}",
+      "tip": "{{zone}} ({{provider}}): {{nodes}} Nodes, {{pods}} laufende Pods",
+      "noZone": "kein Zonen-Label",
+      "table": "Anbieter, Regionen und Zonen"
+    },
+    "columns": {
+      "provider": "Anbieter",
+      "region": "Region",
+      "zone": "Zone",
+      "zones": "Zonen",
+      "nodes": "Nodes",
+      "pods": "Pods",
+      "volumes": "Volumes",
+      "pool": "Pool",
+      "instanceTypes": "Instanztypen",
+      "driver": "Provisioner",
+      "classes": "StorageClasses",
+      "workload": "Workload",
+      "kind": "Art",
+      "replicas": "Replikate",
+      "why": "Grund",
+      "volume": "Volume",
+      "finding": "Befund",
+      "volumeZone": "Volume-Zone",
+      "claim": "Claim",
+      "podsInOtherZone": "Pods anderswo"
+    },
+    "pools": {
+      "title": "Node-Pools und Kapazität",
+      "lead": "Pools stammen aus den Labels für Node Group, Node Pool und Karpenter; Spot stammt aus den Capacity-Type-Labels. Ein Node ohne solches Label zählt als unmarkiert, nie als On-Demand.",
+      "table": "Node-Pools",
+      "noPool": "(kein Pool-Label)"
+    },
+    "capacity": {
+      "title": "Spot und On-Demand",
+      "spot": "Spot",
+      "onDemand": "On-Demand",
+      "unlabelled": "Kein Kapazitäts-Label",
+      "summary": "{{spot}} Spot ({{pct}} %), {{onDemand}} On-Demand, {{unlabelled}} ohne Kapazitäts-Label, von {{total}} Cloud-Nodes",
+      "aria": "Cloud-Nodes nach Kapazität: {{summary}}"
+    },
+    "instances": {
+      "title": "Instanztypen",
+      "other": "{{count}} weitere Typen",
+      "none": "Kein Node meldet einen Instanztyp.",
+      "aria": "Nodes pro Instanztyp: {{summary}}"
+    },
+    "storage": {
+      "title": "Storage-Provisioner",
+      "lead": "Aus StorageClasses und PersistentVolumes. Zonen sind die Zonen, in denen ein Volume angehängt werden kann.",
+      "table": "Storage-Provisioner",
+      "empty": "Keine StorageClass und kein PersistentVolume nennt einen Provisioner.",
+      "other": "Andere",
+      "notZonal": "nicht zonal"
+    },
+    "single": {
+      "title": "Workloads in einer Zone",
+      "lead": "Deployments und StatefulSets mit zwei oder mehr laufenden Replikaten, die alle in einer Zone liegen, obwohl andere Zonen Nodes haben. Axiom liest, wo Pods laufen, nicht Topology Spread Constraints oder Anti-Affinity; prüfen Sie diese, bevor Sie etwas ändern.",
+      "table": "Workloads in einer Zone",
+      "none": "Kein Workload hat alle Replikate in einer Zone.",
+      "needsZones": "Der Vergleich braucht bereite Nodes in mindestens zwei Zonen; dieser Cluster hat {{count}}.",
+      "pinned": "Ein Volume liegt in dieser Zone",
+      "free": "Kein zonales Volume bindet ihn"
+    },
+    "hints": {
+      "title": "Volumes und Pod-Zonen",
+      "lead": "Ein gebundenes Volume, das in einer Zone liegt, kann nur von Pods in dieser Zone genutzt werden.",
+      "table": "Volume-Zonen",
+      "none": "Kein zonales Volume widerspricht den Pods, die es nutzen.",
+      "mismatch": "Ein Pod läuft in einer anderen Zone",
+      "withoutNodes": "Kein Node in der Zone des Volumes"
+    },
+    "billing": "Preise und Rechnungen gehören nicht zu dieser Ansicht. Siehe <cost>Kosten</cost>; die experimentellen Rechnungsquellen richten Sie in den <settings>Einstellungen</settings> ein."
+  },
   "storage": {
     "title": "Speicher",
     "description": "StorageClasses und PersistentVolumeClaims in allen Namespaces.",

@@ -1,0 +1,23 @@
+// data-testid values for the Cloud page (/cloud).
+export const CLOUD = {
+    root: "cloud-page",
+    sample: "cloud-sample",
+    empty: "cloud-empty",
+    coverage: "cloud-coverage",
+    stats: "cloud-stats",
+    stat: (k) => `cloud-stat-${k}`,
+    chartProviders: "cloud-chart-providers",
+    chartZones: "cloud-chart-zones",
+    chartCapacity: "cloud-chart-capacity",
+    chartInstances: "cloud-chart-instances",
+    zonesTable: "cloud-zones-table",
+    poolsTable: "cloud-pools-table",
+    storageTable: "cloud-storage-table",
+    singleZone: "cloud-single-zone",
+    singleZoneRow: (ns, name) => `cloud-single-zone-${ns}-${name}`,
+    singleZoneEmpty: "cloud-single-zone-empty",
+    volumeHints: "cloud-volume-hints",
+    volumeHintRow: (pv) => `cloud-volume-hint-${pv}`,
+    volumeHintsEmpty: "cloud-volume-hints-empty",
+    billing: "cloud-billing",
+};

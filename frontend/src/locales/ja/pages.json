@@ -1439,6 +1439,123 @@
     "private": "プライベート",
     "privateTitle": "ログイン {{name}} を使用"
   },
+  "cloud": {
+    "title": "クラウド",
+    "description": "このクラスターのノードとボリュームがどこで動いているかを、Kubernetes がすでに持つノードとボリュームのメタデータから読み取ります。クラウド API の呼び出し、認証情報の使用、価格の表示は一切ありません。",
+    "loadFailed": "クラウドビューを読み込めませんでした。",
+    "sample": "サンプルデータ: このデモクラスターは、ページが何を導き出すかを示すための、AWS・Google Cloud・Azure と自社運用サイトの架空の組み合わせです。",
+    "empty": {
+      "title": "これらのノードにクラウドのメタデータはありません",
+      "none": "プロバイダー ID、リージョン・ゾーン・インスタンスタイプのラベル、ノードプールのラベルを持つノードがありません。これらはマネージド Kubernetes やクラウドコントローラーマネージャーが設定します。自己管理クラスターには通常なく、Axiom は推測しません。",
+      "noNodes": "ノードが返されませんでした。",
+      "coverage": "{{nodes}} ノード中: プロバイダー ID あり {{providerId}}、ゾーンあり {{zone}}、インスタンスタイプあり {{instanceType}}、ノードプールのラベルあり {{pool}}。"
+    },
+    "provider": {
+      "onprem": "自己管理",
+      "unknown": "プロバイダー ID なし",
+      "inferred": "ラベルから推定"
+    },
+    "stats": {
+      "aria": "クラウドの数値",
+      "providers": "クラウドプロバイダー",
+      "regions": "リージョン",
+      "zones": "ゾーン",
+      "nodes": "ノード",
+      "spot": "スポットノード"
+    },
+    "gaps": "{{nodes}} ノードの一部に{{missing}}がありません。数値はそれを持つノードだけが対象です。",
+    "gap": {
+      "providerId": "プロバイダー ID",
+      "region": "リージョン",
+      "zone": "ゾーン",
+      "instanceType": "インスタンスタイプ",
+      "pool": "ノードプール"
+    },
+    "places": {
+      "title": "プロバイダー、リージョン、ゾーン",
+      "lead": "各ノードの spec.providerID と topology.kubernetes.io ラベルから読み取ります。"
+    },
+    "providers": {
+      "title": "プロバイダー別のノード数",
+      "aria": "プロバイダー別のノード数: {{summary}}",
+      "tip": "{{name}}: ノード {{nodes}}、準備完了 {{ready}}"
+    },
+    "zones": {
+      "title": "ゾーン別のノード数",
+      "aria": "ゾーン別のノード数: {{summary}}",
+      "tip": "{{zone}} ({{provider}}): ノード {{nodes}}、実行中の Pod {{pods}}",
+      "noZone": "ゾーンのラベルなし",
+      "table": "プロバイダー、リージョン、ゾーン"
+    },
+    "columns": {
+      "provider": "プロバイダー",
+      "region": "リージョン",
+      "zone": "ゾーン",
+      "zones": "ゾーン",
+      "nodes": "ノード",
+      "pods": "Pod",
+      "volumes": "ボリューム",
+      "pool": "プール",
+      "instanceTypes": "インスタンスタイプ",
+      "driver": "プロビジョナー",
+      "classes": "StorageClass",
+      "workload": "ワークロード",
+      "kind": "種類",
+      "replicas": "レプリカ",
+      "why": "理由",
+      "volume": "ボリューム",
+      "finding": "検出",
+      "volumeZone": "ボリュームのゾーン",
+      "claim": "クレーム",
+      "podsInOtherZone": "別ゾーンの Pod"
+    },
+    "pools": {
+      "title": "ノードプールとキャパシティ",
+      "lead": "プールは node group・node pool・Karpenter のラベルから、スポットは capacity-type のラベルから取得します。ラベルのないノードは「ラベルなし」として数え、オンデマンドとは見なしません。",
+      "table": "ノードプール",
+      "noPool": "(プールのラベルなし)"
+    },
+    "capacity": {
+      "title": "スポットとオンデマンド",
+      "spot": "スポット",
+      "onDemand": "オンデマンド",
+      "unlabelled": "キャパシティのラベルなし",
+      "summary": "クラウドノード {{total}} 台中、スポット {{spot}} ({{pct}}%)、オンデマンド {{onDemand}}、キャパシティのラベルなし {{unlabelled}}",
+      "aria": "キャパシティ別のクラウドノード: {{summary}}"
+    },
+    "instances": {
+      "title": "インスタンスタイプ",
+      "other": "他 {{count}} タイプ",
+      "none": "インスタンスタイプを報告するノードはありません。",
+      "aria": "インスタンスタイプ別のノード数: {{summary}}"
+    },
+    "storage": {
+      "title": "ストレージのプロビジョナー",
+      "lead": "StorageClass と PersistentVolume から取得します。ゾーンは、ボリュームをアタッチできるゾーンです。",
+      "table": "ストレージのプロビジョナー",
+      "empty": "プロビジョナーを示す StorageClass も PersistentVolume もありません。",
+      "other": "その他",
+      "notZonal": "ゾーン非依存"
+    },
+    "single": {
+      "title": "1 つのゾーンにあるワークロード",
+      "lead": "他のゾーンにノードがあるのに、実行中のレプリカ 2 つ以上がすべて 1 つのゾーンにある Deployment と StatefulSet。Axiom は Pod の実行場所だけを読み、topology spread constraints やアンチアフィニティは見ないため、変更前に確認してください。",
+      "table": "1 つのゾーンにあるワークロード",
+      "none": "すべてのレプリカが 1 つのゾーンにあるワークロードはありません。",
+      "needsZones": "比較には 2 つ以上のゾーンに Ready のノードが必要です。このクラスターは {{count}} です。",
+      "pinned": "ボリュームがこのゾーンにある",
+      "free": "ゾーン固定のボリュームはない"
+    },
+    "hints": {
+      "title": "ボリュームと Pod のゾーン",
+      "lead": "1 つのゾーンにあるバインド済みボリュームは、そのゾーンの Pod しか使えません。",
+      "table": "ボリュームのゾーン",
+      "none": "ゾーン固定のボリュームと、それを使う Pod が食い違う例はありません。",
+      "mismatch": "Pod が別のゾーンで動いている",
+      "withoutNodes": "ボリュームのゾーンにノードがない"
+    },
+    "billing": "価格と請求書はこのビューの対象外です。<cost>コスト</cost>を参照してください。実験的な請求書ソースは<settings>設定</settings>で設定します。"
+  },
   "storage": {
     "title": "ストレージ",
     "description": "すべての Namespace の StorageClass と PersistentVolumeClaim。",

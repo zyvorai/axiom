@@ -278,6 +278,8 @@ func (k *KubernetesProvider) ListPersistentVolumes(ctx context.Context) ([]Persi
 			Status:        string(pv.Status.Phase),
 			Claim:         claim,
 			StorageClass:  pv.Spec.StorageClassName,
+			Driver:        pvDriver(pv),
+			Zone:          pvZone(pv),
 			Age:           age(pv.CreationTimestamp.Time),
 		})
 	}
@@ -410,4 +412,75 @@ func utilizationSeries(cluster string) []UtilizationPoint {
 		out = append(out, UtilizationPoint{At: s.at.Format("15:04"), CPU: round1(s.cpu), Memory: round1(s.mem)})
 	}
 	return out
+}
+
+// pvDriver names the CSI driver of a PersistentVolume, or the provisioner that created it
+// (the pv.kubernetes.io/provisioned-by annotation, which in-tree plugins also set).
+func pvDriver(pv corev1.PersistentVolume) string {
+	if pv.Spec.CSI != nil && pv.Spec.CSI.Driver != "" {
+		return pv.Spec.CSI.Driver
+	}
+	switch {
+	case pv.Spec.AWSElasticBlockStore != nil:
+		return "kubernetes.io/aws-ebs"
+	case pv.Spec.GCEPersistentDisk != nil:
+		return "kubernetes.io/gce-pd"
+	case pv.Spec.AzureDisk != nil:
+		return "kubernetes.io/azure-disk"
+	case pv.Spec.AzureFile != nil:
+		return "kubernetes.io/azure-file"
+	case pv.Spec.Cinder != nil:
+		return "kubernetes.io/cinder"
+	case pv.Spec.VsphereVolume != nil:
+		return "kubernetes.io/vsphere-volume"
+	}
+	return pv.Annotations["pv.kubernetes.io/provisioned-by"]
+}
+
+// pvZoneKeys are the node-affinity and label keys that carry a volume's zone: the standard ones,
+// the beta ones, and the per-driver topology keys of the AWS, GKE and Azure CSI drivers.
+var pvZoneKeys = map[string]bool{
+	"topology.kubernetes.io/zone": true, "failure-domain.beta.kubernetes.io/zone": true,
+	"topology.ebs.csi.aws.com/zone": true, "topology.gke.io/zone": true, "topology.disk.csi.azure.com/zone": true,
+}
+
+// pvZone returns the zone(s) a volume can attach in, comma separated ("" when it is not zonal).
+// A regional disk lists two zones in one label value ("europe-west1-b__europe-west1-c").
+func pvZone(pv corev1.PersistentVolume) string {
+	var zones []string
+	add := func(v string) {
+		for _, z := range strings.Split(v, "__") {
+			z = strings.TrimSpace(z)
+			if z == "" {
+				continue
+			}
+			dup := false
+			for _, e := range zones {
+				dup = dup || e == z
+			}
+			if !dup {
+				zones = append(zones, z)
+			}
+		}
+	}
+	if na := pv.Spec.NodeAffinity; na != nil && na.Required != nil {
+		for _, term := range na.Required.NodeSelectorTerms {
+			for _, e := range term.MatchExpressions {
+				if pvZoneKeys[e.Key] && (e.Operator == corev1.NodeSelectorOpIn || e.Operator == "") {
+					for _, v := range e.Values {
+						add(v)
+					}
+				}
+			}
+		}
+	}
+	if len(zones) == 0 {
+		for k := range pvZoneKeys {
+			if v := pv.Labels[k]; v != "" {
+				add(v)
+			}
+		}
+	}
+	sort.Strings(zones)
+	return strings.Join(zones, ",")
 }
