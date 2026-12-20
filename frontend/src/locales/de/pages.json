@@ -2323,5 +2323,53 @@
       "reserved": "Schlüssel von Kubernetes oder Axiom können hier nicht bearbeitet werden",
       "tooBig": "Annotationen sind auf insgesamt 256 KiB begrenzt"
     }
+  },
+  "insight": {
+    "trend": {
+      "now": "Jetzt",
+      "emptyTitle": "{{name}}: noch kein Verlauf",
+      "empty_one": "Erst {{count}} Messwert. Für einen Verlauf sind mindestens 2 nötig.",
+      "empty_other": "Erst {{count}} Messwerte. Für einen Verlauf sind mindestens 2 nötig.",
+      "steady": "{{name}} blieb stabil zwischen {{min}} % und {{max}} %, jetzt {{last}} %",
+      "peak": "{{name}} erreichte {{max}} % ({{at}}), jetzt {{last}} %",
+      "summary": "Minimum {{min}} %, Durchschnitt {{avg}} %, Maximum {{max}} %, zuletzt {{last}} %, aus {{n}} Messwerten.",
+      "readout": "{{at}}: {{value}} %",
+      "aria": "Auslastungsdiagramm {{name}}. {{take}}",
+      "legend": "Legende",
+      "legendItem": "{{name}}: {{style}}e Linie, {{shape}} markiert den letzten Messwert",
+      "circle": "Kreis",
+      "square": "Quadrat",
+      "solid": "durchgezogen",
+      "dashed": "gestrichelt",
+      "keys": "Diagramm fokussieren, dann mit den Pfeiltasten links und rechts die Messwerte lesen. Escape springt zum letzten."
+    },
+    "story": {
+      "node": "Node {{name}} ist {{status}}",
+      "pod": "Pod {{ns}}/{{name}} ist {{status}}",
+      "restarts": "{{ns}}/{{name}} wurde {{count}} Mal neu gestartet",
+      "vms": "{{count}} von {{total}} VMs laufen nicht",
+      "warnings": "{{count}} Warnungen in den letzten 24 Stunden, am häufigsten {{reason}}",
+      "factNodes": "{{ready}} von {{total}} Nodes bereit",
+      "factPods": "{{running}} von {{total}} Pods laufen",
+      "factWorkloads": "{{count}} Workloads",
+      "firstRunTitle": "Dieser Cluster ist leer",
+      "firstRunBody": "Noch keine Pods oder Workloads. Starten Sie Ihren ersten Workload, um hier Auslastung, Zustand und Ereignisse zu sehen.",
+      "firstRunCta": "Workload starten",
+      "clear": "Alles läuft wie erwartet",
+      "attention": "Braucht Aufmerksamkeit: {{count}}",
+      "more": "{{count}} weitere nicht angezeigt. Alle finden Sie unter Ereignisse und Pods."
+    },
+    "nodes": {
+      "title": "Pod-Last pro Node",
+      "takeaway": "{{name}} trägt die meisten Pods: {{used}} von {{cap}} ({{pct}} %)",
+      "text": "{{used}} von {{cap}} Pods ({{pct}} %)",
+      "tip": "{{name}}: {{used}} von {{cap}} erlaubten Pods, {{pct}} % belegt",
+      "axis": "Die Balkenlänge zeigt, wie viel des Pod-Limits jedes Nodes belegt ist. Ein voller Node kann keine weiteren Pods aufnehmen."
+    },
+    "firstRun": {
+      "left": "Noch {{count}} Pflichtschritte",
+      "allRequired": "Pflichtschritte erledigt. Der Rest ist optional.",
+      "next": "Als Nächstes"
+    }
   }
 }

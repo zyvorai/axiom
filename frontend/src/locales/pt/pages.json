@@ -2323,5 +2323,53 @@
       "reserved": "Chaves do Kubernetes ou do Axiom não podem ser editadas aqui",
       "tooBig": "As anotações são limitadas a 256 KiB no total"
     }
+  },
+  "insight": {
+    "trend": {
+      "now": "Agora",
+      "emptyTitle": "{{name}}: ainda sem tendência",
+      "empty_one": "Apenas {{count}} amostra até agora. Uma tendência precisa de pelo menos 2.",
+      "empty_other": "Apenas {{count}} amostras até agora. Uma tendência precisa de pelo menos 2.",
+      "steady": "{{name}} ficou estável entre {{min}}% e {{max}}%, agora {{last}}%",
+      "peak": "{{name}} chegou a {{max}}% ({{at}}) e agora está em {{last}}%",
+      "summary": "Mínimo {{min}}%, média {{avg}}%, máximo {{max}}%, última {{last}}%, em {{n}} amostras.",
+      "readout": "{{at}}: {{value}}%",
+      "aria": "Gráfico de uso de {{name}}. {{take}}",
+      "legend": "Legenda do gráfico",
+      "legendItem": "{{name}}: linha {{style}}, {{shape}} marca a última amostra",
+      "circle": "círculo",
+      "square": "quadrado",
+      "solid": "contínua",
+      "dashed": "tracejada",
+      "keys": "Foque o gráfico e use as setas esquerda e direita para ler cada amostra. Escape volta à última."
+    },
+    "story": {
+      "node": "O nó {{name}} está {{status}}",
+      "pod": "O pod {{ns}}/{{name}} está {{status}}",
+      "restarts": "{{ns}}/{{name}} reiniciou {{count}} vezes",
+      "vms": "{{count}} de {{total}} VMs não estão em execução",
+      "warnings": "{{count}} eventos de aviso nas últimas 24 horas, principalmente {{reason}}",
+      "factNodes": "{{ready}} de {{total}} nós prontos",
+      "factPods": "{{running}} de {{total}} pods em execução",
+      "factWorkloads": "{{count}} cargas de trabalho",
+      "firstRunTitle": "Este cluster está vazio",
+      "firstRunBody": "Ainda não há pods nem cargas de trabalho. Execute sua primeira carga para ver aqui uso, saúde e eventos.",
+      "firstRunCta": "Executar uma carga",
+      "clear": "Tudo funcionando como esperado",
+      "attention": "Requer atenção: {{count}}",
+      "more": "Mais {{count}} não mostrados. Veja Eventos e Pods para a lista completa."
+    },
+    "nodes": {
+      "title": "Carga de pods por nó",
+      "takeaway": "{{name}} tem mais pods: {{used}} de {{cap}} ({{pct}}%)",
+      "text": "{{used}} de {{cap}} pods ({{pct}}%)",
+      "tip": "{{name}}: {{used}} de {{cap}} pods permitidos, {{pct}}% cheio",
+      "axis": "O comprimento da barra é a parte do limite de pods de cada nó em uso. Um nó cheio não pode agendar mais pods."
+    },
+    "firstRun": {
+      "left": "Faltam {{count}} passos obrigatórios",
+      "allRequired": "Os passos obrigatórios estão concluídos. O resto é opcional.",
+      "next": "Próximo"
+    }
   }
 }

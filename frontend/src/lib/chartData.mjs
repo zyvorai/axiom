@@ -121,3 +121,90 @@ export function seriesStats(values) {
     if (v.length < 2) return null;
     return { min: Math.min(...v), max: Math.max(...v), last: v[v.length - 1], n: v.length };
 }
+
+/**
+ * Summary of a usage series [{ at, v }] (v in percent): count, min, max, average, first, last and
+ * the labels of the lowest/highest samples. Null when there are fewer than two finite samples
+ * (a single point is a reading, not a trend). Nothing is smoothed or filled in.
+ */
+export function trendSummary(points) {
+    const rows = (points || []).filter((p) => Number.isFinite(Number(p?.v))).map((p) => ({ at: p.at, v: Number(p.v) }));
+    if (rows.length < 2) return null;
+    let lo = rows[0];
+    let hi = rows[0];
+    let sum = 0;
+    for (const r of rows) {
+        if (r.v < lo.v) lo = r;
+        if (r.v > hi.v) hi = r;
+        sum += r.v;
+    }
+    const last = rows[rows.length - 1];
+    return {
+        n: rows.length,
+        min: lo.v,
+        max: hi.v,
+        avg: sum / rows.length,
+        first: rows[0].v,
+        last: last.v,
+        minAt: lo.at,
+        maxAt: hi.at,
+        steady: hi.v - lo.v < 5, // under five points of swing reads as flat
+    };
+}
+
+/** Top of the (visible) y axis: data max plus headroom, rounded to 10, between 20 and 100. */
+export function axisTop(values) {
+    const m = Math.max(0, ...(values || []).map(Number).filter(Number.isFinite));
+    return Math.min(100, Math.max(20, Math.ceil((m * 1.2) / 10) * 10));
+}
+
+/**
+ * What needs attention right now, from data the Overview already loads. Returns
+ * { items: [{ kind, to, ...params }], clear }. Order: nodes, failing pods, restarts, VMs, warnings.
+ * `events` (optional) are scanned for Warning events in the last 24 h. Nothing is guessed: a list
+ * that has not loaded yet (null) contributes no items and does not count as "clear" on its own.
+ */
+export function attentionItems({ overview, pods, nodes, events }, now = new Date(), cap = 6) {
+    const items = [];
+    for (const n of Array.isArray(nodes) ? nodes : []) {
+        if (n.status && n.status !== "Ready") items.push({ kind: "node", name: n.name, status: n.status, to: `/nodes/${encodeURIComponent(n.name)}` });
+    }
+    for (const p of Array.isArray(pods) ? pods : []) {
+        if (podPhase(p.status) === "failing") {
+            items.push({ kind: "pod", ns: p.namespace, name: p.name, status: p.status || "Unknown", to: `/pods/${p.namespace}/${encodeURIComponent(p.name)}` });
+        }
+    }
+    for (const p of restartLeaders(Array.isArray(pods) ? pods : [], 3)) {
+        if (p.restarts >= 5 && podPhase(p.status) !== "failing") items.push({ kind: "restarts", ns: p.namespace, name: p.name, count: p.restarts, to: `/pods/${p.namespace}/${encodeURIComponent(p.name)}` });
+    }
+    if (overview && overview.vms > overview.readyVms) {
+        items.push({ kind: "vms", count: overview.vms - overview.readyVms, total: overview.vms, to: "/vms" });
+    }
+    if (Array.isArray(events)) {
+        const since = now.getTime() - 24 * 3600e3;
+        const reasons = new Map();
+        let count = 0;
+        for (const e of events) {
+            const at = new Date(e.time).getTime();
+            if (e.type !== "Warning" || !Number.isFinite(at) || at < since || at > now.getTime()) continue;
+            const c = Math.max(1, Number(e.count) || 1);
+            count += c;
+            reasons.set(e.reason, (reasons.get(e.reason) || 0) + c);
+        }
+        if (count > 0) {
+            const top = [...reasons.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))[0][0];
+            items.push({ kind: "warnings", count, reason: top || "-", to: "/events" });
+        }
+    }
+    const loaded = Array.isArray(pods) && Array.isArray(nodes);
+    return { items: items.slice(0, cap), total: items.length, clear: loaded && items.length === 0 };
+}
+
+/** Pod load per node, busiest first: [{ name, used, cap, pct }]. Nodes without a pod limit are skipped. */
+export function podLoadByNode(nodes) {
+    return (Array.isArray(nodes) ? nodes : [])
+        .map((n) => ({ name: n.name, used: Number(n.pods) || 0, cap: Number(n.allocatablePods) || 0 }))
+        .filter((n) => n.cap > 0)
+        .map((n) => ({ ...n, pct: (n.used / n.cap) * 100 }))
+        .sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
+}

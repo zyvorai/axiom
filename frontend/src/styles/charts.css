@@ -428,3 +428,185 @@ a.cg-hb-row:focus-visible,
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
+
+/* trend chart (components/charts/TrendChart.jsx) */
+.tc {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.tc-take {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tc-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  margin-top: 4px;
+}
+.tc-y {
+  position: relative;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.tc-y span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.tc-y span:last-child {
+  transform: translateY(-85%);
+}
+.tc-area {
+  position: relative;
+  border-radius: 8px;
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+.tc-area svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tc-grid {
+  stroke: var(--dash-grid);
+  stroke-dasharray: 3 5;
+}
+.tc-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--dash-grid-strong);
+  opacity: 0;
+}
+.tc-cursor[data-active="true"] {
+  opacity: 1;
+}
+.tc-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--tc);
+  border: 2px solid var(--bg-elevated);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.tc-dot.tc-sq {
+  border-radius: 2px;
+}
+.tc-x {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 38px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.tc-read {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.tc-sum {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.tc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.tc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-keys {
+  color: var(--ink-2);
+}
+
+/* Overview story (components/OverviewStory.jsx) */
+.story {
+  display: grid;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  margin: 0 0 20px;
+}
+.story h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.story[data-state="clear"] h2 svg {
+  color: var(--green);
+}
+.story[data-state="attention"] h2 svg {
+  color: var(--amber);
+}
+.story[data-state="first-run"] h2 svg {
+  color: var(--blue-btn);
+}
+.story p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.story .btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+.story-list {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--blue);
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.story-list a:hover {
+  text-decoration: underline;
+}
+.story-more {
+  font-size: 13px !important;
+}
+
+/* guided first run: the next required step stands out by more than colour (the "Next" pill) */
+.check[data-next="true"] .n {
+  background: var(--blue-btn);
+  color: var(--on-accent);
+  box-shadow: none;
+}

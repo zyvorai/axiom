@@ -2323,5 +2323,53 @@
       "reserved": "Keys owned by Kubernetes or Axiom can't be edited here",
       "tooBig": "Annotations are limited to 256 KiB in total"
     }
+  },
+  "insight": {
+    "trend": {
+      "now": "Now",
+      "emptyTitle": "{{name}}: no trend yet",
+      "empty_one": "Only {{count}} sample so far. A trend needs at least 2.",
+      "empty_other": "Only {{count}} samples so far. A trend needs at least 2.",
+      "steady": "{{name}} held steady between {{min}}% and {{max}}%, now {{last}}%",
+      "peak": "{{name}} peaked at {{max}}% ({{at}}) and is now {{last}}%",
+      "summary": "Lowest {{min}}%, average {{avg}}%, highest {{max}}%, latest {{last}}%, over {{n}} samples.",
+      "readout": "{{at}}: {{value}}%",
+      "aria": "{{name}} usage chart. {{take}}",
+      "legend": "Chart legend",
+      "legendItem": "{{name}}: {{style}} line, {{shape}} marks the latest sample",
+      "circle": "circle",
+      "square": "square",
+      "solid": "solid",
+      "dashed": "dashed",
+      "keys": "Focus the chart, then use Left and Right arrow keys to read each sample. Escape returns to the latest."
+    },
+    "story": {
+      "node": "Node {{name}} is {{status}}",
+      "pod": "Pod {{ns}}/{{name}} is {{status}}",
+      "restarts": "{{ns}}/{{name}} restarted {{count}} times",
+      "vms": "{{count}} of {{total}} VMs are not running",
+      "warnings": "{{count}} warning events in the last 24 hours, most often {{reason}}",
+      "factNodes": "{{ready}} of {{total}} nodes ready",
+      "factPods": "{{running}} of {{total}} pods running",
+      "factWorkloads": "{{count}} workloads",
+      "firstRunTitle": "This cluster is empty",
+      "firstRunBody": "No pods or workloads yet. Run your first workload to see usage, health and events here.",
+      "firstRunCta": "Run a workload",
+      "clear": "Everything is running as expected",
+      "attention": "Needs attention: {{count}}",
+      "more": "{{count}} more not shown. See Events and Pods for the full list."
+    },
+    "nodes": {
+      "title": "Pod load by node",
+      "takeaway": "{{name}} carries the most pods: {{used}} of {{cap}} ({{pct}}%)",
+      "text": "{{used}} of {{cap}} pods ({{pct}}%)",
+      "tip": "{{name}}: {{used}} of {{cap}} pods allowed, {{pct}}% full",
+      "axis": "Bar length is the share of each node's pod limit in use. A node full of pods cannot schedule more."
+    },
+    "firstRun": {
+      "left": "{{count}} required steps left",
+      "allRequired": "Required steps are done. The rest are optional.",
+      "next": "Next"
+    }
   }
 }

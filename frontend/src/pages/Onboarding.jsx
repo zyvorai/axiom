@@ -112,6 +112,8 @@ export default function Onboarding() {
     ];
 
     const doneCount = steps.filter((s) => s.done).length;
+    const nextIdx = steps.findIndex((s) => !s.done && s.required);
+    const requiredLeft = steps.filter((s) => !s.done && s.required).length;
 
     return (
         <div className="page rhythm">
@@ -125,20 +127,24 @@ export default function Onboarding() {
                     <span>
                         {t("pages:onboarding.progress", { done: doneCount, total: steps.length })}
                     </span>
-                    <div className="meter">
+                    <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount} aria-label={t("pages:onboarding.progressLabel")}>
                         <i style={{ width: `${(doneCount / steps.length) * 100}%` }} />
                     </div>
                 </div>
+                <p className="mx-auto mt-3 max-w-[420px] text-[14px] text-ink-2" data-testid="onboarding-left">
+                    {requiredLeft > 0 ? t("pages:insight.firstRun.left", { count: requiredLeft }) : t("pages:insight.firstRun.allRequired")}
+                </p>
             </section>
             <div className="card media">
                 <div>
                     {steps.map((s, i) => (
-                        <div key={s.title} className={`check ${s.done ? "done" : ""}`}>
+                        <div key={s.title} className={`check ${s.done ? "done" : ""}`} data-next={i === nextIdx ? "true" : undefined} aria-current={i === nextIdx ? "step" : undefined}>
                             <div className="n">{s.done ? <Check size={15} /> : i + 1}</div>
                             <div className="body">
                                 <h2>
                                     <s.icon size={17} />
                                     {s.title}
+                                    {i === nextIdx && <span className="pill" style={{ "--c": "var(--blue-btn)" }}><i aria-hidden="true" />{t("pages:insight.firstRun.next")}</span>}
                                     {!s.required && <span className="pill soft">{t("pages:onboarding.optional")}</span>}
                                     {s.done && (
                                         <span className="pill" style={{ "--c": "var(--green)" }}>

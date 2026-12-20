@@ -11,7 +11,8 @@ import { useAlertsCount } from "@/lib/alerts";
 import OverviewHealth from "@/components/OverviewHealth";
 import { useTranslation } from "react-i18next";
 import RingGauge from "@/components/charts/RingGauge";
-import AreaTrend from "@/components/charts/AreaTrend";
+import TrendChart from "@/components/charts/TrendChart";
+import OverviewStory from "@/components/OverviewStory";
 import StatusDonut from "@/components/charts/StatusDonut";
 import StatusBar from "@/components/charts/StatusBar";
 import CountUp from "@/components/charts/CountUp";
@@ -208,8 +209,8 @@ export default function Overview() {
     ];
 
     const trends = [
-        { id: "cpu", label: t("common:fields.cpu"), now: Math.round(data.cpuPercent), pts: cpuPoints, tone: "var(--dash-blue)" },
-        { id: "memory", label: t("common:fields.memory"), now: Math.round(data.memoryPercent), pts: memPoints, tone: "var(--dash-purple)" },
+        { id: "cpu", label: t("common:fields.cpu"), now: Math.round(data.cpuPercent), pts: cpuPoints, tone: "var(--dash-blue)", marker: "circle", dash: false },
+        { id: "memory", label: t("common:fields.memory"), now: Math.round(data.memoryPercent), pts: memPoints, tone: "var(--dash-purple)", marker: "square", dash: true },
     ];
 
     const recent = (changes?.changes || []).slice(0, 5);
@@ -251,6 +252,8 @@ export default function Overview() {
                 )}
             </Reveal>
 
+            <OverviewStory overview={data} pods={podList} nodes={nodeList} events={eventList} />
+
             <div className="dash-tiles">
                 {tiles.map((c, i) => (
                     <Reveal key={c.key} index={i} className="dash-card dash-tile" style={{ "--tint": c.tint }} data-testid={OVERVIEW.metric(c.key)}>
@@ -287,24 +290,9 @@ export default function Overview() {
                                 <CountUp value={tr.now} />
                                 <small>%</small>
                             </b>
-                            {tr.pts.length > 1 && <span>{t("nav:dash.peak", { value: peak(tr.pts) })}</span>}
+                            <span>{t("pages:insight.trend.now")}</span>
                         </div>
-                        {tr.pts.length > 1 ? (
-                            <>
-                                <AreaTrend
-                                    points={tr.pts}
-                                    tone={tr.tone}
-                                    label={t("nav:dash.trendAria", { name: tr.label })}
-                                    formatTime={timeOf}
-                                />
-                                <div className="dash-trend-axis" aria-hidden="true">
-                                    <span>{timeOf(tr.pts[0].at)}</span>
-                                    <span>{timeOf(tr.pts[tr.pts.length - 1].at)}</span>
-                                </div>
-                            </>
-                        ) : (
-                            <div className="dash-empty">{t("nav:dash.noHistory")}</div>
-                        )}
+                        <TrendChart name={tr.label} points={tr.pts} tone={tr.tone} marker={tr.marker} dash={tr.dash} />
                     </Reveal>
                 ))}
             </div>

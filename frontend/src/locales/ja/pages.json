@@ -2306,5 +2306,52 @@
       "reserved": "Kubernetes または Axiom が管理するキーはここでは編集できません",
       "tooBig": "アノテーションの合計は 256 KiB までです"
     }
+  },
+  "insight": {
+    "trend": {
+      "now": "現在",
+      "emptyTitle": "{{name}}: まだ推移はありません",
+      "empty_other": "現時点でサンプルは{{count}}件です。推移の表示には2件以上必要です。",
+      "steady": "{{name}}は{{min}}%から{{max}}%の間で安定していて、現在は{{last}}%です",
+      "peak": "{{name}}は{{at}}に{{max}}%まで上昇し、現在は{{last}}%です",
+      "summary": "最小{{min}}%、平均{{avg}}%、最大{{max}}%、最新{{last}}%（{{n}}サンプル）。",
+      "readout": "{{at}}: {{value}}%",
+      "aria": "{{name}}の使用率グラフ。{{take}}",
+      "legend": "グラフの凡例",
+      "legendItem": "{{name}}: {{style}}の線、{{shape}}が最新のサンプル",
+      "circle": "丸",
+      "square": "四角",
+      "solid": "実線",
+      "dashed": "破線",
+      "keys": "グラフにフォーカスし、左右の矢印キーで各サンプルを読み取ります。Escapeで最新に戻ります。"
+    },
+    "story": {
+      "node": "ノード{{name}}は{{status}}です",
+      "pod": "Pod {{ns}}/{{name}}は{{status}}です",
+      "restarts": "{{ns}}/{{name}}は{{count}}回再起動しました",
+      "vms": "VM {{total}}台中{{count}}台が停止しています",
+      "warnings": "過去24時間に警告イベントが{{count}}件（最多: {{reason}}）",
+      "factNodes": "ノード{{total}}台中{{ready}}台が準備完了",
+      "factPods": "Pod {{total}}個中{{running}}個が実行中",
+      "factWorkloads": "ワークロード{{count}}件",
+      "firstRunTitle": "このクラスターは空です",
+      "firstRunBody": "Podもワークロードもまだありません。最初のワークロードを実行すると、使用状況・状態・イベントがここに表示されます。",
+      "firstRunCta": "ワークロードを実行",
+      "clear": "すべて想定どおりに動作しています",
+      "attention": "要確認: {{count}}件",
+      "more": "ほか{{count}}件は表示されていません。全件はイベントとPodで確認できます。"
+    },
+    "nodes": {
+      "title": "ノード別のPod負荷",
+      "takeaway": "{{name}}のPodが最多です: {{cap}}中{{used}}（{{pct}}%）",
+      "text": "{{cap}}中{{used}} Pod（{{pct}}%）",
+      "tip": "{{name}}: 許容{{cap}} Podのうち{{used}}（{{pct}}%使用）",
+      "axis": "バーの長さは、各ノードのPod上限のうち使用中の割合です。満杯のノードにはこれ以上Podをスケジュールできません。"
+    },
+    "firstRun": {
+      "left": "必須の手順があと{{count}}件",
+      "allRequired": "必須の手順は完了しました。残りは任意です。",
+      "next": "次へ"
+    }
   }
 }
