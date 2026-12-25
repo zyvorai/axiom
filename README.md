@@ -10,6 +10,8 @@
 
 </div>
 
+**Operate your cluster from one console that ships as one binary.**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dark-overview.webp">
   <img alt="Axiom overview: a cluster health ring, node, pod, workload and VM tiles, CPU and memory charts and recent changes." src="docs/ux/light-overview.webp">
@@ -44,35 +46,76 @@ A real certificate, OIDC or SAML, and the production checklist are in the
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Applications first** | Deployments, StatefulSets, DaemonSets, CronJobs and Jobs, with start, stop, restart, scale, rollout history and undo. A diff review comes before any Apply. |
-| **Troubleshooting** | A plain-English "why is this pod not running", a health check with suggested fixes, and a Timeline of events, audit entries, alerts and rollouts. |
-| **Day-2 operations** | Exec, logs and evict; cordon and drain; HPA, VPA and KEDA; quotas and PDBs; a Readiness page before upgrades. [Feature tour](docs/FEATURE-TOUR.md) |
-| **Network, storage and VMs** | Services, Ingresses, Gateway API and NetworkPolicy; PVCs, VolumeSnapshots and Velero; KubeVirt lifecycle and snapshots. |
-| **Fleet** | Every cluster's health, latency, nodes, pods, CPU and memory, with one-click switching. |
-| **Ops hub** | Helm, Argo CD and Flux, cost by namespace and workload (invoice reconciliation is experimental), audit with CSV export, RBAC and webhooks. |
-| **One small binary** | A single Go binary with the React console embedded, installed by one Helm chart. No database is required. |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Applications first**
+
+Deployments, StatefulSets, DaemonSets, CronJobs and Jobs, with start, stop, restart, scale, rollout history and undo. A diff review comes before any Apply.
+
+</td>
+<td width="33%" valign="top">
+
+**Troubleshooting**
+
+A plain-English "why is this pod not running", a health check with suggested fixes, and a Timeline of events, audit entries, alerts and rollouts.
+
+</td>
+<td width="33%" valign="top">
+
+**Day-2 operations**
+
+Exec, logs and evict; cordon and drain; HPA, VPA and KEDA; quotas and PDBs; a Readiness page before upgrades. [Feature tour](docs/FEATURE-TOUR.md)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Network, storage and VMs**
+
+Services, Ingresses, Gateway API and NetworkPolicy; PVCs, VolumeSnapshots and Velero; KubeVirt lifecycle and snapshots.
+
+</td>
+<td width="33%" valign="top">
+
+**Fleet**
+
+Every cluster's health, latency, nodes, pods, CPU and memory, with one-click switching.
+
+</td>
+<td width="33%" valign="top">
+
+**Ops hub**
+
+Helm, Argo CD and Flux, cost by namespace and workload (invoice reconciliation is experimental), audit with CSV export, RBAC and webhooks.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**One small binary**
+
+A single Go binary with the React console embedded, installed by one Helm chart. No database is required.
+
+</td>
+</tr>
+</table>
 
 [Every page of the console](docs/customer/PAGE_INDEX.md) &nbsp;·&nbsp; [Screenshots](docs/SCREENSHOTS.md) &nbsp;·&nbsp; [Works with](docs/INTEGRATIONS.md)
 
 ## How it works
 
-```text
-                  Browser  ·  scripts / CI
-                         |  HTTPS  (Basic / OIDC / SAML / LDAP)
-                         v
-        +------------------------------------------+
-        |           zyvor-axiom  (one Go binary)    |
-        |  React UI (embedded)  +  /api/v1  (100+)  |
-        |  auth · roles · audit · multi-cluster     |
-        +--------+-----------------+----------------+
-                 |                 |
-        client-go (in-cluster      |  optional integrations
-        ServiceAccount, or         |  Atlas · PacketWolf · Postgres
-        kubeconfig contexts)       |  OIDC · Slack/webhook · Argo/Flux
-                 v                 v
-          k3s / Kubernetes     your tools
+```mermaid
+flowchart TD
+  U([Browser · scripts / CI]) -- "HTTPS (Basic / OIDC / SAML / LDAP)" --> B
+  subgraph B [zyvor-axiom, one Go binary]
+    UI[Embedded React UI] --> API["/api/v1<br/>auth · roles · audit · multi-cluster"]
+  end
+  API -- "client-go (ServiceAccount or kubeconfig contexts)" --> K[(k3s / Kubernetes)]
+  API -. optional .-> I[Atlas · PacketWolf · Postgres<br/>OIDC · Slack/webhook · Argo/Flux]
 ```
 
 The ServiceAccount gets a per-group RBAC allowlist, never a wildcard. Axiom's own RBAC UI can
