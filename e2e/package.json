@@ -8,6 +8,6 @@
     "test:visual:update": "VISUAL=1 playwright test --project=visual --update-snapshots"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0"
+    "@playwright/test": "^1.66.1"
   }
 }
