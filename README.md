@@ -100,11 +100,14 @@ The production checklist and the lab-mode defaults you must change are in
 | **Operate** | [Backup and restore](docs/BACKUP-RESTORE.md) · [Compliance](docs/COMPLIANCE.md) · [Known limitations](docs/GAPS.md) · [Verification checklist](docs/VERIFICATION.md) |
 | **More** | [Customer guides](docs/customer/README.md) · [Build and test](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [Documentation website](https://zyvorai.github.io/axiom/docs/) |
 
-## License
+## Licence
 
-**Free, with no order** ([Axiom Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. This applies where other text here says a paid order is needed.
+**Free** on up to 3 nodes for your own use, production included.\
+**Free to evaluate** for 60 days on any number of nodes (not for production).\
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-Source-available under the **[Zyvor Production Licence v2.0](LICENSE)**.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
 
-- **Evaluation:** Under the [Free Use Addendum](FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed.
-- **Production use beyond 3 nodes (see the [Free Use Addendum](FREE-USE-ADDENDUM.md)) needs a commercial license** from Zyvor AI Labs Private Limited, INR 19,999 per node per year including 18% GST in India, or USD 202 per node per year excluding tax elsewhere (team and volume: INR 14,999 / USD 151 per node, minimum 10 nodes = INR 149,990 / USD 1,513, by invoice); a 30-day trial key is available for production evaluation: production clusters, customer workloads, SaaS, managed services, OEM and redistribution. See [SUBSCRIPTION-MODEL](docs/SUBSCRIPTION-MODEL.md) or buy or get a quote at [zyvor.dev/buy](https://zyvor.dev/buy?utm_source=github&utm_medium=axiom&utm_campaign=readme_footer#axiom) or contact [sales@zyvor.dev](mailto:sales@zyvor.dev). Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking where a buy page exists; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact [sales@zyvor.dev](mailto:sales@zyvor.dev).
+A 30-day trial key is available from sales@zyvor.dev.
