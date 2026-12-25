@@ -3,33 +3,20 @@
 // brand orange rather than the app's own theme accent (--apple-blue) — this
 // identifies the parent Zyvor brand, not the Axiom product, so it doesn't
 // change with the light/dark theme toggle.
-export default function ZyvorMark({ size = 36, className = "", idPrefix = "zyvor-mark" }) {
-    const grad = `${idPrefix}-bg`;
+export default function ZyvorMark({ size = 36, className = "" }) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 64 64"
+            viewBox="0 0 112 112"
             width={size}
             height={size}
             className={className}
             role="img"
             aria-label="Zyvor"
         >
-            <defs>
-                <linearGradient id={grad} x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stopColor="var(--brand-mark-a)" />
-                    <stop offset="1" stopColor="var(--brand-mark-b)" />
-                </linearGradient>
-            </defs>
-            <rect width="64" height="64" rx="15" fill={`url(#${grad})`} />
-            <path
-                d="M18.5,20.5 45.5,20.5 18.5,43.5 45.5,43.5"
-                fill="none"
-                stroke="var(--on-accent)"
-                strokeWidth="8.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
+            <rect width="112" height="112" rx="25" fill="#0b0f19"/>
+      <path d="M27 29h56v14L47 69h36v14H25V69l36-26H27z" fill="#fff"/>
+      <rect x="77" y="22" width="15" height="15" rx="3" fill="#ff6a1a"/>
         </svg>
     );
 }
