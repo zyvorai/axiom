@@ -4,7 +4,7 @@ Axiom is available under an annual **enterprise subscription** for production us
 
 ## License
 
-Axiom is source-available under the [Zyvor Production Licence v2.0](../LICENSE). Production use needs a commercial license from Zyvor AI Labs Private Limited, which is what the subscription below provides.
+Axiom is source-available under the [Zyvor Production Licence v2.0](../LICENSE). Production use beyond 3 nodes (see the [Free Use Addendum](https://github.com/zyvorai/axiom/blob/main/FREE-USE-ADDENDUM.md)) needs a commercial license from Zyvor AI Labs Private Limited, which is what the subscription below provides.
 
 ## Plans
 
