@@ -1,8 +1,6 @@
-// zyvor.dev's actual brand mark: an orange gradient tile with a white Z
-// stroke, matching the logo used on zyvor.dev itself. Deliberately a fixed
-// brand orange rather than the app's own theme accent (--apple-blue) — this
-// identifies the parent Zyvor brand, not the Axiom product, so it doesn't
-// change with the light/dark theme toggle.
+// The Zyvor logo as used on zyvor.dev: a dark tile with a white Z and an orange
+// dot. It identifies the parent brand, not the Axiom product, so its colours
+// (--zyvor-mark-* in styles/tokens.css) do not follow the light/dark theme.
 export default function ZyvorMark({ size = 36, className = "" }) {
     return (
         <svg
@@ -14,9 +12,9 @@ export default function ZyvorMark({ size = 36, className = "" }) {
             role="img"
             aria-label="Zyvor"
         >
-            <rect width="112" height="112" rx="25" fill="#0b0f19"/>
-      <path d="M27 29h56v14L47 69h36v14H25V69l36-26H27z" fill="#fff"/>
-      <rect x="77" y="22" width="15" height="15" rx="3" fill="#ff6a1a"/>
+            <rect width="112" height="112" rx="25" style={{ fill: 'var(--zyvor-mark-tile)' }}/>
+      <path d="M27 29h56v14L47 69h36v14H25V69l36-26H27z" style={{ fill: 'var(--zyvor-mark-glyph)' }}/>
+      <rect x="77" y="22" width="15" height="15" rx="3" style={{ fill: 'var(--zyvor-mark-dot)' }}/>
         </svg>
     );
 }
