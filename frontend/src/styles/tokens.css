@@ -92,6 +92,10 @@
   /* brand mark (Zyvor orange) — fixed identity colour, same in both themes */
   --brand-mark-a: hsl(28 96% 56%);
   --brand-mark-b: hsl(20 92% 50%);
+  /* Zyvor logo: tile, Z and dot */
+  --zyvor-mark-tile: #0b0f19;
+  --zyvor-mark-glyph: #fff;
+  --zyvor-mark-dot: #ff6a1a;
   --brand: #e85d04;
 
   /* login mesh (axiom-login.css) — night-ops ink / ember / cyan, mask stop */
