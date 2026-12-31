@@ -6,7 +6,7 @@
 |---------|-----|
 | Axiom UI | `https://<host>:30590/` |
 | API health | `curl -k https://<host>:30590/api/v1/health` |
-| Session | `curl -k -u demo:demo https://<host>:30590/api/v1/session` |
+| Session | `curl -k -u <user>:<password> https://<host>:30590/api/v1/session` |
 
 Namespace: `axiom-system`. Cluster deploys are **HTTPS only**.
 
@@ -49,7 +49,8 @@ curl -k https://localhost:5090/api/v1/health
 | `AXIOM_SESSION_SECRET` | Stable sessions across restarts |
 | `AXIOM_TRUSTED_PROXY_HEADER` | Real client IP behind proxies |
 
-Lab login **`demo` / `demo`** when SSO is off.
+When SSO is off, sign in with the username and password in Secret `zyvor-axiom-auth`.
+Only local demo mode uses `demo` / `demo`.
 
 ## Auth model
 

@@ -4,6 +4,10 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- The Helm chart no longer installs with `demo`/`demo`: it generates a password, keeps it across upgrades, replaces an existing `demo` or `Admin@321` password, and `auth.allowDefaultCreds` now defaults to `false`. The plain manifests no longer ship a login Secret, and `scripts/deploy-remote.sh` generates a password instead of using a fixed one. After upgrading, read the password from Secret `zyvor-axiom-auth`.
+
 ### Added
 
 - **Overview story**: a card under the hero that says in one sentence whether the cluster needs attention and lists what to look at first (not-ready nodes, failing pods, pods restarting 5+ times, VMs not running, warning events in the last 24 h), each linking to its page. An empty cluster gets a first-run pointer instead of an all-clear; while pods or nodes load it shows a skeleton, never a premature all-clear.
