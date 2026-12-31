@@ -54,7 +54,7 @@ curl -k https://<any-node-ip>:30590/api/v1/health
 
 ```bash
 # once per cluster
-setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 \
+setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0 \
   --namespace setura-system | kubectl apply -f -
 
 helm install axiom deploy/helm/axiom \

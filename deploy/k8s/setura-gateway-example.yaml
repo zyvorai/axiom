@@ -4,7 +4,7 @@
 # zyvor.dev/setura-gateway, plus the standard Gateway API CRDs.
 #
 # Install Setura (once per cluster; needs the `setura` CLI):
-#   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 \
+#   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0 \
 #     --namespace setura-system | kubectl apply -f -
 #
 # Then apply (edit hostname + certificate Secret first):
