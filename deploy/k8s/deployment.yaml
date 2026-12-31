@@ -3,15 +3,9 @@ kind: Namespace
 metadata:
   name: axiom-system
 ---
-apiVersion: v1
-kind: Secret
-metadata:
-  name: zyvor-axiom-auth
-  namespace: axiom-system
-type: Opaque
-stringData:
-  username: demo
-  password: demo
+# The login Secret is not part of this file. Create it before applying:
+#   kubectl -n axiom-system create secret generic zyvor-axiom-auth \
+#     --from-literal=username=admin --from-literal=password="$(openssl rand -hex 16)"
 ---
 # Default: the published GHCR image. scripts/deploy-remote.sh --build swaps in a locally built zyvor-axiom:<tag>;
 # AXIOM_IMAGE=<ref> overrides the image.
@@ -79,10 +73,6 @@ spec:
                 secretKeyRef:
                   name: zyvor-axiom-auth
                   key: password
-            # Lab default Secret is demo/demo — remove this (and change the Secret)
-            # before any production exposure.
-            - name: AXIOM_ALLOW_DEFAULT_CREDS
-              value: "true"
             # Optional env bootstrap only. Prefer Settings → Integrations in the UX
             # (persisted to ConfigMap/Secret zyvor-axiom-integrations).
             - name: AXIOM_ATLAS_URL

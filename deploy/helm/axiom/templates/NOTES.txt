@@ -26,9 +26,9 @@ a Secret containing a CA-issued certificate instead.
 {{- end }}
 {{- end }}
 
-Sign in with the credentials from `auth.username` / `auth.password`
-(default demo/demo — change these before using anywhere but a throwaway
-evaluation cluster; see docs/QUICKSTART.md).
+Sign in with the credentials in Secret zyvor-axiom-auth:
+  kubectl -n {{ .Values.namespace }} get secret zyvor-axiom-auth -o jsonpath='{.data.username}' | base64 -d; echo
+  kubectl -n {{ .Values.namespace }} get secret zyvor-axiom-auth -o jsonpath='{.data.password}' | base64 -d; echo
 
 Health check:
   curl -k https://<node-ip-or-host>/api/v1/health

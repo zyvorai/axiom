@@ -32,7 +32,7 @@
 #   ATLAS_REPO                 path to the atlas checkout (default: ../atlas next to this repo)
 #   ATLAS_NODE_PORT            default: 30510 (must match ../atlas/deploy/k8s/atlas-gateway.yaml)
 #   AXIOM_USERNAME             default: existing Secret if present, else admin
-#   AXIOM_PASSWORD             default: existing Secret if present, else Admin@321
+#   AXIOM_PASSWORD             default: existing Secret if present, else generated
 #   AXIOM_TLS_MTLS             require|request|off (default require; client CA always minted)
 #
 # Remote deploy is HTTPS-only (self-signed). Plain HTTP is not supported.
@@ -86,12 +86,13 @@ AXIOM_IMAGE_TAG="${AXIOM_IMAGE_TAG:-dev}"
 NODE_PORT="${AXIOM_NODE_PORT:-30590}"
 # Explicit credentials always win; otherwise an existing zyvor-axiom-auth Secret
 # on the target is reused (so a redeploy never resets a rotated password);
-# only a fresh install falls back to admin/Admin@321.
+# a fresh install gets a generated password, and so does an install still on a
+# published one (demo, Admin@321).
 AUTH_EXPLICIT=false
 if [ -n "${AXIOM_USERNAME:-}" ] || [ -n "${AXIOM_PASSWORD:-}" ]; then AUTH_EXPLICIT=true; fi
 AUTH_REUSED=false
 AXIOM_USERNAME="${AXIOM_USERNAME:-admin}"
-AXIOM_PASSWORD="${AXIOM_PASSWORD:-Admin@321}"
+AXIOM_PASSWORD="${AXIOM_PASSWORD:-}"
 AXIOM_TLS_MTLS="${AXIOM_TLS_MTLS:-require}"
 
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -249,10 +250,16 @@ if ! $AUTH_EXPLICIT; then
   if [[ "$_EXISTING" == *:* ]]; then
     _U=$(printf '%s' "${_EXISTING%%:*}" | base64 -d 2>/dev/null || true)
     _P=$(printf '%s' "${_EXISTING#*:}" | base64 -d 2>/dev/null || true)
-    if [ -n "$_U" ] && [ -n "$_P" ]; then
+    if [ -n "$_U" ] && [ -n "$_P" ] && [ "$_P" != "demo" ] && [ "$_P" != "Admin@321" ]; then
       AXIOM_USERNAME="$_U"; AXIOM_PASSWORD="$_P"; AUTH_REUSED=true
+    elif [ -n "$_U" ]; then
+      AXIOM_USERNAME="$_U"; warn "The existing password is a published default; replacing it"
     fi
   fi
+fi
+if [ -z "$AXIOM_PASSWORD" ]; then
+  AXIOM_PASSWORD="$(openssl rand -hex 16)"
+  [ -n "$AXIOM_PASSWORD" ] || error "Could not generate a password (is openssl installed?)"
 fi
 $AUTH_REUSED && info "Secret zyvor-axiom-auth already exists — reusing it (user=${AXIOM_USERNAME}); set AXIOM_USERNAME/AXIOM_PASSWORD to change"
 # secret.yaml is rewritten every run: the apply in step 6 re-applies it, so it

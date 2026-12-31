@@ -29,14 +29,16 @@ resources:
     memory: 512Mi
 
 # Local operator credentials, seeded into Secret zyvor-axiom-auth.
-# CHANGE THESE before installing anywhere but a throwaway evaluation
-# cluster — see docs/QUICKSTART.md and docs/DEPLOYMENT.md#production-hardening-checklist.
+# Left empty, the username is "admin" and a random password is generated on the
+# first install; upgrades reuse what is already in the Secret. An existing
+# password of "demo" or "Admin@321" is replaced on upgrade.
+# `helm template` and GitOps tools that cannot read the cluster would generate a
+# new password on every render, so set auth.password there.
 auth:
-  username: demo
-  password: demo
-  # Non-demo mode refuses demo/demo unless this is true. Keep true only for
-  # throwaway labs; set false (and change username/password) before production.
-  allowDefaultCreds: true
+  username: ""
+  password: ""
+  # Non-demo mode refuses demo/demo unless this is true. Throwaway labs only.
+  allowDefaultCreds: false
   # Signs OIDC/SAML session cookies/tokens. REQUIRED when replicaCount > 1
   # so sessions validate on every replica. Generate with:
   #   openssl rand -base64 32

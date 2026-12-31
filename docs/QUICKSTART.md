@@ -14,10 +14,7 @@ no Go toolchain, no Node, no building from source.
 ## 1. Install
 
 ```bash
-helm install axiom deploy/helm/axiom \
-  --set auth.username=admin \
-  --set auth.password='replace-with-a-strong-password' \
-  --set auth.allowDefaultCreds=false
+helm install axiom deploy/helm/axiom
 ```
 
 This creates namespace `axiom-system` (configurable via `--set namespace=...`;
@@ -25,6 +22,17 @@ pass `--set createNamespace=false` if it already exists),
 Axiom's ServiceAccount and RBAC, a self-signed TLS certificate, and exposes
 the UI on NodePort `30590` by default. Outside demo mode Axiom refuses to start
 on username/password `demo`/`demo` unless `auth.allowDefaultCreds=true` (lab only).
+
+The user is `admin` and the password is generated on first install; upgrades keep
+it. Read it with:
+
+```bash
+kubectl -n axiom-system get secret zyvor-axiom-auth -o jsonpath='{.data.password}' | base64 -d; echo
+```
+
+To choose your own, pass `--set auth.username=... --set auth.password=...`. Set
+`auth.password` if you deploy with `helm template` or a GitOps tool, which would
+otherwise generate a new one on every render.
 
 Watch it come up:
 
@@ -39,7 +47,7 @@ https://<any-node-ip>:30590
 ```
 
 Your browser will warn about the self-signed certificate — accept it once.
-Sign in with the `auth.username` / `auth.password` you set above.
+Sign in as `admin` with the password read above (or the values you set).
 
 Verify from the command line first, if you prefer:
 

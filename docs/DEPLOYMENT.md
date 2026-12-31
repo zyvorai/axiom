@@ -37,7 +37,7 @@ The Deployment expects **HTTPS + mTLS** by default:
 Browsers must import the admin PKCS#12 (`.run/mtls/admin.p12`, password `axiom`) from a remote deploy; API clients use `curl --cert admin.crt --key admin.key`.
 
 ```bash
-# Auth (remote deploy defaults to admin / Admin@321)
+# Auth (the manifests do not ship a login Secret; remote deploy generates one)
 kubectl -n axiom-system create secret generic zyvor-axiom-auth \
   --from-literal=username=admin \
   --from-literal=password='replace-with-strong-secret' \
@@ -81,7 +81,7 @@ Sign-in hardening variables:
 | Variable | Default | Effect |
 | --- | --- | --- |
 | `AXIOM_SESSION_TTL` | `12h` | Lifetime of login sessions (a Go duration such as `8h`; clamped to 1 minute – 30 days). Helm: `auth.sessionTTL`. |
-| `AXIOM_ALLOW_DEFAULT_CREDS` | unset / false | Outside demo mode, Axiom **refuses to start** when username and password are both still `demo`. Set `true` only for sealed labs (Helm: `auth.allowDefaultCreds`, default `true` on the chart so eval installs boot; turn it off after you change `auth.username` / `auth.password`). |
+| `AXIOM_ALLOW_DEFAULT_CREDS` | unset / false | Outside demo mode, Axiom **refuses to start** when username and password are both still `demo`. Set `true` only for sealed labs (Helm: `auth.allowDefaultCreds`, default `false`). |
 | `AXIOM_TOTP_SECRET` | unset | Adds a TOTP second factor to the built-in admin account (`AXIOM_USERNAME`). Base32, at least 16 characters; generate one with `head -c20 /dev/urandom \| base32`. Once set, that account signs in through `POST /api/v1/auth/login` with a code instead of HTTP Basic, which the web UI does automatically; keep the API key (`AXIOM_API_KEY`) for automation. Local accounts enrol themselves from the user menu → **Account security**. Helm: `auth.totpSecret` (kept in Secret `zyvor-axiom-auth`). |
 
 Fleet health probing (clusters registered under Settings → Clusters):
@@ -244,7 +244,7 @@ make deploy-remote H=<ephemeral-ip> U=zyvorai
 | Remote checkout | `~/.deployment/axiom` |
 | Image | `ghcr.io/zyvorai/axiom:<version>` (published; `--build` uses a local `zyvor-axiom:dev` import) |
 | NodePort | `30590` (HTTPS; use `30591` if `30590` is taken) |
-| Lab login | existing `zyvor-axiom-auth` Secret if present, else `demo` / `demo` (shown automatically when SSO is off) |
+| Lab login | existing `zyvor-axiom-auth` Secret if present, else `admin` and a generated password, printed once at the end of the deploy |
 | TLS | Self-signed, reused under `.run/tls/` |
 
 Override with environment variables: `AXIOM_IMAGE_TAG`, `AXIOM_NODE_PORT`, `AXIOM_USERNAME`, `AXIOM_PASSWORD`.
