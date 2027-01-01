@@ -596,8 +596,12 @@ func (s *Server) session(w http.ResponseWriter, r *http.Request) {
 	if id, ok := auth.IdentityFromContext(r.Context()); ok {
 		mfaRequired, mfaEnrolled = s.guard.MFAState(id)
 	}
+	// Set only for namespace-restricted accounts, so the console can scope its
+	// requests to them.
+	id, _ := auth.IdentityFromContext(r.Context())
 	writeJSON(w, http.StatusOK, map[string]any{
-		"user": user, "role": roleLabel, "mode": s.mode, "auth": authMethod,
+		"namespaces": id.Namespaces,
+		"user":       user, "role": roleLabel, "mode": s.mode, "auth": authMethod,
 		"cluster": cluster, "region": platform.ActiveRegion(regions), "regions": regions,
 		"mfa": map[string]bool{"required": mfaRequired, "enrolled": mfaEnrolled},
 	})

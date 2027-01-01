@@ -1,20 +1,22 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "@/lib/api";
+import { api, NAMESPACE_KEY, selectNamespace } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { pickNamespace } from "@/lib/namespaceScope.mjs";
 import { useUrlState } from "@/lib/urlState";
 
-const STORAGE_KEY = "axiom-namespace";
 export const ALL_NAMESPACES = "all";
 
 const NamespaceContext = createContext({
     namespace: ALL_NAMESPACES,
     namespaces: [],
     setNamespace: () => {},
+    restricted: false,
 });
 
 function readStored() {
     try {
-        return localStorage.getItem(STORAGE_KEY) || ALL_NAMESPACES;
+        return localStorage.getItem(NAMESPACE_KEY) || ALL_NAMESPACES;
     } catch {
         return ALL_NAMESPACES;
     }
@@ -28,8 +30,14 @@ function readStored() {
  */
 export function NamespaceProvider({ children }) {
     const navigate = useNavigate();
-    const [namespace, setNs] = useState(readStored);
-    const [namespaces, setNamespaces] = useState([]);
+    const [chosen, setNs] = useState(readStored);
+    const [listed, setNamespaces] = useState([]);
+    // A namespace-restricted account is always on one of its own namespaces.
+    const allowed = useAuth().user?.namespaces;
+    const restricted = !!allowed?.length;
+    const namespace = restricted ? pickNamespace(allowed, chosen) : chosen;
+    const namespaces = useMemo(() => (restricted ? [...allowed].sort() : listed), [restricted, allowed, listed]);
+    if (restricted) selectNamespace(namespace);
 
     useEffect(() => {
         let alive = true;
@@ -49,9 +57,11 @@ export function NamespaceProvider({ children }) {
     const setNamespace = useCallback(
         (next) => {
             const v = next || ALL_NAMESPACES;
+            if (restricted && !allowed.includes(v)) return;
+            if (restricted) selectNamespace(v);
             setNs(v);
             try {
-                localStorage.setItem(STORAGE_KEY, v);
+                localStorage.setItem(NAMESPACE_KEY, v);
             } catch {
                 /* private mode — applies for this session only */
             }
@@ -62,10 +72,10 @@ export function NamespaceProvider({ children }) {
                 navigate({ pathname: window.location.pathname, search: qs ? `?${qs}` : "" }, { replace: true });
             }
         },
-        [navigate]
+        [navigate, restricted, allowed]
     );
 
-    const value = useMemo(() => ({ namespace, namespaces, setNamespace }), [namespace, namespaces, setNamespace]);
+    const value = useMemo(() => ({ namespace, namespaces, setNamespace, restricted }), [namespace, namespaces, setNamespace, restricted]);
     return <NamespaceContext.Provider value={value}>{children}</NamespaceContext.Provider>;
 }
 
@@ -76,7 +86,16 @@ export const useNamespace = () => useContext(NamespaceContext);
  * Returns [namespace, setNamespace, knownNamespaces, globalNamespace]; "all" means every namespace.
  */
 export function useNamespaceFilter() {
-    const { namespace: global, namespaces } = useNamespace();
+    const { namespace: global, namespaces, setNamespace, restricted } = useNamespace();
     const [ns, setNs] = useUrlState("ns", global);
+    // A restricted account has one scope at a time, so that what a page fetches
+    // and what it filters on cannot differ: its filter is the top-bar selector.
+    if (restricted) return [global, setNamespace, namespaces, global];
     return [ns, setNs, namespaces, global];
+}
+
+/** What a create form's namespace field starts as. */
+export function useFormNamespace() {
+    const { namespace, restricted } = useNamespace();
+    return restricted ? namespace : "default";
 }

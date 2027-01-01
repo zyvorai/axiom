@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
-import { useNamespace } from "@/lib/namespace";
+import { useNamespace, useFormNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
@@ -34,8 +34,9 @@ import { EmptyState } from "@/components/Viz";
 const SECRET_TYPES = ["Opaque", "kubernetes.io/tls", "kubernetes.io/dockerconfigjson", "kubernetes.io/basic-auth"];
 
 function CreateSecretDialog({ open, onOpenChange, onCreated }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
-    const [namespace, setNamespace] = useState("default");
+    const [namespace, setNamespace] = useState(formNamespace);
     const [name, setName] = useState("");
     const [type, setType] = useState("Opaque");
     const [pairs, setPairs] = useState([{ key: "", value: "" }]);

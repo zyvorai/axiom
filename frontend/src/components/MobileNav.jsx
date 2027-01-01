@@ -16,7 +16,7 @@ export default function MobileNav({ onClose }) {
     const [openId, setOpenId] = useState(() => sectionForPath(sections.flatMap((s) => s.items.map((i) => ({ ...i, section: s.id }))), pathname));
     const closeRef = useRef(null);
     const { active } = useCluster();
-    const { namespace, namespaces, setNamespace } = useNamespace();
+    const { namespace, namespaces, setNamespace, restricted } = useNamespace();
     const nsOptions = [...new Set([...namespaces, ...(namespace !== ALL_NAMESPACES ? [namespace] : [])])].sort();
 
     const sheetRef = useRef(null);
@@ -125,7 +125,7 @@ export default function MobileNav({ onClose }) {
                         {t("nav:topbar.namespace")}
                     </label>
                     <select id="mnav-namespace-select" className="ns-switch" value={namespace} onChange={(e) => setNamespace(e.target.value)} title={t("nav:topbar.namespaceScope")}>
-                        <option value={ALL_NAMESPACES}>{t("nav:topbar.allNamespaces")}</option>
+                        {!restricted && <option value={ALL_NAMESPACES}>{t("nav:topbar.allNamespaces")}</option>}
                         {nsOptions.map((n) => (
                             <option key={n} value={n}>
                                 {n}

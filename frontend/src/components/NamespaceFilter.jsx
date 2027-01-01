@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useNamespace } from "@/lib/namespace";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // A page's namespace filter. `namespaces` is the list the page knows about (from the global
@@ -6,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 // shared URL that no longer exists still renders instead of an empty trigger.
 export default function NamespaceFilter({ value, onChange, namespaces = [], testId }) {
     const { t } = useTranslation();
+    const { restricted } = useNamespace();
     const options = [...new Set([...namespaces, ...(value && value !== "all" ? [value] : [])])].sort();
     return (
         <Select value={value} onValueChange={onChange}>
@@ -13,7 +15,7 @@ export default function NamespaceFilter({ value, onChange, namespaces = [], test
                 <SelectValue placeholder={t("common:fields.namespace")} />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="all">{t("nav:topbar.allNamespaces")}</SelectItem>
+                {!restricted && <SelectItem value="all">{t("nav:topbar.allNamespaces")}</SelectItem>}
                 {options.map((n) => (
                     <SelectItem key={n} value={n}>
                         {n}

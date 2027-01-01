@@ -20,7 +20,7 @@ export default function TopBar() {
     const { preference, setTheme } = useTheme();
     const themeLabel = t(`nav:theme.${["light", "dark", "system"].includes(preference) ? preference : "dark"}`);
     const { active, clusters } = useCluster();
-    const { namespace, namespaces, setNamespace } = useNamespace();
+    const { namespace, namespaces, setNamespace, restricted } = useNamespace();
     const ThemeIcon = { light: Sun, dark: Moon, system: Monitor }[preference] || Moon;
     // keep the current choice selectable even if it is not (or no longer) in the list
     const nsOptions = [...new Set([...namespaces, ...(namespace !== ALL_NAMESPACES ? [namespace] : [])])].sort();
@@ -83,7 +83,7 @@ export default function TopBar() {
                 onChange={(e) => setNamespace(e.target.value)}
                 title={t("nav:topbar.namespaceScope")}
             >
-                <option value={ALL_NAMESPACES}>{t("nav:topbar.allNamespaces")}</option>
+                {!restricted && <option value={ALL_NAMESPACES}>{t("nav:topbar.allNamespaces")}</option>}
                 {nsOptions.map((n) => (
                     <option key={n} value={n}>
                         {n}

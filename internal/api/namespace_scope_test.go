@@ -235,3 +235,16 @@ func TestAgentRunPlanCannotReachOtherNamespaces(t *testing.T) {
 		}
 	}
 }
+
+// The console reads this to send a restricted account's namespace.
+func TestSessionReportsAccountNamespaces(t *testing.T) {
+	e := newAccelEnv(t)
+	for who, want := range map[string]string{"scoped": "payments", "scopedop": "payments", "viewer": "", "admin": ""} {
+		w := e.do("GET", "/api/v1/session", "", asCost(who))
+		var s struct{ Namespaces []string }
+		decodeInto(t, w, &s)
+		if w.Code != 200 || strings.Join(s.Namespaces, ",") != want {
+			t.Errorf("%s: %d %v want %q", who, w.Code, s.Namespaces, want)
+		}
+	}
+}

@@ -6,6 +6,7 @@ import GlassCard from "@/components/GlassCard";
 import { EmptyState, RingGauge, StatusBar, SummaryCard } from "@/components/Viz";
 import PageHeader from "@/components/PageHeader";
 import SecurityImages from "@/components/SecurityImages";
+import { useNamespace } from "@/lib/namespace";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SECURITY } from "@/constants/testIds";
@@ -253,7 +254,11 @@ export default function Security() {
     const { t } = useTranslation();
     const nsId = useId();
     const [namespaces, setNamespaces] = useState([]);
-    const [ns, setNs] = useState("all");
+    // A restricted account filters by the top-bar scope; there is no "all" for it.
+    const { namespace: scope, setNamespace, restricted } = useNamespace();
+    const [own, setOwn] = useState("all");
+    const ns = restricted ? scope : own;
+    const setNs = restricted ? setNamespace : setOwn;
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
     const [target, setTarget] = useState(null);
@@ -299,7 +304,7 @@ export default function Security() {
                             onChange={(e) => setNs(e.target.value)}
                             className="h-9 rounded-xl border border-input bg-card px-3 text-sm"
                         >
-                            <option value="all">{t("pages:security.allNamespaces")}</option>
+                            {!restricted && <option value="all">{t("pages:security.allNamespaces")}</option>}
                             {namespaces.map((n) => (
                                 <option key={n} value={n}>
                                     {n}

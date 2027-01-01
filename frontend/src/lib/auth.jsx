@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
-import { api, setBasicAuth, clearBasicAuth, restoreBasicAuth } from "@/lib/api";
+import { api, setBasicAuth, clearBasicAuth, restoreBasicAuth, setAccountNamespaces } from "@/lib/api";
 
 const AuthContext = createContext({
     user: null,
@@ -33,6 +33,8 @@ export function AuthProvider({ children }) {
     const loadSession = useCallback(async () => {
         try {
             const { data } = await api.get("/session");
+            // Before setUser: the pages it renders start requesting at once.
+            setAccountNamespaces(data.namespaces);
             setUser({
                 name: data.user,
                 initials: initials(data.user),
@@ -41,9 +43,12 @@ export function AuthProvider({ children }) {
                 mode: data.mode,
                 // {required, enrolled}: set when AXIOM_REQUIRE_MFA covers this account.
                 mfa: data.mfa || null,
+                // Set only for namespace-restricted accounts.
+                namespaces: data.namespaces || [],
             });
             return true;
         } catch {
+            setAccountNamespaces([]);
             setUser(null);
             return false;
         }
@@ -104,6 +109,7 @@ export function AuthProvider({ children }) {
         } catch {
             // best effort — local credentials are already cleared client-side
         }
+        setAccountNamespaces([]);
         setUser(null);
     }, []);
 

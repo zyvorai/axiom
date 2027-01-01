@@ -56,6 +56,7 @@ An account limited to some namespaces is checked on every `?namespace=` value an
 - `GET /accelerators`, `/dra`, `/certificates`, `/security/vulnerabilities`, `/gateway-api`, `/rollouts`, `/cost`, `/persistentvolumes`, `/alertmanager/alerts`, `/alertmanager/silences` and `/haven/admin` require `?namespace=` with one of the account's namespaces and return only that namespace. Cluster-scoped issuers stay in `/certificates`; `/cost` totals only that namespace and omits idle and unallocated cost.
 - `/namespaces` lists only the account's namespaces; `/haven/identity` and `/changes` are narrowed the same way; `/upgrade-risk` is `403`.
 - A `namespace` (or `target.namespace`, or `includedNamespaces`) in a request body must be one of the account's namespaces. Approving an agent run requires the same of every action in its plan, and node actions are refused.
+- `GET /session` reports `namespaces` for these accounts (otherwise `null`). The console uses it to name a namespace on its requests and hides "All namespaces".
 - Velero schedules and restores are `403`, because they are not confined to one namespace. A Velero backup must name its `includedNamespaces`.
 
 ## Authentication
