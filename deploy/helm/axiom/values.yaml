@@ -211,3 +211,53 @@ securityContext:
   readOnlyRootFilesystem: true
   capabilities:
     drop: ["ALL"]
+
+# Optional NVIDIA NIM (a self-hosted LLM) next to Axiom, for "Explain with AI" and
+# "Ask your data". Off by default. NOT RUN on a GPU or against a real NIM image.
+# There is no default model: choose one and accept its licence yourself. Create the
+# Secrets first; keys never go in values. See docs/DEPLOYMENT.md "NVIDIA NIM".
+# Needs an Axiom image that reads AXIOM_AI_CA_FILE. Enabling NIM does not turn the
+# assistant on: an admin still does that under Settings -> AI assistant.
+nim:
+  enabled: false
+  image:
+    repository: ""   # required, e.g. nvcr.io/nim/<org>/<model>
+    tag: ""          # required
+    pullPolicy: IfNotPresent
+  # Names of existing kubernetes.io/dockerconfigjson Secrets for nvcr.io.
+  imagePullSecrets: []   # e.g. [{name: ngc-pull}]
+  # Existing Secret holding the NGC API key. Required.
+  ngcApiKeySecret:
+    name: ""
+    key: NGC_API_KEY
+  # Existing kubernetes.io/tls Secret for the NIM server. Required: Axiom reaches NIM
+  # only over verified HTTPS. The certificate must name
+  # zyvor-axiom-nim.<namespace>.svc, and the Secret must also hold the issuing CA
+  # under caKey. Only that CA key is mounted into the Axiom pod.
+  tls:
+    existingSecret: ""
+    caKey: ca.crt
+  # Optional NIM_SERVED_MODEL_NAME: the model name to enter in Axiom.
+  servedModelName: ""
+  gpus: 1               # nvidia.com/gpu per pod
+  resources: {}         # CPU / memory requests and limits; the GPU limit comes from gpus
+  sharedMemorySize: 8Gi # /dev/shm, held in RAM
+  persistence:
+    existingClaim: ""   # use your own PVC for the model cache
+    size: 100Gi         # check the model's needs
+    storageClass: ""    # empty: the cluster default
+  # How long the first start (model download and load) may take: failureThreshold x 30s.
+  startupFailureThreshold: 120
+  nodeSelector:
+    nvidia.com/gpu.present: "true"   # set by the GPU Operator
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
+  runtimeClassName: ""  # e.g. nvidia, if your cluster needs it
+  # Extra NIM environment variables.
+  env: []
+  # NIM has no login of its own: only Axiom pods may connect. Needs a CNI that
+  # enforces NetworkPolicy.
+  networkPolicy:
+    enabled: true

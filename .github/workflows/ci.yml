@@ -65,6 +65,7 @@ jobs:
           helm lint deploy/helm/axiom
           helm template axiom deploy/helm/axiom > /tmp/axiom-chart-rendered.yaml
           helm template axiom deploy/helm/axiom --set expose.type=Ingress --set expose.ingress.host=axiom.example.com >> /tmp/axiom-chart-rendered.yaml
+          helm template axiom deploy/helm/axiom --set nim.enabled=true --set nim.image.repository=nvcr.io/nim/example/model --set nim.image.tag=0 --set nim.ngcApiKeySecret.name=ngc --set nim.tls.existingSecret=nim-tls >> /tmp/axiom-chart-rendered.yaml
           python3 -c "import yaml; list(yaml.safe_load_all(open('/tmp/axiom-chart-rendered.yaml')))"
 
       # Vulnerability scanning: visible, not yet a merge gate — see SECURITY.md.

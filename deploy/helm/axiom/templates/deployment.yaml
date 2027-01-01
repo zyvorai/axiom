@@ -218,6 +218,11 @@ spec:
               value: /etc/axiom/pod-proxy-tls/tls.key
             {{- end }}
             {{- end }}
+            {{- if (.Values.nim | default dict).enabled }}
+            # Extra CA for the AI assistant's connections only (the in-chart NIM).
+            - name: AXIOM_AI_CA_FILE
+              value: /etc/axiom/ai-ca/ca.crt
+            {{- end }}
             - name: POD_NAMESPACE
               valueFrom:
                 fieldRef:
@@ -237,6 +242,11 @@ spec:
             {{- if and .Values.podProxy.addr .Values.podProxy.tlsSecret }}
             - name: pod-proxy-tls
               mountPath: /etc/axiom/pod-proxy-tls
+              readOnly: true
+            {{- end }}
+            {{- if (.Values.nim | default dict).enabled }}
+            - name: ai-ca
+              mountPath: /etc/axiom/ai-ca
               readOnly: true
             {{- end }}
           readinessProbe:
@@ -263,6 +273,14 @@ spec:
         - name: pod-proxy-tls
           secret:
             secretName: {{ .Values.podProxy.tlsSecret | quote }}
+        {{- end }}
+        {{- if (.Values.nim | default dict).enabled }}
+        - name: ai-ca
+          secret:
+            secretName: {{ required "nim.tls.existingSecret is required when nim.enabled" .Values.nim.tls.existingSecret | quote }}
+            items:
+              - key: {{ .Values.nim.tls.caKey | quote }}
+                path: ca.crt
         {{- end }}
 ---
 apiVersion: v1

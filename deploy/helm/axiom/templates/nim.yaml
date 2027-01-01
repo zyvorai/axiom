@@ -1,0 +1,184 @@
+{{- $nim := .Values.nim | default dict }}
+{{- if $nim.enabled }}
+{{- $repo := required "nim.image.repository is required when nim.enabled (there is no default model)" $nim.image.repository }}
+{{- $tag := required "nim.image.tag is required when nim.enabled" $nim.image.tag }}
+{{- $ngc := required "nim.ngcApiKeySecret.name is required when nim.enabled (an existing Secret with your NGC API key)" $nim.ngcApiKeySecret.name }}
+{{- $tls := required "nim.tls.existingSecret is required when nim.enabled (Axiom reaches NIM only over verified HTTPS)" $nim.tls.existingSecret }}
+{{- if not $nim.persistence.existingClaim }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: zyvor-axiom-nim-cache
+  namespace: {{ .Values.namespace }}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  {{- with $nim.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $nim.persistence.size | quote }}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zyvor-axiom-nim
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  # The old pod must release its GPU and cache volume before the new one starts.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: zyvor-axiom-nim
+  template:
+    metadata:
+      labels:
+        app: zyvor-axiom-nim
+    spec:
+      automountServiceAccountToken: false
+      # Keeps Kubernetes from adding variables named after Services in the namespace.
+      enableServiceLinks: false
+      {{- with $nim.runtimeClassName }}
+      runtimeClassName: {{ . | quote }}
+      {{- end }}
+      {{- with $nim.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $nim.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $nim.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      # NIM images run as UID 1000.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nim
+          image: {{ printf "%s:%v" $repo $tag | quote }}
+          imagePullPolicy: {{ $nim.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: https
+              containerPort: 8000
+          env:
+            - name: NGC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $ngc | quote }}
+                  key: {{ $nim.ngcApiKeySecret.key | quote }}
+            - name: NIM_SERVER_PORT
+              value: "8000"
+            - name: NIM_CACHE_PATH
+              value: /opt/nim/.cache
+            - name: HF_HOME
+              value: /opt/nim/.cache/huggingface/hub
+            - name: NIM_SSL_MODE
+              value: TLS
+            - name: NIM_SSL_CERTS_PATH
+              value: /etc/nim/tls/tls.crt
+            - name: NIM_SSL_KEY_PATH
+              value: /etc/nim/tls/tls.key
+            {{- with $nim.servedModelName }}
+            - name: NIM_SERVED_MODEL_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with $nim.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - name: cache
+              mountPath: /opt/nim/.cache
+            - name: shm
+              mountPath: /dev/shm
+            - name: tls
+              mountPath: /etc/nim/tls
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /v1/health/ready
+              port: https
+              scheme: HTTPS
+            periodSeconds: 30
+            failureThreshold: {{ $nim.startupFailureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: /v1/health/ready
+              port: https
+              scheme: HTTPS
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /v1/health/live
+              port: https
+              scheme: HTTPS
+            periodSeconds: 20
+          resources:
+            {{- $res := deepCopy ($nim.resources | default dict) }}
+            {{- $_ := set $res "limits" (merge (dict "nvidia.com/gpu" (int $nim.gpus)) ($res.limits | default dict)) }}
+            {{- toYaml $res | nindent 12 }}
+      volumes:
+        - name: cache
+          persistentVolumeClaim:
+            claimName: {{ $nim.persistence.existingClaim | default "zyvor-axiom-nim-cache" | quote }}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ $nim.sharedMemorySize | quote }}
+        - name: tls
+          secret:
+            secretName: {{ $tls | quote }}
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zyvor-axiom-nim
+  namespace: {{ .Values.namespace }}
+spec:
+  selector:
+    app: zyvor-axiom-nim
+  ports:
+    - name: https
+      port: 8000
+      targetPort: https
+{{- if $nim.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zyvor-axiom-nim
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app: zyvor-axiom-nim
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "axiom.selectorLabels" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8000
+{{- end }}
+{{- end }}
