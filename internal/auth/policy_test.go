@@ -112,7 +112,8 @@ func TestGuardPolicy(t *testing.T) {
 		{"restricted viewer rightsizing apply", "rviewer", "POST", "/api/v1/cost/rightsizing/apply", 403},
 		{"restricted operator rightsizing apply", "roper", "POST", "/api/v1/cost/rightsizing/apply", 403},
 		{"admin rightsizing apply", "demo", "POST", "/api/v1/cost/rightsizing/apply", 204},
-		{"restricted viewer cost estimate unchanged", "rviewer", "GET", "/api/v1/cost", 204},
+		{"restricted viewer cost estimate needs a namespace", "rviewer", "GET", "/api/v1/cost", 403},
+		{"restricted viewer cost estimate, own namespace", "rviewer", "GET", "/api/v1/cost?namespace=team-a", 204},
 		// Actual-bill reconciliation: a cluster-wide cost read like budgets;
 		// configuring and testing it is an admin-only integration.
 		{"viewer cost invoice", "viewer", "GET", "/api/v1/cost/invoice", 204},

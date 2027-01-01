@@ -13,6 +13,10 @@ func (s *Server) veleroRestores(w http.ResponseWriter, r *http.Request) {
 
 // previewVeleroRestore computes what a restore would do without creating it.
 func (s *Server) previewVeleroRestore(w http.ResponseWriter, r *http.Request) {
+	// A restore can write cluster-scoped objects and any namespace in the backup.
+	if denyRestricted(w, r) {
+		return
+	}
 	var req platform.VeleroRestoreRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
@@ -25,6 +29,10 @@ func (s *Server) previewVeleroRestore(w http.ResponseWriter, r *http.Request) {
 // createVeleroRestore re-plans the restore and requires confirm=<name>
 // server-side, so the typed confirmation never depends on the UI alone.
 func (s *Server) createVeleroRestore(w http.ResponseWriter, r *http.Request) {
+	// A restore can write cluster-scoped objects and any namespace in the backup.
+	if denyRestricted(w, r) {
+		return
+	}
 	var req platform.VeleroRestoreRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)

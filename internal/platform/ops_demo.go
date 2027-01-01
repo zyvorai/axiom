@@ -346,9 +346,11 @@ func (d *DemoProvider) ListAlerts(ctx context.Context, ns string) (AlertsRespons
 		}
 		rules = filtered
 	}
-	return AlertsResponse{Warnings: warnings, Rules: rules, Alertmanagers: []AlertmanagerSummary{
+	managers := []AlertmanagerSummary{
 		{Namespace: "monitoring", Name: "kube-prometheus-alertmanager", Version: "v0.27.0", Replicas: 1, Ready: true, Age: "22d"},
-	}}, nil
+	}
+	managers = filterNS(ns, managers, func(a AlertmanagerSummary) string { return a.Namespace })
+	return AlertsResponse{Warnings: warnings, Rules: rules, Alertmanagers: managers}, nil
 }
 
 var (
@@ -1036,7 +1038,7 @@ func (d *DemoProvider) ListCRDInstances(ctx context.Context, group, version, plu
 		}
 		out = append(out, inst)
 	}
-	return out, nil
+	return filterNS(ns, out, func(m map[string]any) string { return m["namespace"].(string) }), nil
 }
 
 func (d *DemoProvider) GetCRDInstance(ctx context.Context, group, version, plural, ns, name string) (map[string]any, error) {

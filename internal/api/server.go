@@ -616,6 +616,10 @@ func (s *Server) launch(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.Launch(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -783,6 +787,9 @@ func (s *Server) drain(w http.ResponseWriter, r *http.Request) {
 	respondAction(w, err)
 }
 func (s *Server) nodeMetrics(w http.ResponseWriter, r *http.Request) {
+	if !plainSegments(w, r.PathValue("name")) {
+		return
+	}
 	v, err := s.provider.GetNodeMetrics(r.Context(), r.PathValue("name"))
 	respond(w, v, err)
 }
@@ -820,6 +827,15 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) namespaces(w http.ResponseWriter, r *http.Request) {
 	v, err := s.provider.ListNamespaces(r.Context())
+	if err == nil && namespaceRestricted(r) {
+		own := []platform.Namespace{}
+		for _, n := range v {
+			if auth.NamespaceAllowed(r.Context(), n.Name) {
+				own = append(own, n)
+			}
+		}
+		v = own
+	}
 	respond(w, v, err)
 }
 

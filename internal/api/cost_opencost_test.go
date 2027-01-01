@@ -30,8 +30,8 @@ func TestCostEndpointSourceAndWindow(t *testing.T) {
 	if est.Source != "estimate" || est.Window != "7d" || est.TotalMonthlyUSD != 720 {
 		t.Fatalf("estimate 7d %+v", est)
 	}
-	// GET /cost stays readable by namespace-restricted accounts, as before.
-	if w := e.do("GET", "/api/v1/cost", "", asCost("scoped")); w.Code != 200 {
+	// Namespace-restricted accounts read their own namespaces' cost.
+	if w := e.do("GET", "/api/v1/cost?namespace=payments", "", asCost("scoped")); w.Code != 200 {
 		t.Fatalf("scoped: %d", w.Code)
 	}
 

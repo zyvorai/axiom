@@ -27,16 +27,16 @@ export default function Storage() {
 
     useEffect(() => {
         let alive = true;
-        const load = () => api.get("/volumes").then((r) => alive && setVolumes(r.data));
+        const load = () => api.get("/volumes", { params: { namespace: ns } }).then((r) => alive && setVolumes(r.data));
         load();
         api.get("/storageclasses").then((r) => alive && setStorageClasses(r.data || [])).catch(() => alive && setStorageClasses([]));
-        api.get("/persistentvolumes").then((r) => alive && setPersistentVolumes(r.data || [])).catch(() => alive && setPersistentVolumes([]));
+        api.get("/persistentvolumes", { params: { namespace: ns } }).then((r) => alive && setPersistentVolumes(r.data || [])).catch(() => alive && setPersistentVolumes([]));
         const timer = setInterval(load, 10000);
         return () => {
             alive = false;
             clearInterval(timer);
         };
-    }, []);
+    }, [ns]);
 
     const classes = useMemo(() => {
         if (!volumes) return [];

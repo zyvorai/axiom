@@ -482,7 +482,7 @@ func (d *DemoProvider) RemoveTaint(ctx context.Context, name, key, effect string
 func (d *DemoProvider) ListEvents(ctx context.Context, ns string) ([]Event, error) {
 	now := time.Now()
 	out := []Event{{Namespace: "payments", Type: "Normal", Reason: "ScalingReplicaSet", Object: "Deployment/payments-api", Message: "Scaled up replica set payments-api to 12", Count: 1, Time: now.Add(-8 * time.Minute)}, {Namespace: "observability", Type: "Warning", Reason: "BackOff", Object: "Pod/otel-collector-69d8", Message: "Back-off restarting failed container collector", Count: 4, Time: now.Add(-3 * time.Minute)}}
-	return append(out, demoEventHistory(now)...), nil
+	return filterNS(ns, append(out, demoEventHistory(now)...), func(e Event) string { return e.Namespace }), nil
 }
 
 // demoEventHistory is a fixed list of older events (offsets from now, not random) so the

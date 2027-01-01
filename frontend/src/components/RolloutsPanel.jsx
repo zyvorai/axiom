@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Rocket } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
+import { useNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import StatusBadge from "@/components/StatusBadge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,12 +15,13 @@ const P = "pages:rollouts";
 /** Read-only Argo Rollouts and Flagger Canaries (progressive delivery). */
 export default function RolloutsPanel() {
     const { t } = useTranslation();
+    const { namespace: ns } = useNamespace();
     const [state, setState] = useState({ data: null, error: "" });
     useEffect(() => {
         let alive = true;
         const tick = () =>
             api
-                .get("/rollouts")
+                .get("/rollouts", { params: { namespace: ns } })
                 .then((r) => alive && setState({ data: r.data, error: "" }))
                 .catch((e) => alive && setState({ data: null, error: e?.response?.data?.error || e?.message || "" }));
         tick();
@@ -28,7 +30,7 @@ export default function RolloutsPanel() {
             alive = false;
             clearInterval(timer);
         };
-    }, []);
+    }, [ns]);
     const { data, error } = state;
     if (error) return <div className="notice danger" role="alert">{error}</div>;
     if (!data) return <Skeleton className="h-32 rounded-2xl bg-muted" />;
