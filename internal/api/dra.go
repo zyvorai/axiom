@@ -8,5 +8,5 @@ import (
 
 func (s *Server) listDRA(w http.ResponseWriter, r *http.Request) {
 	v, err := platform.ListDRA(r.Context(), s.provider)
-	respond(w, v, err)
+	respond(w, v.ForNamespace(r.URL.Query().Get("namespace")), err)
 }

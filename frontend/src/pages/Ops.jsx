@@ -1269,11 +1269,12 @@ function CostTab() {
 function DRABrowser() {
     const { t } = useTranslation();
     const [inv, setInv] = useState(null);
+    const { namespace: ns } = useNamespace();
     useEffect(() => {
         let alive = true;
-        api.get("/dra").then((r) => alive && setInv(r.data)).catch(() => alive && setInv(null));
+        api.get("/dra", { params: { namespace: ns } }).then((r) => alive && setInv(r.data)).catch(() => alive && setInv(null));
         return () => { alive = false; };
-    }, []);
+    }, [ns]);
     if (!inv?.available && !(inv?.objects || []).length) return null;
     return (
         <div className="card p-0">
@@ -1311,12 +1312,13 @@ function AcceleratorsTab() {
     const { t } = useTranslation();
     const [rep, setRep] = useState(null);
     const [applyBusy, setApplyBusy] = useState(null);
+    const { namespace: ns } = useNamespace();
 
     useEffect(() => {
         let alive = true;
         const load = () =>
             api
-                .get("/accelerators")
+                .get("/accelerators", { params: { namespace: ns } })
                 .then((r) => alive && setRep(r.data))
                 .catch(() => alive && setRep({ status: "missing", summary: t("pages:ops.accelerators.loadFailed"), nodes: [], pods: [], operator: {} }));
         load();
@@ -1325,7 +1327,7 @@ function AcceleratorsTab() {
             alive = false;
             clearInterval(timer);
         };
-    }, [t]);
+    }, [t, ns]);
 
     const applyGPU = async (w, dryRun) => {
         const key = `${w.namespace}/${w.name}:${dryRun ? "dry" : "apply"}`;
@@ -1344,7 +1346,7 @@ function AcceleratorsTab() {
                     : t("toasts:ops.accelerators.applied", { from: data.from, to: data.to, defaultValue: `GPU request ${data.from} → ${data.to}` }),
             );
             if (!dryRun) {
-                const r = await api.get("/accelerators");
+                const r = await api.get("/accelerators", { params: { namespace: ns } });
                 setRep(r.data);
             }
         } catch (e) {

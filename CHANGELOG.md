@@ -7,6 +7,7 @@ All notable changes to Zyvor Axiom are documented here.
 ### Security
 
 - The Helm chart no longer installs with `demo`/`demo`: it generates a password, keeps it across upgrades, replaces an existing `demo` or `Admin@321` password, and `auth.allowDefaultCreds` now defaults to `false`. The plain manifests no longer ship a login Secret, and `scripts/deploy-remote.sh` generates a password instead of using a fixed one. After upgrading, read the password from Secret `zyvor-axiom-auth`.
+- `GET /api/v1/accelerators` and `GET /api/v1/dra` returned GPU pods, GPU quotas and ResourceClaims of every namespace to namespace-restricted accounts. Both now require `?namespace=` with one of the account's namespaces and return only that namespace's objects.
 
 ### Added
 

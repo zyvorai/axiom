@@ -163,6 +163,9 @@ func namespacesOfRequest(r *http.Request) ([]string, bool) {
 		return nil, false // the handler checks the body's namespace (policy_autoscaling.go)
 	}
 	prefix, ok := matchNamespacedPrefix(r.URL.Path)
+	if !ok && isQueryNamespacedPath(r.URL.Path) {
+		prefix, ok = r.URL.Path, true
+	}
 	if !ok {
 		return nil, false
 	}
