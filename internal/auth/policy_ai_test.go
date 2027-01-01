@@ -20,6 +20,13 @@ func TestGuardPolicyAI(t *testing.T) {
 		{"operator explain", "oper", "POST", "/api/v1/ai/explain?namespace=team-a", 204},
 		{"admin explain", "demo", "POST", "/api/v1/ai/explain?namespace=team-a", 204},
 		// ...but a viewer still cannot reach any other write.
+		{"viewer ask cluster", "viewer", "POST", "/api/v1/ai/ask", 204},
+		{"restricted viewer ask own ns", "rviewer", "POST", "/api/v1/ai/ask?namespace=team-a", 204},
+		{"restricted viewer ask other ns", "rviewer", "POST", "/api/v1/ai/ask?namespace=team-b", 403},
+		{"restricted viewer ask cluster", "rviewer", "POST", "/api/v1/ai/ask", 403},
+		{"restricted viewer ask all", "rviewer", "POST", "/api/v1/ai/ask?namespace=all", 403},
+		{"restricted viewer ask mixed ns", "rviewer", "POST", "/api/v1/ai/ask?namespace=team-a&namespace=team-b", 403},
+		{"restricted operator ask cluster", "roper", "POST", "/api/v1/ai/ask", 403},
 		{"viewer other ai POST denied", "viewer", "POST", "/api/v1/ai/other", 403},
 		{"viewer put integrations denied", "viewer", "PUT", "/api/v1/integrations", 403},
 		// Status is readable by everyone signed in and carries no cluster data.

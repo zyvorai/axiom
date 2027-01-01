@@ -308,12 +308,22 @@ What is sent, per click (after you review the redacted payload in the side drawe
 
 What is never read or sent: Secret or ConfigMap data, environment variable values, pod IPs, labels and annotations. Before sending, a redactor also removes bearer tokens, JWTs, well-known API-key formats, PEM blocks, kubeconfig text, URL credentials, `password=`/`token:`-style assignments, env-dump lines and base64-looking blobs. With "mask IP addresses and hostnames" on (the default) IPs and DNS names are replaced too. Redaction is pattern based and best effort: log lines can still contain business data, so review the preview, and point the assistant at a model you trust with that data.
 
+**Ask your data.** The top-bar button (shown only while the assistant is enabled) takes a free-form question and follows the namespace selector. It sends, after the same preview step, a snapshot of:
+
+- cluster totals (cluster-wide questions only);
+- GPU data: operator, device-plugin and DCGM exporter detection, GPU nodes (product, driver, sharing, MIG), GPU pods with scheduling issues, GPU quotas, rightsizing hints, DRA counts, and the DCGM readings the console already queries from Prometheus (utilisation, framebuffer, temperature, power, XID). These readings are cluster-wide aggregates, not per GPU;
+- inventory: nodes, workloads, pods that are not Running or have restarted, Warning events, virtual machines and volumes.
+
+It reads no logs, Secrets, ConfigMaps, environment values, labels or annotations. With a namespace selected, other namespaces' objects are left out; nodes and GPU metrics stay cluster-wide, as on the Nodes and accelerator views. Lists are capped (40 rows each, 24 KiB in total) and the model is told when one was cut, so large clusters are only partly visible to it. The model cannot choose what is read.
+
+**NVIDIA NIM or a local model.** Choose `openai-compatible` and set the base URL of your endpoint including `/v1` (the console appends `/chat/completions`), plus the model name it serves and a key if it needs one. Self-hosted NIM and vLLM expose this API, and Ollama can be used through its own provider. Axiom's tests use a mock endpoint; this has not been tested against a real NIM deployment or on GPU hardware.
+
 Controls and guarantees:
 
-- Disabled means the buttons are hidden and `/api/v1/ai/explain` returns `409`.
+- Disabled means the buttons are hidden and `/api/v1/ai/explain` and `/api/v1/ai/ask` return `409`.
 - Read only: the model returns text; there are no tool calls and nothing is ever applied to the cluster.
 - Scoped to the caller: only the namespace in the request (authorized like every other namespaced route) is read; namespace-restricted accounts cannot ask about other namespaces.
-- Each send is audited as `ai.explain` with the target only (never the prompt or answer) and is rate limited per user.
+- Each send is audited as `ai.explain` with the target only (`ai.ask` with the scope only) (never the prompt or answer) and is rate limited per user.
 - The API key lives only in the `zyvor-axiom-integrations` Secret and is never returned by the API.
 - Outbound traffic: TLS verification stays on, redirects to a different host are refused, request bodies are capped at 64 KiB and responses at 1 MiB, timeouts are 60 s (10 s for the connection test). Only `http`/`https` base URLs are accepted. The base URL is chosen by an admin and is therefore a deliberate egress destination (including internal addresses such as a local Ollama); restrict who is admin and use an egress NetworkPolicy if you need to pin it.
 - Demo mode returns canned answers and contacts no model.

@@ -8,6 +8,7 @@ import { useCluster } from "@/lib/cluster";
 import { nextPreference, useTheme } from "@/lib/theme";
 import { ALL_NAMESPACES, useNamespace } from "@/lib/namespace";
 import NotificationInbox from "@/components/NotificationInbox";
+import { AskAiButton } from "@/components/AiAssistantDrawer";
 import UserMenu from "@/components/UserMenu";
 import AxiomMark from "@/components/AxiomMark";
 import SectionNav from "@/components/SectionNav";
@@ -111,6 +112,8 @@ export default function TopBar() {
                     <Zap size={14} />
                     {t("nav:topbar.connect")}
                 </button>
+
+                <AskAiButton />
 
                 <NotificationInbox />
 

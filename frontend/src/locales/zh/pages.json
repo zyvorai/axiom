@@ -93,7 +93,7 @@
     "title": "AI 助手",
     "pillEnabled": "已启用",
     "pillOff": "关闭",
-    "lead": "可选功能：在 Pod 和 Warning 事件上提供“用 AI 解释”，使用您自己的模型端点。默认关闭。每次请求都会将经过脱敏的快照（事件、容器状态、简短的日志尾部；绝不包含 Secret 或 ConfigMap 的值及环境变量值）发送到下方端点，并以 <mono>ai.explain</mono> 记入审计（仅记录目标）。Base URL 是由管理员选择的出站目标。",
+    "lead": "可选功能：在 Pod 和 Warning 事件上提供“用 AI 解释”，使用您自己的模型端点。默认关闭。每次请求都会将经过脱敏的快照（事件、容器状态、简短的日志尾部；绝不包含 Secret 或 ConfigMap 的值及环境变量值）发送到下方端点，并以 <mono>ai.explain</mono> 记入审计（仅记录目标）。Base URL 是由管理员选择的出站目标。同一设置还会启用“向数据提问”，它会将经过脱敏的资产清单和 GPU 数据快照连同您的问题一起发送（审计记录为 <mono>ai.ask</mono>）。",
     "enable": "启用 AI 助手",
     "enableHint": "关闭时，相关按钮将被隐藏，API 会拒绝请求。",
     "provider": "提供商",
@@ -129,7 +129,13 @@
     "previewAria": "将要发送的脱敏负载",
     "asking": "正在询问…",
     "send": "发送并解释",
-    "answer": "回答（纯文本，由 AI 模型生成，可能有误）"
+    "answer": "回答（纯文本，由 AI 模型生成，可能有误）",
+    "askTitle": "向数据提问",
+    "askQuestion": "您的问题",
+    "askPlaceholder": "例如：哪些 Pod 正在等待 GPU？",
+    "askSend": "提问",
+    "askScopeCluster": "整个集群的资产清单和 GPU 数据",
+    "askScopeNamespace": "命名空间 {{namespace}} 的资产清单和 GPU 数据（节点和 GPU 指标为整个集群范围）"
   },
   "configMaps": {
     "title": "ConfigMap",

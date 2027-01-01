@@ -93,7 +93,7 @@
     "title": "Asistente de IA",
     "pillEnabled": "activado",
     "pillOff": "desactivado",
-    "lead": "Función opcional «Explicar con IA» en pods y eventos Warning, con su propio endpoint de modelo. Desactivada de forma predeterminada. Cada solicitud envía una instantánea depurada (eventos, estado de los contenedores, un breve extracto del log; nunca valores de Secrets, ConfigMaps ni variables de entorno) al endpoint indicado abajo y se audita como <mono>ai.explain</mono> (solo el destino). La URL base es un destino saliente elegido por un administrador.",
+    "lead": "Función opcional «Explicar con IA» en pods y eventos Warning, con su propio endpoint de modelo. Desactivada de forma predeterminada. Cada solicitud envía una instantánea depurada (eventos, estado de los contenedores, un breve extracto del log; nunca valores de Secrets, ConfigMaps ni variables de entorno) al endpoint indicado abajo y se audita como <mono>ai.explain</mono> (solo el destino). La URL base es un destino saliente elegido por un administrador. El mismo ajuste activa «Pregunte a sus datos», que envía con su pregunta una instantánea depurada de los datos de inventario y GPU (auditada como <mono>ai.ask</mono>).",
     "enable": "Activar el asistente de IA",
     "enableHint": "Si está desactivado, los botones se ocultan y la API rechaza las solicitudes.",
     "provider": "Proveedor",
@@ -129,7 +129,13 @@
     "previewAria": "Carga depurada que se enviará",
     "asking": "Consultando…",
     "send": "Enviar y explicar",
-    "answer": "Respuesta (texto sin formato, generada por un modelo de IA, puede ser incorrecta)"
+    "answer": "Respuesta (texto sin formato, generada por un modelo de IA, puede ser incorrecta)",
+    "askTitle": "Pregunte a sus datos",
+    "askQuestion": "Su pregunta",
+    "askPlaceholder": "p. ej. ¿Qué pods están esperando una GPU?",
+    "askSend": "Preguntar",
+    "askScopeCluster": "Datos de inventario y GPU de todo el clúster",
+    "askScopeNamespace": "Datos de inventario y GPU del namespace {{namespace}} (los nodos y las métricas de GPU abarcan todo el clúster)"
   },
   "configMaps": {
     "title": "ConfigMaps",

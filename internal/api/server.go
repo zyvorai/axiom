@@ -127,7 +127,7 @@ type Server struct {
 	revocations      *auth.Revocations // revoked sessions (logout, sign out everywhere)
 	envTOTP          *auth.EnvTOTP     // second factor for the env account, or nil
 	guard            auth.Guard        // used to re-verify a password for account-security actions
-	aiRL             aiRateLimiter     // per-user limiter for /ai/explain (zero value ready)
+	aiRL             aiRateLimiter     // per-user limiter for /ai/explain and /ai/ask (zero value ready)
 	loginIPLimiter   *auth.RateLimiter
 	loginAcctLimiter *auth.RateLimiter
 
@@ -423,6 +423,7 @@ func NewWithUsers(provider platform.Provider, mode, username, password, allowOri
 	mux.HandleFunc("POST /api/v1/integrations/billing/test", s.testBilling)
 	mux.HandleFunc("GET /api/v1/ai/status", s.aiStatus)
 	mux.HandleFunc("POST /api/v1/ai/explain", s.aiExplain)
+	mux.HandleFunc("POST /api/v1/ai/ask", s.aiAsk)
 	mux.HandleFunc("GET /api/v1/users", s.listUsers)
 	mux.HandleFunc("POST /api/v1/users", s.createUser)
 	mux.HandleFunc("PATCH /api/v1/users/{username}", s.updateUser)

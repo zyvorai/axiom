@@ -622,13 +622,21 @@ func (a *AIAssistant) Prepare(ctx context.Context, req AIExplainRequest) (AIPayl
 	}
 
 	red := NewRedactor(a.Cfg.Redact)
-	var b strings.Builder
-	truncated := false
+	var head strings.Builder
 	if q := strings.TrimSpace(req.Question); q != "" {
-		b.WriteString("User question: " + red.Redact(q) + "\n\n")
+		head.WriteString("User question: " + red.Redact(q) + "\n\n")
 	}
-	b.WriteString("Object: " + red.Redact(target.ObjectKind+"/"+target.ObjectName) + " in namespace " + red.Redact(ns) + "\n")
+	head.WriteString("Object: " + red.Redact(target.ObjectKind+"/"+target.ObjectName) + " in namespace " + red.Redact(ns) + "\n")
+	return assembleAIPayload(red, aiSystemPrompt, head.String(), sections), nil
+}
+
+// assembleAIPayload redacts and size-caps the sections into the prompt. head
+// must already be redacted.
+func assembleAIPayload(red *Redactor, system, head string, sections []AISection) AIPayload {
+	var b strings.Builder
+	b.WriteString(head)
 	b.WriteString("<cluster-data>\n")
+	truncated := false
 	for _, s := range sections {
 		body := strings.TrimSpace(s.Body)
 		if body == "" {
@@ -639,6 +647,7 @@ func (a *AIAssistant) Prepare(ctx context.Context, req AIExplainRequest) (AIPayl
 		if len(body) > aiMaxSectionBytes {
 			body, truncated = body[:aiMaxSectionBytes]+"\n[truncated]", true
 		}
+		truncated = truncated || strings.Contains(body, "(list truncated:")
 		part := "## " + s.Title + "\n" + body + "\n\n"
 		if b.Len()+len(part) > aiMaxPromptBytes {
 			truncated = true
@@ -649,7 +658,7 @@ func (a *AIAssistant) Prepare(ctx context.Context, req AIExplainRequest) (AIPayl
 	b.WriteString("</cluster-data>\n")
 	// One last pass over the whole prompt: idempotent, but it also covers any
 	// header text assembled above.
-	return AIPayload{System: aiSystemPrompt, Prompt: red.Redact(b.String()), Truncated: truncated}, nil
+	return AIPayload{System: system, Prompt: red.Redact(b.String()), Truncated: truncated}
 }
 
 // Destination describes where Send will deliver the payload.
@@ -666,12 +675,18 @@ func (a *AIAssistant) Explain(ctx context.Context, req AIExplainRequest) (AIExpl
 	if err != nil {
 		return AIExplainResult{}, err
 	}
+	return a.deliver(ctx, payload, req.Preview, demoAIAnswer(req))
+}
+
+// deliver sends a prepared payload to the model, or only describes it on a
+// preview. In demo mode the canned answer is returned and nothing is sent.
+func (a *AIAssistant) deliver(ctx context.Context, payload AIPayload, preview bool, demoAnswer string) (AIExplainResult, error) {
 	res := AIExplainResult{Destination: a.Destination(), Payload: payload}
-	if req.Preview {
+	if preview {
 		return res, nil
 	}
 	if a.Demo {
-		res.Answer = demoAIAnswer(req)
+		res.Answer = demoAnswer
 		return res, nil
 	}
 	cl, err := NewAIClient(a.Cfg)

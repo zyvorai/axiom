@@ -40,6 +40,17 @@ export async function explainAi({ namespace, kind, name, reason, question, previ
     return data;
 }
 
+/** Free-form question over inventory and GPU data; "all" or empty namespace means cluster-wide. */
+export async function askAi({ namespace, question, preview }) {
+    const body = { preview: !!preview };
+    if (question && question.trim()) body.question = question.trim();
+    const query = namespace && namespace !== "all" ? `?namespace=${encodeURIComponent(namespace)}` : "";
+    const { data } = await api.post(`/ai/ask${query}`, body, {
+        timeout: preview ? 30000 : 90000,
+    });
+    return data;
+}
+
 export function aiErrorMessage(e) {
     const status = e?.response?.status;
     const msg = e?.response?.data?.error || e?.message || i18n.t("errors:ai.requestFailed");

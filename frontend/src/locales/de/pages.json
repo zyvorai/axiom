@@ -93,7 +93,7 @@
     "title": "KI-Assistent",
     "pillEnabled": "aktiviert",
     "pillOff": "aus",
-    "lead": "Optionales „Mit KI erklären“ für Pods und Warning-Ereignisse über Ihren eigenen Modell-Endpunkt. Standardmäßig aus. Jede Anfrage sendet einen bereinigten Snapshot (Ereignisse, Container-Status, ein kurzer Log-Auszug; niemals Werte von Secrets, ConfigMaps oder Umgebungsvariablen) an den unten angegebenen Endpunkt und wird als <mono>ai.explain</mono> protokolliert (nur das Ziel). Die Basis-URL ist ein von einem Admin gewähltes externes Ziel.",
+    "lead": "Optionales „Mit KI erklären“ für Pods und Warning-Ereignisse über Ihren eigenen Modell-Endpunkt. Standardmäßig aus. Jede Anfrage sendet einen bereinigten Snapshot (Ereignisse, Container-Status, ein kurzer Log-Auszug; niemals Werte von Secrets, ConfigMaps oder Umgebungsvariablen) an den unten angegebenen Endpunkt und wird als <mono>ai.explain</mono> protokolliert (nur das Ziel). Die Basis-URL ist ein von einem Admin gewähltes externes Ziel. Dieselbe Einstellung aktiviert „Fragen Sie Ihre Daten“: Mit Ihrer Frage wird ein redigierter Snapshot der Bestands- und GPU-Daten gesendet (protokolliert als <mono>ai.ask</mono>).",
     "enable": "KI-Assistent aktivieren",
     "enableHint": "Wenn aus, sind die Schaltflächen ausgeblendet und die API lehnt Anfragen ab.",
     "provider": "Anbieter",
@@ -129,7 +129,13 @@
     "previewAria": "Bereinigte Nutzlast, die gesendet wird",
     "asking": "Wird gefragt…",
     "send": "Senden und erklären",
-    "answer": "Antwort (Klartext, von einem KI-Modell erzeugt, kann falsch sein)"
+    "answer": "Antwort (Klartext, von einem KI-Modell erzeugt, kann falsch sein)",
+    "askTitle": "Fragen Sie Ihre Daten",
+    "askQuestion": "Ihre Frage",
+    "askPlaceholder": "z. B. Welche Pods warten auf eine GPU?",
+    "askSend": "Fragen",
+    "askScopeCluster": "Bestands- und GPU-Daten des gesamten Clusters",
+    "askScopeNamespace": "Bestands- und GPU-Daten für den Namespace {{namespace}} (Nodes und GPU-Metriken sind clusterweit)"
   },
   "configMaps": {
     "title": "ConfigMaps",
