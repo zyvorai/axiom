@@ -67,7 +67,7 @@ def layout(title, desc, slug, side, body, prevnext=""):
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top"><div><b><a href="../">Axiom</a></b><span><a href="../#apps">Product</a><a class="on" href="./">Docs</a><a href="https://github.com/zyvorai/axiom/releases/latest">Download</a><a href="https://github.com/zyvorai/axiom">GitHub</a></span></div></nav>
 <div class="docs">{side}<article id="main">{body}{prevnext}</article></div>
-<footer><div class="in">© 2026 Zyvor AI Labs. Licensed under the <a href="https://github.com/zyvorai/axiom/blob/main/LICENSE">Zyvor Production Licence v2.0</a>. <a href="https://github.com/zyvorai/axiom/edit/main/docs/">Edit these docs on GitHub</a>.</div></footer>
+<footer><div class="in">© 2027 Zyvor AI Labs. Licensed under the <a href="https://github.com/zyvorai/axiom/blob/main/LICENSE">Zyvor Production Licence v2.0</a>. <a href="https://github.com/zyvorai/axiom/edit/main/docs/">Edit these docs on GitHub</a>.</div></footer>
 </body></html>"""
 
 def sidebar(active, toc=""):
