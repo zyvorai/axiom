@@ -35,3 +35,16 @@ Health check:
 
 Uninstall:
   helm uninstall {{ .Release.Name }} -n {{ .Values.namespace }}
+
+{{- if (.Values.nim | default dict).enabled }}
+
+NVIDIA NIM is deployed as zyvor-axiom-nim (not run on real hardware by the chart authors).
+The first start downloads the model and can take a long time:
+  kubectl -n {{ .Values.namespace }} get pods -l app=zyvor-axiom-nim -w
+
+The AI assistant stays off until an admin sets it under Settings -> AI assistant:
+  provider: openai-compatible
+  base URL: https://zyvor-axiom-nim.{{ .Values.namespace }}.svc:8000/v1
+  model:    {{ .Values.nim.servedModelName | default "the id listed by NIM at /v1/models" }}
+  API key:  leave empty
+{{- end }}

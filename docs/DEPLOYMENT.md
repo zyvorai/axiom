@@ -328,6 +328,59 @@ Controls and guarantees:
 - Outbound traffic: TLS verification stays on, redirects to a different host are refused, request bodies are capped at 64 KiB and responses at 1 MiB, timeouts are 60 s (10 s for the connection test). Only `http`/`https` base URLs are accepted. The base URL is chosen by an admin and is therefore a deliberate egress destination (including internal addresses such as a local Ollama); restrict who is admin and use an egress NetworkPolicy if you need to pin it.
 - Demo mode returns canned answers and contacts no model.
 
+### NVIDIA NIM (optional, in the Helm chart)
+
+`nim.enabled=true` deploys one [NVIDIA NIM for LLMs](https://docs.nvidia.com/nim/large-language-models/latest/deployment/kubernetes-deployment/helm-k8s.html) pod (`zyvor-axiom-nim`) for the assistant. It is off by default.
+
+**This has not been run on a GPU or against a real NIM image.** It is checked only with `helm lint`, `helm template` and a unit test of the TLS trust against a mock server.
+
+You need:
+
+- a node with an NVIDIA GPU and the [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html) (or the device plugin; then set `nim.nodeSelector` yourself), with enough GPU memory for the model;
+- an NGC account and API key, and a model whose licence you have read and accepted. The chart names no model;
+- a storage class for the model cache;
+- an Axiom image that includes `AXIOM_AI_CA_FILE` (set `image.tag` if the chart's default release does not);
+- a CNI that enforces NetworkPolicy, since NIM itself has no login.
+
+Create the Secrets in Axiom's namespace (`axiom-system` by default):
+
+```bash
+NS=axiom-system
+# NGC_API_KEY is read from your shell; it never goes into Helm values.
+kubectl -n $NS create secret generic ngc-api --from-literal=NGC_API_KEY="$NGC_API_KEY"
+kubectl -n $NS create secret docker-registry ngc-pull \
+  --docker-server=nvcr.io --docker-username='$oauthtoken' --docker-password="$NGC_API_KEY"
+```
+
+Axiom talks to NIM only over verified HTTPS. Provide `nim-tls`, a `kubernetes.io/tls` Secret that also holds `ca.crt`, with a certificate for `zyvor-axiom-nim.$NS.svc`. cert-manager with a CA issuer writes that layout. By hand (OpenSSL 3):
+
+```bash
+openssl req -x509 -newkey rsa:3072 -nodes -days 825 -subj "/CN=axiom-nim-ca" \
+  -keyout ca.key -out ca.crt
+openssl req -x509 -newkey rsa:3072 -nodes -days 825 -subj "/CN=zyvor-axiom-nim" \
+  -CA ca.crt -CAkey ca.key -keyout tls.key -out tls.crt \
+  -addext "subjectAltName=DNS:zyvor-axiom-nim.$NS.svc" -addext "basicConstraints=CA:FALSE"
+kubectl -n $NS create secret generic nim-tls --type=kubernetes.io/tls \
+  --from-file=tls.crt --from-file=tls.key --from-file=ca.crt
+rm ca.key tls.key
+```
+
+Enable it:
+
+```bash
+helm upgrade axiom deploy/helm/axiom -n $NS --reset-then-reuse-values \
+  --set nim.enabled=true \
+  --set nim.image.repository=nvcr.io/nim/<org>/<model> \
+  --set nim.image.tag=<tag> \
+  --set nim.ngcApiKeySecret.name=ngc-api \
+  --set 'nim.imagePullSecrets[0].name=ngc-pull' \
+  --set nim.tls.existingSecret=nim-tls
+```
+
+On a first install the Secrets need the namespace to exist, so create it and pass `--set createNamespace=false`. Do not change `createNamespace` on an existing release: Helm would delete a namespace it had created.
+
+Then an admin turns the assistant on under Settings → AI assistant: provider `openai-compatible`, base URL `https://zyvor-axiom-nim.axiom-system.svc:8000/v1`, no API key, and the model id NIM reports at `/v1/models` (or `nim.servedModelName`). Use *Test connection*. The extra CA is trusted only by the assistant, not by Axiom's other outbound connections. After rotating the certificate, restart both deployments.
+
 ## Cloud bill reconciliation (experimental)
 
 Ops → Cost can show the actual cloud invoice for the previous and the current month next to the allocated cost (OpenCost or the request estimate), with the difference as *unallocated*. It is **experimental**: clients are covered by httptest fixtures (including AWS `NextPageToken` merge and STS session tokens) plus an opt-in live harness — `e2e/scripts/validate-billing-live.sh` or `AXIOM_BILLING_LIVE=1` with `AWS_*` for Cost Explorer. Check its numbers against your invoice before relying on them.

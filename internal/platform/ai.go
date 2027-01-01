@@ -13,17 +13,21 @@ package platform
 //   - The base URL is controlled by an admin, so it is a deliberate egress
 //     channel: only http/https is accepted, redirects to another host are
 //     refused, TLS verification stays on, request and response sizes are capped.
+//   - AXIOM_AI_CA_FILE adds a private CA (e.g. for an in-cluster model server)
+//     to the assistant's trust only; no other outbound connection uses it.
 
 import (
 	"bytes"
 	"context"
 	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strings"
 	"time"
@@ -36,6 +40,8 @@ const (
 
 	aiExplainTimeout = 60 * time.Second
 	aiTestTimeout    = 10 * time.Second
+
+	aiCAFileEnv = "AXIOM_AI_CA_FILE"
 
 	aiMaxPromptBytes   = 24 * 1024 // assembled, redacted user prompt
 	aiMaxSectionBytes  = 6 * 1024
@@ -240,6 +246,8 @@ type AIClient struct {
 	Timeout time.Duration
 	// HTTP overrides the transport (tests). Nil builds the hardened default.
 	HTTP *http.Client
+	// roots is the system pool plus AXIOM_AI_CA_FILE; nil means the system pool.
+	roots *x509.CertPool
 }
 
 // NewAIClient validates cfg and returns a client.
@@ -253,7 +261,31 @@ func NewAIClient(cfg AIConfig) (*AIClient, error) {
 	if strings.TrimSpace(cfg.Model) == "" {
 		return nil, errors.New("no model configured")
 	}
-	return &AIClient{cfg: cfg, Timeout: aiExplainTimeout}, nil
+	roots, err := aiRootCAs(os.Getenv(aiCAFileEnv))
+	if err != nil {
+		return nil, err
+	}
+	return &AIClient{cfg: cfg, Timeout: aiExplainTimeout, roots: roots}, nil
+}
+
+// aiRootCAs returns the system pool plus the PEM certificates in file, or nil
+// (the system pool) when file is empty. A set but unusable file is an error.
+func aiRootCAs(file string) (*x509.CertPool, error) {
+	if file == "" {
+		return nil, nil
+	}
+	pem, err := os.ReadFile(file)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", aiCAFileEnv, err)
+	}
+	pool, err := x509.SystemCertPool()
+	if err != nil {
+		return nil, fmt.Errorf("%s: loading system certificates: %w", aiCAFileEnv, err)
+	}
+	if !pool.AppendCertsFromPEM(pem) {
+		return nil, fmt.Errorf("%s: no PEM certificate found in %s", aiCAFileEnv, file)
+	}
+	return pool, nil
 }
 
 func (c *AIClient) httpClient() *http.Client {
@@ -262,7 +294,7 @@ func (c *AIClient) httpClient() *http.Client {
 	}
 	tr := &http.Transport{
 		Proxy:                 http.ProxyFromEnvironment,
-		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12}, // verification stays on
+		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: c.roots}, // verification stays on
 		TLSHandshakeTimeout:   10 * time.Second,
 		ResponseHeaderTimeout: c.timeout(),
 		DisableKeepAlives:     true,
