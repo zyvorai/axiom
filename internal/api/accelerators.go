@@ -9,7 +9,7 @@ import (
 
 func (s *Server) listAccelerators(w http.ResponseWriter, r *http.Request) {
 	v, err := s.provider.ListAccelerators(r.Context())
-	respond(w, v, err)
+	respond(w, v.ForNamespace(r.URL.Query().Get("namespace")), err)
 }
 
 type gpuRightsizer interface {
