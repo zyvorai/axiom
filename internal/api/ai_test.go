@@ -169,3 +169,43 @@ func TestAITestEndpointDemo(t *testing.T) {
 		t.Fatalf("ai test: %d %s", w.Code, w.Body.String())
 	}
 }
+
+func TestAIAskFlow(t *testing.T) {
+	off := aiHandler(t, "demo", platform.IntegrationsPatch{})
+	if w := request(t, off, "POST", "/api/v1/ai/ask", `{"question":"hi"}`); w.Code != http.StatusConflict {
+		t.Fatalf("disabled ask must be 409: %d %s", w.Code, w.Body.String())
+	}
+
+	h := aiHandler(t, "demo", platform.IntegrationsPatch{AIEnabled: bptr(true)})
+	before := len(platform.ListAxiomAudit())
+	w := request(t, h, "POST", "/api/v1/ai/ask", `{"preview":true}`)
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "GPU nodes") {
+		t.Fatalf("preview: %d %s", w.Code, w.Body.String())
+	}
+	if len(platform.ListAxiomAudit()) != before {
+		t.Fatal("preview must not write an audit entry")
+	}
+	w = request(t, h, "POST", "/api/v1/ai/ask?namespace=ml", `{"question":"which pods are pending?"}`)
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "Demo assistant") {
+		t.Fatalf("send: %d %s", w.Code, w.Body.String())
+	}
+	var found bool
+	for _, e := range platform.ListAxiomAudit() {
+		if e.Action == "ai.ask" {
+			found = e.Target == "ml" && e.Detail == ""
+			break
+		}
+	}
+	if !found {
+		t.Fatal("ai.ask audit entry with the scope only is missing")
+	}
+	for path, body := range map[string]string{
+		"/api/v1/ai/ask": `{"question":"x","namespace":"ml"}`,
+		"/api/v1/ai/ask?namespace=ml&namespace=apps": `{"question":"x"}`,
+		"/api/v1/ai/ask?namespace=observability":     `{"question":""}`,
+	} {
+		if w := request(t, h, "POST", path, body); w.Code != 400 {
+			t.Fatalf("%s %s: want 400, got %d %s", path, body, w.Code, w.Body.String())
+		}
+	}
+}

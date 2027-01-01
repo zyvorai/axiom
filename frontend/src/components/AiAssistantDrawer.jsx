@@ -6,7 +6,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AI } from "@/constants/testIds";
-import { AI_DISABLED, aiErrorMessage, explainAi, fetchAiStatus } from "@/lib/ai";
+import { useNamespace } from "@/lib/namespace";
+import { AI_DISABLED, aiErrorMessage, askAi, explainAi, fetchAiStatus } from "@/lib/ai";
 
 const AiContext = createContext({ status: AI_DISABLED, enabled: false, explain: () => {} });
 
@@ -63,9 +64,32 @@ export function ExplainWithAiButton({ target, testId, className = "" }) {
     );
 }
 
+/** Top-bar button for a free-form question over the selected namespace. Renders nothing when AI is off. */
+export function AskAiButton() {
+    const { t } = useTranslation();
+    const { enabled, explain } = useAiAssistant();
+    const { namespace } = useNamespace();
+    if (!enabled) return null;
+    return (
+        <button
+            type="button"
+            className="ic"
+            data-testid={AI.ask}
+            aria-label={t("pages:aiAssistant.askTitle")}
+            title={t("pages:aiAssistant.askTitle")}
+            onClick={() => explain({ kind: "ask", namespace })}
+        >
+            <Sparkles size={16} aria-hidden="true" />
+        </button>
+    );
+}
+
 function AiDrawer({ status, target, onClose }) {
     const { t } = useTranslation();
     const open = !!target;
+    const asking = target?.kind === "ask";
+    const request = asking ? askAi : explainAi;
+    const title = asking ? t("pages:aiAssistant.askTitle") : t("pages:aiAssistant.explain");
     const [question, setQuestion] = useState("");
     const [preview, setPreview] = useState(null);
     const [answer, setAnswer] = useState("");
@@ -91,7 +115,7 @@ function AiDrawer({ status, target, onClose }) {
         setLoading(true);
         const timer = setTimeout(
             () => {
-                explainAi({ ...target, question, preview: true })
+                request({ ...target, question, preview: true })
                     .then((r) => {
                         if (seq.current !== mine) return;
                         setPreview(r);
@@ -104,7 +128,8 @@ function AiDrawer({ status, target, onClose }) {
                     })
                     .finally(() => seq.current === mine && setLoading(false));
             },
-            question ? 500 : 0
+            // an ask preview reads the whole scope, so wait longer between keystrokes
+            question ? (asking ? 900 : 500) : 0
         );
         return () => clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,7 +140,7 @@ function AiDrawer({ status, target, onClose }) {
         setError("");
         setAnswer("");
         try {
-            const r = await explainAi({ ...target, question, preview: false });
+            const r = await request({ ...target, question, preview: false });
             setAnswer(r.answer || "");
         } catch (e) {
             setError(aiErrorMessage(e));
@@ -136,10 +161,14 @@ function AiDrawer({ status, target, onClose }) {
             >
                 <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4" /> {t("pages:aiAssistant.explain")}
+                        <Sparkles className="h-4 w-4" /> {title}
                     </SheetTitle>
                     <SheetDescription>
-                        {target?.label || (target ? `${target.namespace}/${target.name}` : "")}
+                        {asking
+                            ? target.namespace === "all"
+                                ? t("pages:aiAssistant.askScopeCluster")
+                                : t("pages:aiAssistant.askScopeNamespace", { namespace: target.namespace })
+                            : target?.label || (target ? `${target.namespace}/${target.name}` : "")}
                     </SheetDescription>
                 </SheetHeader>
 
@@ -170,7 +199,7 @@ function AiDrawer({ status, target, onClose }) {
 
                 <div className="space-y-1.5">
                     <label htmlFor="ai-question" className="text-xs text-muted-foreground">
-                        {t("pages:aiAssistant.question")}
+                        {asking ? t("pages:aiAssistant.askQuestion") : t("pages:aiAssistant.question")}
                     </label>
                     <textarea
                         id="ai-question"
@@ -178,7 +207,7 @@ function AiDrawer({ status, target, onClose }) {
                         value={question}
                         maxLength={500}
                         onChange={(e) => setQuestion(e.target.value)}
-                        placeholder={t("pages:aiAssistant.questionPlaceholder")}
+                        placeholder={asking ? t("pages:aiAssistant.askPlaceholder") : t("pages:aiAssistant.questionPlaceholder")}
                         className="min-h-[64px] w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-sm"
                     />
                 </div>
@@ -202,8 +231,8 @@ function AiDrawer({ status, target, onClose }) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button type="button" data-testid={AI.send} onClick={send} disabled={!preview || sending || loading}>
-                        <Send className="h-3.5 w-3.5" /> {sending ? t("pages:aiAssistant.asking") : t("pages:aiAssistant.send")}
+                    <Button type="button" data-testid={AI.send} onClick={send} disabled={!preview || sending || loading || (asking && !question.trim())}>
+                        <Send className="h-3.5 w-3.5" /> {sending ? t("pages:aiAssistant.asking") : asking ? t("pages:aiAssistant.askSend") : t("pages:aiAssistant.send")}
                     </Button>
                 </div>
 

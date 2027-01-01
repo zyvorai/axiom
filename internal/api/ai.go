@@ -1,6 +1,6 @@
 package api
 
-// Opt-in "Explain with AI" endpoints. See internal/platform/ai.go for the
+// Opt-in AI assistant endpoints ("Explain with AI" and "Ask your data"). See internal/platform/ai.go for the
 // privacy model. Summary: disabled unless an admin enables it in Settings,
 // context is built only for the one namespace the auth guard authorized via
 // ?namespace=, secrets/env values are never read and the payload is redacted,
@@ -91,14 +91,8 @@ func (s *Server) testAI(w http.ResponseWriter, r *http.Request) {
 // ?namespace= value for namespace-restricted identities — and this handler can
 // never disagree about which namespace is being read.
 func (s *Server) aiExplain(w http.ResponseWriter, r *http.Request) {
-	in := s.aiSettings()
-	st := platform.AIStatusOf(in, s.mode == "demo")
-	if !st.Enabled {
-		msg := "the AI assistant is disabled; an admin can enable it under Settings → AI assistant"
-		if in.AIEnabled && !st.Configured {
-			msg = "the AI assistant is enabled but has no model configured; an admin must finish Settings → AI assistant"
-		}
-		fail(w, http.StatusConflict, errors.New(msg))
+	in, ok := s.aiEnabledSettings(w)
+	if !ok {
 		return
 	}
 	var req platform.AIExplainRequest
@@ -112,20 +106,8 @@ func (s *Server) aiExplain(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	user := s.auditUser(r)
-	limit := aiSendPerMinute
-	if req.Preview {
-		limit = aiPreviewPerMinute
-	}
-	// Separate buckets so previews cannot starve real sends and vice versa.
-	key := user + "|send"
-	if req.Preview {
-		key = user + "|preview"
-	}
-	if ok, wait := s.aiRL.allow(key, limit, time.Minute); !ok {
-		secs := int(wait.Seconds()) + 1
-		w.Header().Set("Retry-After", strconv.Itoa(secs))
-		fail(w, http.StatusTooManyRequests, errors.New("too many AI requests; try again shortly"))
+	user, ok := s.aiAllow(w, r, req.Preview)
+	if !ok {
 		return
 	}
 
@@ -136,4 +118,70 @@ func (s *Server) aiExplain(w http.ResponseWriter, r *http.Request) {
 	}
 	res, err := asst.Explain(r.Context(), req)
 	respond(w, res, err)
+}
+
+// aiAsk handles POST /api/v1/ai/ask?namespace=<ns>. Without a namespace the
+// question is answered cluster-wide; the guard refuses that for
+// namespace-restricted identities, as on every namespaced route.
+func (s *Server) aiAsk(w http.ResponseWriter, r *http.Request) {
+	in, ok := s.aiEnabledSettings(w)
+	if !ok {
+		return
+	}
+	var req platform.AIAskRequest
+	if err := decode(r, &req); err != nil {
+		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorizes every ?namespace= value, but only one is read.
+	if len(r.URL.Query()["namespace"]) > 1 {
+		fail(w, http.StatusBadRequest, errors.New("only one ?namespace= is allowed"))
+		return
+	}
+	req.Namespace = strings.TrimSpace(r.URL.Query().Get("namespace"))
+	user, ok := s.aiAllow(w, r, req.Preview)
+	if !ok {
+		return
+	}
+	if !req.Preview && strings.TrimSpace(req.Question) != "" {
+		// Audit before the data leaves: the scope only, never the question.
+		scope := req.Namespace
+		if scope == "" || strings.EqualFold(scope, "all") {
+			scope = "cluster"
+		}
+		platform.RecordAxiomAudit("ai.ask", scope, "", user)
+	}
+	res, err := platform.NewAIAssistant(s.provider, in, s.mode == "demo").Ask(r.Context(), req)
+	respond(w, res, err)
+}
+
+// aiEnabledSettings fails closed with 409 unless the assistant is enabled.
+func (s *Server) aiEnabledSettings(w http.ResponseWriter) (platform.Integrations, bool) {
+	in := s.aiSettings()
+	st := platform.AIStatusOf(in, s.mode == "demo")
+	if !st.Enabled {
+		msg := "the AI assistant is disabled; an admin can enable it under Settings → AI assistant"
+		if in.AIEnabled && !st.Configured {
+			msg = "the AI assistant is enabled but has no model configured; an admin must finish Settings → AI assistant"
+		}
+		fail(w, http.StatusConflict, errors.New(msg))
+		return in, false
+	}
+	return in, true
+}
+
+// aiAllow applies the per-user rate limit, shared by explain and ask. Previews
+// and sends have separate buckets so one cannot starve the other.
+func (s *Server) aiAllow(w http.ResponseWriter, r *http.Request, preview bool) (string, bool) {
+	user := s.auditUser(r)
+	limit, key := aiSendPerMinute, user+"|send"
+	if preview {
+		limit, key = aiPreviewPerMinute, user+"|preview"
+	}
+	if ok, wait := s.aiRL.allow(key, limit, time.Minute); !ok {
+		w.Header().Set("Retry-After", strconv.Itoa(int(wait.Seconds())+1))
+		fail(w, http.StatusTooManyRequests, errors.New("too many AI requests; try again shortly"))
+		return user, false
+	}
+	return user, true
 }

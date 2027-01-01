@@ -93,7 +93,7 @@
     "title": "Assistente IA",
     "pillEnabled": "attivo",
     "pillOff": "disattivato",
-    "lead": "Funzione opzionale \"Spiega con l'IA\" su Pod ed eventi Warning, con un endpoint del proprio modello. Disattivata per impostazione predefinita. Ogni richiesta invia un'istantanea oscurata (eventi, stato dei container, le ultime righe di log; mai valori di Secret o ConfigMap né variabili d'ambiente) all'endpoint indicato sotto e viene registrata nell'audit come <mono>ai.explain</mono> (solo la destinazione). L'URL di base è una destinazione in uscita scelta da un amministratore.",
+    "lead": "Funzione opzionale \"Spiega con l'IA\" su Pod ed eventi Warning, con un endpoint del proprio modello. Disattivata per impostazione predefinita. Ogni richiesta invia un'istantanea oscurata (eventi, stato dei container, le ultime righe di log; mai valori di Secret o ConfigMap né variabili d'ambiente) all'endpoint indicato sotto e viene registrata nell'audit come <mono>ai.explain</mono> (solo la destinazione). L'URL di base è una destinazione in uscita scelta da un amministratore. La stessa impostazione abilita «Interroga i tuoi dati», che invia con la domanda un’istantanea oscurata dei dati di inventario e GPU (registrata come <mono>ai.ask</mono>).",
     "enable": "Attiva assistente IA",
     "enableHint": "Se disattivato, i pulsanti sono nascosti e l'API rifiuta le richieste.",
     "provider": "Provider",
@@ -129,7 +129,13 @@
     "previewAria": "Payload oscurato che verrà inviato",
     "asking": "Richiesta in corso…",
     "send": "Invia e spiega",
-    "answer": "Risposta (testo semplice, generato da un modello IA, potrebbe essere errato)"
+    "answer": "Risposta (testo semplice, generato da un modello IA, potrebbe essere errato)",
+    "askTitle": "Interroga i tuoi dati",
+    "askQuestion": "La tua domanda",
+    "askPlaceholder": "es. Quali pod sono in attesa di una GPU?",
+    "askSend": "Chiedi",
+    "askScopeCluster": "Dati di inventario e GPU dell’intero cluster",
+    "askScopeNamespace": "Dati di inventario e GPU del namespace {{namespace}} (nodi e metriche GPU riguardano l’intero cluster)"
   },
   "configMaps": {
     "title": "ConfigMap",

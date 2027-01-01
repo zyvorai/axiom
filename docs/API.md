@@ -789,6 +789,7 @@ Off unless an admin enables it under Settings → AI assistant. Bring-your-own e
 |---|---|---|---|
 | GET | `/api/v1/ai/status` | any signed-in user | `{enabled, configured, provider, baseUrl, model, redact, demo}`; never contains the API key. |
 | POST | `/api/v1/ai/explain?namespace=<ns>` | viewer, operator, admin | Read-only. `namespace` is **required in the query** (no `all`); the body is `{kind: "pod"\|"event", name, reason?, question?, preview?}` where `name` is the pod name, or `Kind/name` for `event`. Unknown body fields (including `namespace`) are rejected so the namespace the auth guard authorizes is the namespace that is read. |
+| POST | `/api/v1/ai/ask?namespace=<ns>` | viewer, operator, admin | Read-only "Ask your data". Body `{question, preview?}` (`question` up to 500 characters, required unless `preview`). Without `namespace` (or `all`) the answer is cluster-wide; at most one `namespace`. Response shape and errors as for `/ai/explain`. Audited as `ai.ask` with the scope only; shares the per-user rate limit. Namespace-restricted identities must name one of their namespaces. |
 
 `POST /ai/explain` behaviour:
 

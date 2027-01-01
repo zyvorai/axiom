@@ -10,6 +10,7 @@ All notable changes to Zyvor Axiom are documented here.
 
 ### Added
 
+- **Ask your data** (`POST /api/v1/ai/ask`, top-bar button): a plain-language question answered over a read-only, redacted snapshot of inventory and NVIDIA GPU/DCGM data, using the existing opt-in AI settings (off by default, any OpenAI-compatible endpoint). Same preview, audit, rate limit and namespace authorization as "Explain with AI". Tested against a mock endpoint only; not against NIM or GPU hardware. See `docs/DEPLOYMENT.md`.
 - **Overview story**: a card under the hero that says in one sentence whether the cluster needs attention and lists what to look at first (not-ready nodes, failing pods, pods restarting 5+ times, VMs not running, warning events in the last 24 h), each linking to its page. An empty cluster gets a first-run pointer instead of an all-clear; while pods or nodes load it shows a skeleton, never a premature all-clear.
 - **Usage trend chart** replaces the Overview CPU and Memory area charts: takeaway sentence, labelled y axis in percent, first/last sample labels, a text summary (lowest, average, highest, latest), a legend that names line style and marker shape (solid/circle vs dashed/square), a keyboard readout (arrows, Home, End, Escape) and an honest empty state for fewer than two samples. Also fixes blank time labels when a series' `at` is "HH:MM" or "Now".
 - **Pod load per node** chart on Nodes (pods against each node's pod limit, text on every bar, keyboard and links).

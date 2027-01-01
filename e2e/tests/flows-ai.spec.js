@@ -193,3 +193,18 @@ test("Health check: Explain with AI on a finding opens the drawer; hidden when d
   expect(t.failures()).toEqual([]);
   expect(t.errors).toEqual([]);
 });
+
+test("Ask your data: preview, then a canned demo answer", async ({ page }) => {
+  const t = track(page);
+  await setAi(page, true);
+  await page.goto("/overview");
+  await page.getByTestId("ai-ask-open").click();
+  await expect(page.getByTestId("ai-drawer")).toBeVisible();
+  await expect(page.getByTestId("ai-payload-preview")).toContainText("GPU nodes");
+  await expect(page.getByTestId("ai-send")).toBeDisabled(); // no question yet
+  await page.getByTestId("ai-question").fill("Which pods are waiting for a GPU?");
+  await expect(page.getByTestId("ai-payload-preview")).toContainText("Which pods are waiting for a GPU?");
+  await page.getByTestId("ai-send").click();
+  await expect(page.getByTestId("ai-answer")).toContainText("Demo assistant");
+  expect(t.failures()).toEqual([]);
+});

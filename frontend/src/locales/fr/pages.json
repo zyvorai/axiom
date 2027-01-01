@@ -93,7 +93,7 @@
     "title": "Assistant IA",
     "pillEnabled": "activé",
     "pillOff": "désactivé",
-    "lead": "Option « Expliquer avec l'IA » sur les pods et les événements Warning, avec votre propre endpoint de modèle. Désactivée par défaut. Chaque requête envoie un instantané expurgé (événements, état des conteneurs, un court extrait de log ; jamais de valeurs de Secrets, de ConfigMaps ni de variables d'environnement) à l'endpoint ci-dessous et est auditée sous <mono>ai.explain</mono> (cible uniquement). L'URL de base est une destination sortante choisie par un administrateur.",
+    "lead": "Option « Expliquer avec l'IA » sur les pods et les événements Warning, avec votre propre endpoint de modèle. Désactivée par défaut. Chaque requête envoie un instantané expurgé (événements, état des conteneurs, un court extrait de log ; jamais de valeurs de Secrets, de ConfigMaps ni de variables d'environnement) à l'endpoint ci-dessous et est auditée sous <mono>ai.explain</mono> (cible uniquement). L'URL de base est une destination sortante choisie par un administrateur. Le même réglage active « Interrogez vos données », qui envoie avec votre question un instantané expurgé des données d’inventaire et GPU (audité comme <mono>ai.ask</mono>).",
     "enable": "Activer l'assistant IA",
     "enableHint": "Désactivé, les boutons sont masqués et l'API refuse les requêtes.",
     "provider": "Fournisseur",
@@ -129,7 +129,13 @@
     "previewAria": "Charge utile expurgée qui sera envoyée",
     "asking": "Envoi de la question…",
     "send": "Envoyer et expliquer",
-    "answer": "Réponse (texte brut, générée par un modèle d'IA, peut être erronée)"
+    "answer": "Réponse (texte brut, générée par un modèle d'IA, peut être erronée)",
+    "askTitle": "Interrogez vos données",
+    "askQuestion": "Votre question",
+    "askPlaceholder": "ex. Quels pods attendent un GPU ?",
+    "askSend": "Demander",
+    "askScopeCluster": "Données d’inventaire et GPU de tout le cluster",
+    "askScopeNamespace": "Données d’inventaire et GPU du namespace {{namespace}} (les nœuds et les métriques GPU couvrent tout le cluster)"
   },
   "configMaps": {
     "title": "ConfigMaps",

@@ -93,7 +93,7 @@
     "title": "Assistente de IA",
     "pillEnabled": "ativado",
     "pillOff": "desativado",
-    "lead": "Opção \"Explicar com IA\" em pods e eventos Warning, usando seu próprio endpoint de modelo. Desativado por padrão. Cada solicitação envia um snapshot com dados ocultados (eventos, status dos contêineres, um trecho curto do log; nunca valores de Secret, ConfigMap ou variáveis de ambiente) para o endpoint abaixo e é auditada como <mono>ai.explain</mono> (apenas o alvo). A URL base é um destino de saída escolhido por um administrador.",
+    "lead": "Opção \"Explicar com IA\" em pods e eventos Warning, usando seu próprio endpoint de modelo. Desativado por padrão. Cada solicitação envia um snapshot com dados ocultados (eventos, status dos contêineres, um trecho curto do log; nunca valores de Secret, ConfigMap ou variáveis de ambiente) para o endpoint abaixo e é auditada como <mono>ai.explain</mono> (apenas o alvo). A URL base é um destino de saída escolhido por um administrador. A mesma configuração ativa “Pergunte aos seus dados”, que envia com a pergunta um retrato redigido dos dados de inventário e GPU (auditado como <mono>ai.ask</mono>).",
     "enable": "Ativar assistente de IA",
     "enableHint": "Quando desativado, os botões ficam ocultos e a API recusa as solicitações.",
     "provider": "Provedor",
@@ -129,7 +129,13 @@
     "previewAria": "Payload com dados ocultados que será enviado",
     "asking": "Perguntando…",
     "send": "Enviar e explicar",
-    "answer": "Resposta (texto simples, gerado por um modelo de IA, pode estar errado)"
+    "answer": "Resposta (texto simples, gerado por um modelo de IA, pode estar errado)",
+    "askTitle": "Pergunte aos seus dados",
+    "askQuestion": "Sua pergunta",
+    "askPlaceholder": "ex.: Quais pods estão esperando uma GPU?",
+    "askSend": "Perguntar",
+    "askScopeCluster": "Dados de inventário e GPU de todo o cluster",
+    "askScopeNamespace": "Dados de inventário e GPU do namespace {{namespace}} (nós e métricas de GPU abrangem todo o cluster)"
   },
   "configMaps": {
     "title": "ConfigMaps",

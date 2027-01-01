@@ -389,9 +389,12 @@ var namespacedResourcePrefixes = []string{
 	"/api/v1/security/reports",
 	"/api/v1/security/policy-coverage",
 	"/api/v1/serviceaccounts",
-	// AI assistant: POST /api/v1/ai/explain?namespace=<ns>. Only the explain
-	// route is namespaced; GET /api/v1/ai/status carries no cluster data.
+	// AI assistant: POST /api/v1/ai/explain?namespace=<ns> and /ai/ask below.
+	// GET /api/v1/ai/status carries no cluster data.
 	"/api/v1/ai/explain",
+	// "Ask your data": without ?namespace= it reads the whole cluster, so a
+	// restricted identity must name one of its namespaces.
+	"/api/v1/ai/ask",
 	// Also blocks a restricted viewer from GET /api/v1/crds (the bare list
 	// of installed CRD definitions, which is cluster-scoped metadata with
 	// no namespace of its own) when no ?namespace= is given — an

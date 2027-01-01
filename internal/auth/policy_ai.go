@@ -9,5 +9,5 @@ import "net/http"
 // the object reads it summarizes) and the fleet refresh (it only re-probes the
 // registered clusters; namespace-restricted accounts are denied /fleet anyway).
 func isReadOnlyPost(r *http.Request) bool {
-	return r.Method == http.MethodPost && (r.URL.Path == "/api/v1/ai/explain" || r.URL.Path == "/api/v1/fleet/refresh")
+	return r.Method == http.MethodPost && (r.URL.Path == "/api/v1/ai/explain" || r.URL.Path == "/api/v1/ai/ask" || r.URL.Path == "/api/v1/fleet/refresh")
 }
