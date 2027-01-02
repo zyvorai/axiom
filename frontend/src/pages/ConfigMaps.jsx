@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
+import { useFormNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,8 +23,9 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/Viz";
 
 function CreateConfigMapDialog({ open, onOpenChange, onCreated }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
-    const [namespace, setNamespace] = useState("default");
+    const [namespace, setNamespace] = useState(formNamespace);
     const [name, setName] = useState("");
     const [pairs, setPairs] = useState([{ key: "", value: "" }]);
     const [busy, setBusy] = useState(false);

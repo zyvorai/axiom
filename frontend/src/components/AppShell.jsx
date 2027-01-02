@@ -8,7 +8,7 @@ import TopBar from "@/components/TopBar";
 import CommandPalette from "@/components/CommandPalette";
 import TableTools from "@/components/TableTools";
 import ShortcutsDialog from "@/components/ShortcutsDialog";
-import { NamespaceProvider } from "@/lib/namespace";
+import { NamespaceProvider, useNamespace } from "@/lib/namespace";
 import { useShortcuts } from "@/lib/shortcuts";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ViewerBanner from "@/components/ViewerBanner";
@@ -33,6 +33,7 @@ export default function AppShell() {
 }
 
 function Shell() {
+    const { namespace, restricted } = useNamespace();
     const { user } = useAuth();
     const { t, i18n } = useTranslation();
     // AXIOM_REQUIRE_MFA covers this account but it has not enrolled: the API
@@ -105,7 +106,7 @@ function Shell() {
                                 </div>
                             }
                         >
-                            {mfaGated ? <MfaEnrollmentGate /> : <Outlet />}
+                            {mfaGated ? <MfaEnrollmentGate /> : <Outlet key={restricted ? namespace : ""} />}
                         </Suspense>
                         </ErrorBoundary>
                     </main>

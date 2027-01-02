@@ -1,6 +1,7 @@
 import { useEffect, useState, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
+import { useFormNamespace } from "@/lib/namespace";
 import { formatDate } from "@/lib/i18n";
 import GlassCard from "@/components/GlassCard";
 import { EmptyState, StatusBar, SummaryCard, RingGauge, tallyStatus, toneForPct } from "@/components/Viz";
@@ -73,8 +74,9 @@ function Field({ label, id, ...props }) {
 }
 
 function CreateBackupDialog({ open, onOpenChange, onCreated }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
-    const [form, setForm] = useState({ namespace: "default", name: "", pvc: "", volumeSnapshotClass: "" });
+    const [form, setForm] = useState({ namespace: formNamespace, name: "", pvc: "", volumeSnapshotClass: "" });
     const [busy, setBusy] = useState(false);
     const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 
@@ -120,8 +122,9 @@ function CreateBackupDialog({ open, onOpenChange, onCreated }) {
 }
 
 function RestoreDialog({ open, onOpenChange, onCreated }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
-    const [form, setForm] = useState({ namespace: "default", snapshotName: "", pvcName: "", storageClass: "", size: "", accessModes: "ReadWriteOnce" });
+    const [form, setForm] = useState({ namespace: formNamespace, snapshotName: "", pvcName: "", storageClass: "", size: "", accessModes: "ReadWriteOnce" });
     const [busy, setBusy] = useState(false);
     const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 

@@ -1106,7 +1106,20 @@ function WebhooksTab() {
 function CostTab() {
     const { t } = useTranslation();
     const [windowSel, setWindowSel] = useState("30d");
-    const cost = useEndpoint(`/cost?window=${windowSel}`, [windowSel]);
+    const { namespace: ns } = useNamespace();
+    const [{ cost, error }, setState] = useState({ cost: null, error: "" });
+    useEffect(() => {
+        let alive = true;
+        setState({ cost: null, error: "" });
+        api.get("/cost", { params: { window: windowSel, namespace: ns } })
+            .then((r) => alive && setState({ cost: r.data, error: "" }))
+            .catch((e) => alive && setState({ cost: null, error: e?.response?.data?.error || e.message }));
+        return () => {
+            alive = false;
+        };
+    }, [windowSel, ns]);
+    // A namespace-restricted account has to pick one of its namespaces first.
+    if (error) return <div className="notice danger" role="alert">{error}</div>;
     if (!cost) return <Skeleton className="h-48 rounded-2xl bg-muted" />;
     const actual = cost.source === "opencost";
     const ocBadge = !cost.opencostConfigured

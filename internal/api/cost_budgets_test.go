@@ -141,8 +141,9 @@ func TestCostRoutesRoles(t *testing.T) {
 		{"operator", "GET", "/api/v1/cost/rightsizing?namespace=data", "", 200},
 		{"scoped", "GET", "/api/v1/cost/rightsizing?namespace=payments", "", 403},
 		{"scopedop", "GET", "/api/v1/cost/rightsizing", "", 403},
-		// GET /cost keeps its existing behaviour (readable by restricted accounts).
-		{"scoped", "GET", "/api/v1/cost", "", 200},
+		// GET /cost is readable by restricted accounts for their namespaces only.
+		{"scoped", "GET", "/api/v1/cost", "", 403},
+		{"scoped", "GET", "/api/v1/cost?namespace=payments", "", 200},
 	}
 	for _, c := range cases {
 		if w := e.do(c.method, c.path, c.body, asCost(c.who)); w.Code != c.want {

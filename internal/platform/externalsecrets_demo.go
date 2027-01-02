@@ -26,5 +26,11 @@ func (d *DemoProvider) ListExternalSecretsHealth(ctx context.Context, ns string)
 			items = append(items, e)
 		}
 	}
-	return FinalizeExternalSecretsHealth(items, stores, now), nil
+	visible := []ExternalSecretStoreHealth{}
+	for _, s := range stores {
+		if ns == "" || ns == "all" || s.Namespace == "" || s.Namespace == ns {
+			visible = append(visible, s)
+		}
+	}
+	return FinalizeExternalSecretsHealth(items, visible, now), nil
 }

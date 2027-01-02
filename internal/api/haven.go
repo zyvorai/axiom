@@ -10,6 +10,9 @@ func (s *Server) havenIdentity(w http.ResponseWriter, r *http.Request) {
 		ns = "identity"
 	}
 	v, err := s.provider.GetHavenIdentity(r.Context(), ns)
+	if namespaceRestricted(r) {
+		v = v.ForNamespace(ns)
+	}
 	respond(w, v, err)
 }
 

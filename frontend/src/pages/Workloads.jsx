@@ -69,7 +69,7 @@ import SearchBox from "@/components/SearchBox";
 import NamespaceFilter from "@/components/NamespaceFilter";
 import SavedViews from "@/components/SavedViews";
 import { useUrlState } from "@/lib/urlState";
-import { useNamespaceFilter } from "@/lib/namespace";
+import { useNamespaceFilter, useFormNamespace } from "@/lib/namespace";
 
 // Display labels for the rollout actions; the action id itself is sent to the API.
 const ROLLOUT_ACTION_KEYS = {
@@ -384,9 +384,10 @@ function WorkloadActions({ w, onChanged, onScale, onRollout }) {
 const INTENT_EXAMPLE = "a small stateless api on 2 replicas running ghcr.io/zyvorai/checkout:v1 exposed on port 8080";
 
 function LaunchWizard({ open, onOpenChange, onLaunched }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
     const [form, setForm] = useState({
-        namespace: "default",
+        namespace: formNamespace,
         name: "",
         image: "",
         replicas: 1,

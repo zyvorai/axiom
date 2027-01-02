@@ -30,6 +30,14 @@ func (s *Server) createAgentRun(w http.ResponseWriter, r *http.Request) {
 	if strings.TrimSpace(req.Source) == "" {
 		req.Source = platform.AgentSourceManual
 	}
+	// The guard authorized ?namespace=, not the body or its target.
+	namespaces := []string{req.Namespace}
+	if req.Target != nil && req.Target.Namespace != "" {
+		namespaces = append(namespaces, req.Target.Namespace)
+	}
+	if !allowNamespaces(w, r, namespaces...) {
+		return
+	}
 	v, err := s.provider.CreateAgentRun(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -51,6 +59,9 @@ func (s *Server) createAgentRun(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) approveAgentRun(w http.ResponseWriter, r *http.Request) {
 	ns, name := r.PathValue("namespace"), r.PathValue("name")
+	if !s.allowAgentRun(w, r, ns, name) {
+		return
+	}
 	v, err := s.provider.ApproveAgentRun(r.Context(), ns, name)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)

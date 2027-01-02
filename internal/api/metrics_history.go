@@ -3,11 +3,14 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 
 	"github.com/zyvorai/axiom/internal/platform"
 )
+
+var promName = regexp.MustCompile(`^[A-Za-z0-9._-]*$`)
 
 func (s *Server) metricsHistory(w http.ResponseWriter, r *http.Request) {
 	ns := strings.TrimSpace(r.URL.Query().Get("namespace"))
@@ -19,6 +22,15 @@ func (s *Server) metricsHistory(w http.ResponseWriter, r *http.Request) {
 	window := strings.TrimSpace(r.URL.Query().Get("window"))
 	if window == "" {
 		window = "1h"
+	}
+	// Node history is cluster-level; every other kind reads a namespace's pods.
+	if kind != "node" && !allowNamespaces(w, r, ns) {
+		return
+	}
+	// Both are spliced into PromQL selectors.
+	if !promName.MatchString(ns) || !promName.MatchString(name) {
+		fail(w, http.StatusBadRequest, errSSO("namespace and name must be plain Kubernetes names"))
+		return
 	}
 	dur := time.Hour
 	switch window {

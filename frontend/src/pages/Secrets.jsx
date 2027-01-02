@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
+import { useNamespace, useFormNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
@@ -33,8 +34,9 @@ import { EmptyState } from "@/components/Viz";
 const SECRET_TYPES = ["Opaque", "kubernetes.io/tls", "kubernetes.io/dockerconfigjson", "kubernetes.io/basic-auth"];
 
 function CreateSecretDialog({ open, onOpenChange, onCreated }) {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
-    const [namespace, setNamespace] = useState("default");
+    const [namespace, setNamespace] = useState(formNamespace);
     const [name, setName] = useState("");
     const [type, setType] = useState("Opaque");
     const [pairs, setPairs] = useState([{ key: "", value: "" }]);
@@ -266,15 +268,16 @@ const CERT_BUCKET_TONE = {
 
 function CertificatesSection() {
     const { t } = useTranslation();
+    const { namespace: ns } = useNamespace();
     const [inv, setInv] = useState(null);
 
     useEffect(() => {
         let alive = true;
-        api.get("/certificates").then((r) => alive && setInv(r.data)).catch(() => alive && setInv({ available: false, certificates: [], issuers: [], failures: [] }));
+        api.get("/certificates", { params: { namespace: ns } }).then((r) => alive && setInv(r.data)).catch(() => alive && setInv({ available: false, certificates: [], issuers: [], failures: [] }));
         return () => {
             alive = false;
         };
-    }, []);
+    }, [ns]);
 
     const fmt = (v) => (v ? v.slice(0, 10) : "-");
     const certs = inv?.certificates || [];

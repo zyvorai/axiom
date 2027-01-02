@@ -1,9 +1,33 @@
 import axios from "axios";
 import { clearApiFailure, reportApiFailure } from "@/lib/apiHealth";
+import { pickNamespace, scopeRequest } from "@/lib/namespaceScope.mjs";
 
 export const API = "/api/v1";
 
 export const api = axios.create({ baseURL: API, timeout: 15000 });
+
+// The namespaces a restricted account is limited to (from GET /session; empty
+// when unrestricted) and the one it is on. See lib/namespaceScope.mjs.
+export const NAMESPACE_KEY = "axiom-namespace";
+let allowedNamespaces = [];
+let selectedNamespace = "";
+
+export function setAccountNamespaces(namespaces) {
+    allowedNamespaces = Array.isArray(namespaces) ? namespaces : [];
+    let stored = "";
+    try {
+        stored = localStorage.getItem(NAMESPACE_KEY) || "";
+    } catch {
+        // private mode: fall back to the first namespace
+    }
+    selectedNamespace = allowedNamespaces.length ? pickNamespace(allowedNamespaces, stored) : "";
+}
+
+export function selectNamespace(namespace) {
+    selectedNamespace = namespace;
+}
+
+api.interceptors.request.use((config) => scopeRequest(config, allowedNamespaces, selectedNamespace));
 
 // Report server/network failures of GETs so the shell can show a Retry banner (see lib/apiHealth.js).
 const isGet = (cfg) => (cfg?.method || "get").toLowerCase() === "get";

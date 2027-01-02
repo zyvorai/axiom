@@ -34,6 +34,7 @@ func (s *Server) amAlerts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	alerts, err := c.ListFiring(r.Context())
+	alerts = platform.FiringAlertsForNamespace(r.URL.Query().Get("namespace"), alerts)
 	if err != nil {
 		writeJSON(w, http.StatusOK, map[string]any{"available": true, "alerts": []any{}, "error": err.Error()})
 		return
@@ -48,6 +49,9 @@ func (s *Server) amSilences(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	silences, err := c.ListSilences(r.Context())
+	if namespaceRestricted(r) {
+		silences = platform.SilencesForNamespace(r.URL.Query().Get("namespace"), silences)
+	}
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
 		return

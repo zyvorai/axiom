@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DoorOpen } from "lucide-react";
@@ -23,13 +24,14 @@ const gwAnchor = (ns, name) => `gw-${ns}-${name}`;
 
 export default function GatewayApiPanel() {
     const { t } = useTranslation();
+    const { namespace: ns } = useNamespace();
     const [inv, setInv] = useState(null);
 
     useEffect(() => {
         let alive = true;
         const load = () =>
             api
-                .get("/gateway-api")
+                .get("/gateway-api", { params: { namespace: ns } })
                 .then((r) => alive && setInv(r.data))
                 .catch(() => alive && setInv({ available: false, gateways: [], routes: [], referenceGrants: [] }));
         load();
@@ -38,7 +40,7 @@ export default function GatewayApiPanel() {
             alive = false;
             clearInterval(timer);
         };
-    }, []);
+    }, [ns]);
 
     if (!inv) return <Skeleton className="h-40 rounded-2xl bg-muted" />;
 

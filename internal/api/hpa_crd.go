@@ -100,6 +100,9 @@ func (s *Server) applyManifest(w http.ResponseWriter, r *http.Request) {
 // --- Per-pod metrics ---
 
 func (s *Server) podMetrics(w http.ResponseWriter, r *http.Request) {
+	if !plainSegments(w, r.PathValue("namespace"), r.PathValue("name")) {
+		return
+	}
 	v, err := s.provider.GetPodMetrics(r.Context(), r.PathValue("namespace"), r.PathValue("name"))
 	respond(w, v, err)
 }
@@ -113,18 +116,27 @@ func (s *Server) listCRDs(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) listCRDInstances(w http.ResponseWriter, r *http.Request) {
 	group, version, plural := r.PathValue("group"), r.PathValue("version"), r.PathValue("plural")
+	if !plainSegments(w, group, version, plural) {
+		return
+	}
 	v, err := s.provider.ListCRDInstances(r.Context(), group, version, plural, r.URL.Query().Get("namespace"))
 	respond(w, v, err)
 }
 
 func (s *Server) getCRDInstance(w http.ResponseWriter, r *http.Request) {
 	group, version, plural, name := r.PathValue("group"), r.PathValue("version"), r.PathValue("plural"), r.PathValue("name")
+	if !plainSegments(w, group, version, plural, name) {
+		return
+	}
 	v, err := s.provider.GetCRDInstance(r.Context(), group, version, plural, r.URL.Query().Get("namespace"), name)
 	respond(w, v, err)
 }
 
 func (s *Server) deleteCRDInstance(w http.ResponseWriter, r *http.Request) {
 	group, version, plural, name := r.PathValue("group"), r.PathValue("version"), r.PathValue("plural"), r.PathValue("name")
+	if !plainSegments(w, group, version, plural, name) {
+		return
+	}
 	err := s.provider.DeleteCRDInstance(r.Context(), group, version, plural, r.URL.Query().Get("namespace"), name)
 	if err == nil {
 		platform.RecordAxiomAudit("crd.delete", group+"/"+plural+"/"+name, "", s.auditUser(r))
@@ -161,7 +173,7 @@ func (s *Server) listPriorityClasses(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) listPersistentVolumes(w http.ResponseWriter, r *http.Request) {
 	v, err := s.provider.ListPersistentVolumes(r.Context())
-	respond(w, v, err)
+	respond(w, platform.PersistentVolumesForNamespace(r.URL.Query().Get("namespace"), v), err)
 }
 
 // --- Gateway API ---

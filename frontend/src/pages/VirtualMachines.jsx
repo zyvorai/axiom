@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CopyButton from "@/components/CopyButton";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
+import { useFormNamespace, useNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
@@ -106,7 +107,10 @@ function ProtectionSection({ title, newTitle, icon: Icon, endpoint, columns, for
     const { t } = useTranslation();
     const [items, setItems] = useState(null);
     const [open, setOpen] = useState(false);
-    const [form, setForm] = useState({});
+    // A restricted account's requests start in its own namespace.
+    const { namespace: scope, restricted } = useNamespace();
+    const emptyForm = restricted ? { namespace: scope } : {};
+    const [form, setForm] = useState(emptyForm);
     const [busy, setBusy] = useState(false);
 
     const load = () => api.get(endpoint).then((r) => setItems(r.data));
@@ -128,7 +132,7 @@ function ProtectionSection({ title, newTitle, icon: Icon, endpoint, columns, for
             await api.post(endpoint, form);
             toast.success(t("toasts:vms.requested"));
             setOpen(false);
-            setForm({});
+            setForm(emptyForm);
             load();
         } catch (e) {
             toast.error(t("toasts:vms.createFailed"), { description: e?.response?.data?.error || e.message });
@@ -341,13 +345,14 @@ function VmProtection() {
 }
 
 export default function VirtualMachines() {
+    const formNamespace = useFormNamespace();
     const { t } = useTranslation();
     const [vms, setVms] = useState(null);
     const [openVm, setOpenVm] = useState(null);
     const [busy, setBusy] = useState("");
     const [createOpen, setCreateOpen] = useState(false);
     const [createForm, setCreateForm] = useState({
-        namespace: "default",
+        namespace: formNamespace,
         name: "",
         cpu: "1",
         memory: "2Gi",

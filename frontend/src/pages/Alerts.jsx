@@ -2,6 +2,7 @@ import { bucketEvents } from "@/lib/chartData.mjs";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
+import { useNamespace } from "@/lib/namespace";
 import GlassCard from "@/components/GlassCard";
 import PageHeader from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -42,6 +43,7 @@ function alertTarget(a) {
 
 export default function Alerts() {
     const { t } = useTranslation();
+    const { namespace: ns } = useNamespace();
     const [d, setD] = useState(null);
     const [am, setAm] = useState(null);
     const [silences, setSilences] = useState(null);
@@ -49,14 +51,14 @@ export default function Alerts() {
     const [busy, setBusy] = useState("");
 
     const loadAM = () => {
-        api.get("/alertmanager/alerts").then((r) => setAm(r.data)).catch(() => setAm({ available: false, alerts: [] }));
-        api.get("/alertmanager/silences").then((r) => setSilences(r.data)).catch(() => setSilences({ available: false, silences: [] }));
+        api.get("/alertmanager/alerts", { params: { namespace: ns } }).then((r) => setAm(r.data)).catch(() => setAm({ available: false, alerts: [] }));
+        api.get("/alertmanager/silences", { params: { namespace: ns } }).then((r) => setSilences(r.data)).catch(() => setSilences({ available: false, silences: [] }));
     };
 
     useEffect(() => {
         let alive = true;
         const load = () => {
-            api.get("/alerts").then((r) => alive && setD(r.data));
+            api.get("/alerts", { params: { namespace: ns } }).then((r) => alive && setD(r.data));
             if (alive) loadAM();
         };
         load();
@@ -65,7 +67,8 @@ export default function Alerts() {
             alive = false;
             clearInterval(timer);
         };
-    }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [ns]);
 
     const createSilence = async () => {
         setBusy("silence");

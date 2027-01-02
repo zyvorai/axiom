@@ -51,5 +51,17 @@ func (s *Server) changes(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, platform.CollectChanges(r.Context(), s.provider, ns, strings.TrimSpace(q.Get("workload")), at, window))
+	rep := platform.CollectChanges(r.Context(), s.provider, ns, strings.TrimSpace(q.Get("workload")), at, window)
+	if namespaceRestricted(r) {
+		// Entries with no namespace are mostly audit records: they name other
+		// accounts and other namespaces' objects.
+		own := []platform.ChangeItem{}
+		for _, c := range rep.Changes {
+			if strings.EqualFold(c.Namespace, ns) {
+				own = append(own, c)
+			}
+		}
+		rep.Changes = own
+	}
+	writeJSON(w, http.StatusOK, rep)
 }

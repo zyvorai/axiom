@@ -73,7 +73,7 @@ export default function CommandPalette() {
     const { preference, setTheme } = useTheme();
     const { signOut, isViewer } = useAuth();
     const confirm = useConfirm();
-    const { namespace: scope, namespaces: scopeNames, setNamespace } = useNamespace();
+    const { namespace: scope, namespaces: scopeNames, setNamespace, restricted } = useNamespace();
 
     useEffect(() => {
         const onKey = (e) => {
@@ -456,7 +456,7 @@ export default function CommandPalette() {
                     <>
                         <CommandSeparator />
                         <CommandGroup heading={t("nav:palette.switchNamespace")}>
-                            {[ALL_NAMESPACES, ...scopeNames].map((n) => (
+                            {(restricted ? scopeNames : [ALL_NAMESPACES, ...scopeNames]).map((n) => (
                                 <CommandItem
                                     key={`ns-${n}`}
                                     value={`switch namespace ${n === ALL_NAMESPACES ? "all namespaces" : n}`}

@@ -48,6 +48,10 @@ func (s *Server) createSecret(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateSecret(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -83,6 +87,10 @@ func (s *Server) createConfigMap(w http.ResponseWriter, r *http.Request) {
 	var req platform.CreateConfigMapRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
 		return
 	}
 	v, err := s.provider.CreateConfigMap(r.Context(), req)
@@ -199,6 +207,10 @@ func (s *Server) createBackup(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateBackup(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -213,6 +225,10 @@ func (s *Server) restoreBackup(w http.ResponseWriter, r *http.Request) {
 	var req platform.RestoreBackupRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
 		return
 	}
 	v, err := s.provider.RestoreBackup(r.Context(), req)
@@ -318,7 +334,7 @@ func (s *Server) cost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v, err := platform.ActiveCost(r.Context(), s.provider, window)
-	respond(w, v, err)
+	respond(w, v.ForNamespace(r.URL.Query().Get("namespace")), err)
 }
 
 func (s *Server) validateManifest(w http.ResponseWriter, r *http.Request) {
@@ -474,6 +490,10 @@ func (s *Server) createVMSnapshot(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateVMSnapshot(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -507,6 +527,10 @@ func (s *Server) createVMClone(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateVMClone(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -526,6 +550,10 @@ func (s *Server) createVMExport(w http.ResponseWriter, r *http.Request) {
 	var req platform.CreateVMExportRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
 		return
 	}
 	v, err := s.provider.CreateVMExport(r.Context(), req)
@@ -549,6 +577,10 @@ func (s *Server) createVMRestore(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateVMRestore(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -570,6 +602,10 @@ func (s *Server) veleroSchedules(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) createVeleroSchedule(w http.ResponseWriter, r *http.Request) {
+	// A schedule backs up every namespace.
+	if denyRestricted(w, r) {
+		return
+	}
 	var req platform.CreateVeleroScheduleRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
@@ -625,6 +661,10 @@ func (s *Server) createResourceQuota(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateResourceQuota(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -649,6 +689,10 @@ func (s *Server) createIngress(w http.ResponseWriter, r *http.Request) {
 	var req platform.CreateIngressRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
 		return
 	}
 	v, err := s.provider.CreateIngress(r.Context(), req)
@@ -677,6 +721,10 @@ func (s *Server) createService(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateService(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -701,6 +749,10 @@ func (s *Server) createVolume(w http.ResponseWriter, r *http.Request) {
 	var req platform.CreateVolumeRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
 		return
 	}
 	v, err := s.provider.CreateVolume(r.Context(), req)
@@ -729,6 +781,10 @@ func (s *Server) createVM(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err)
 		return
 	}
+	// The guard authorized ?namespace=, not the body.
+	if !allowNamespaces(w, r, req.Namespace) {
+		return
+	}
 	v, err := s.provider.CreateVirtualMachine(r.Context(), req)
 	if err != nil {
 		fail(w, platform.HTTPStatus(err), err)
@@ -753,6 +809,15 @@ func (s *Server) createVeleroBackup(w http.ResponseWriter, r *http.Request) {
 	var req platform.CreateVeleroBackupRequest
 	if err := decode(r, &req); err != nil {
 		fail(w, http.StatusBadRequest, err)
+		return
+	}
+	// The guard authorized ?namespace=, not the body. No list means every
+	// namespace, so a restricted caller has to name the ones to back up.
+	included := req.IncludedNamespaces
+	if len(included) == 0 {
+		included = []string{""}
+	}
+	if !allowNamespaces(w, r, req.Namespace) || !allowNamespaces(w, r, included...) {
 		return
 	}
 	v, err := s.provider.CreateVeleroBackup(r.Context(), req)
