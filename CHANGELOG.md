@@ -4,6 +4,12 @@ All notable changes to Zyvor Axiom are documented here.
 
 ## [Unreleased]
 
+## [0.19.0] - 2027-01-02
+
+**Upgrade notes (breaking):** the chart and manifests no longer install a known login. The chart generates a password and replaces an existing `demo` or `Admin@321` one; the plain manifests ship no login Secret.
+
+**Security:** no known default login, and accelerator and DRA reports are scoped to the account's namespaces.
+
 ### Security
 
 - The Helm chart no longer installs with `demo`/`demo`: it generates a password, keeps it across upgrades, replaces an existing `demo` or `Admin@321` password, and `auth.allowDefaultCreds` now defaults to `false`. The plain manifests no longer ship a login Secret, and `scripts/deploy-remote.sh` generates a password instead of using a fixed one. After upgrading, read the password from Secret `zyvor-axiom-auth`.
